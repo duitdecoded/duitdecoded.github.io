@@ -1,0 +1,24 @@
+/**
+ * Campaign settings you can edit.
+ * Instagram details are left empty on purpose: add your real username and Reel URLs here.
+ * While a value is empty, the site hides the related "Watch on Instagram" link instead of guessing.
+ */
+export const SITE = {
+  name: 'Duit Decoded',
+  tagline: 'Making Money Make Sense.',
+  /** Instagram username without the @, e.g. 'duitdecoded'. */
+  instagramUsername: '',
+  /** Date the topic sources were last checked. Update when you re-check them. */
+  sourcesCheckedOn: '18 December 2026',
+}
+
+export const instagramProfileUrl = () =>
+  SITE.instagramUsername ? `https://www.instagram.com/${SITE.instagramUsername}/` : ''
+
+export const ENV = {
+  gaId: (import.meta.env?.VITE_GA_MEASUREMENT_ID as string | undefined)?.trim() || '',
+  supabaseUrl: (import.meta.env?.VITE_SUPABASE_URL as string | undefined)?.trim().replace(/\/$/, '') || '',
+  supabaseAnonKey: (import.meta.env?.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() || '',
+}
+
+export const supabaseConfigured = () => Boolean(ENV.supabaseUrl && ENV.supabaseAnonKey)

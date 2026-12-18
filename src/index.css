@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #1c6e47;
+  --color-forest-dark: #0f3b28;
+  --color-ink: #143826;
+  --color-cream: #f6f0e2;
+  --color-paper: #fbf8f0;
+  --color-beige: #d4c4a3;
+  --color-sand: #efe6d4;
+  --color-taupe: #6f5c3e;
+  --color-charcoal: #2a2a28;
+  --color-gold: #ddb066;
+  --color-clay: #a9572f;
+  --font-sans: "League Spartan", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  /* subtle paper grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  h1, h2, h3 { @apply font-extrabold tracking-tight text-ink; line-height: 1.1; }
+  :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; border-radius: 6px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@utility container-dd { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+@utility card { @apply rounded-3xl bg-paper shadow-[0_10px_30px_-18px_rgba(60,45,20,.35)] ring-1 ring-beige/50; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-bold transition duration-200 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-forest text-cream hover:bg-forest-dark; }
+@utility btn-secondary { @apply btn bg-paper text-forest ring-2 ring-forest hover:bg-sand; }
+@utility btn-ghost { @apply btn px-4 py-2 text-forest hover:bg-sand; }
+@utility eyebrow { @apply text-sm font-bold uppercase tracking-[.14em] text-forest; }
+@utility field-label { @apply mb-1.5 block text-sm font-bold text-ink; }
+@utility field { @apply w-full rounded-2xl border-2 border-beige bg-white/70 px-4 py-3 text-ink placeholder:text-taupe/60 focus:border-forest focus:outline-none; }
+@utility chip { @apply inline-flex items-center rounded-full bg-sand px-3 py-1 text-sm font-semibold text-taupe; }
+@utility prose-dd { & p { @apply mb-4; } }
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.animate-rise { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.animate-floaty { animation: floaty 5s ease-in-out infinite; }

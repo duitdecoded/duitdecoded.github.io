@@ -1,0 +1,104 @@
+# Duit Decoded: official website
+
+**Making Money Make Sense.** A financial literacy site for Malaysian university students, built with React, TypeScript, Tailwind CSS and Vite.
+
+## What's inside
+
+| Page | Route | Highlights |
+|---|---|---|
+| Home | `/` | Hero, 8 topic cards, quiz call-to-action, featured Reels, poll |
+| Decode Your Money | `/decode`, `/decode/:slug` | 8 topic guides, each with an example, tips, mistakes, official sources and dates, a Reel link and feedback |
+| Money Tools | `/tools` (`#budget`, `#instalment`, `#epf`, `#subscriptions`) | 4 live calculators. Inputs are saved in localStorage |
+| Money IQ Quiz | `/quiz` | 19 questions, instant feedback, saved progress, results, share, restart |
+| What Would You Do? | `/scenarios` | 6 scenarios × 3 choices with consequences |
+| About Us | `/about` | Mission and educational disclaimer (`#disclaimer`) |
+| Privacy notice | `/privacy` | What is and isn't collected |
+| Dashboard | `/dashboard` | Real campaign totals from Supabase. Shows "—" until data exists |
+
+Key files:
+- `src/config.ts`: **Instagram username**, the date sources were checked, and environment settings
+- `src/data/topics.ts`: topic content and official sources
+- `src/data/reels.ts`: Reel cards. **Paste each Reel's Instagram URL here**
+- `src/data/quiz.ts`, `src/data/scenarios.ts`: quiz questions and scenarios
+- `src/lib/calc.ts`: calculator maths (pure functions, unit-tested)
+- `src/lib/analytics.ts`: GA4 and Supabase event tracking
+- `supabase/schema.sql`: database tables, security rules and the stats function
+
+## Run it locally
+
+You need Node.js 20 or newer.
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm test           # calculation and content tests
+npm run build      # production build in dist/
+npm run preview    # serve the production build
+```
+
+The site runs fully without any keys. Analytics simply stay off and the dashboard shows "Data unavailable".
+
+## Configuration placeholders
+
+1. **Instagram:** in `src/config.ts`, set `instagramUsername: 'your_handle'` (without @). Until then, links show "Instagram link coming soon".
+2. **Reel links:** in `src/data/reels.ts`, set each `url` to the Reel's `https://www.instagram.com/reel/...` link. Empty URLs show "Reel link coming soon".
+3. **Environment variables:** copy `.env.example` to `.env.local` and fill in:
+
+| Variable | Where to find it |
+|---|---|
+| `VITE_GA_MEASUREMENT_ID` | Google Analytics → Admin → Data streams → your web stream → Measurement ID (`G-XXXXXXX`) |
+| `VITE_SUPABASE_URL` | Supabase → Project Settings → API → Project URL |
+| `VITE_SUPABASE_ANON_KEY` | Supabase → Project Settings → API → `anon` `public` key |
+
+> 🔐 **Never** put the Supabase `service_role` key, database password or any other secret in this project. Every `VITE_` variable is bundled into public JavaScript. The anon key is designed to be public: the database rules in `schema.sql` only let it **insert** anonymous rows and call the aggregate stats function. `.env` files are git-ignored.
+
+## Supabase setup (about 5 minutes)
+
+1. Create a free project at supabase.com.
+2. Open **SQL Editor → New query**, paste all of `supabase/schema.sql`, and click **Run**.
+3. Copy the Project URL and anon key into `.env.local` (and into your hosting provider's environment variables).
+4. Restart `npm run dev`, browse the site, then open `/dashboard`. The totals come from your real visits.
+
+**Tables**
+
+| Table | Columns | Purpose |
+|---|---|---|
+| `events` | `session_id`, `name`, `path`, `topic`, `tool`, `score`, `total`, `choice`, `referrer`, `created_at` | Page and topic views, quiz starts and completions (score %), calculator interactions and completions, scenario choices, Instagram clicks |
+| `poll_responses` | `session_id`, `topic`, `created_at` | "What should we decode next?" votes |
+| `feedback` | `session_id`, `page`, `helpful`, `learned`, `rating` 1–5, `next_topic`, `comment` ≤ 500, `created_at` | Anonymous feedback |
+
+- Row Level Security is on for all three tables. Visitors can only insert rows.
+- `campaign_stats()` returns totals only and never individual rows or comments.
+- To read comments, use the Supabase **Table Editor** (your private login).
+- `session_id` is a random UUID made in the visitor's browser. No names, emails, phone numbers, IC, bank details, passwords or OTPs are ever collected. The comment box also blocks obvious phone numbers, emails and 6-digit codes.
+
+## GA4 events
+
+When `VITE_GA_MEASUREMENT_ID` is set, these events are sent to GA4:
+
+- `page_view`, `topic_view`, `quiz_start`
+- `quiz_complete` (score)
+- `calculator_interaction`, `calculator_complete` (tool)
+- `scenario_select` (choice)
+- `poll_submit`, `feedback_submit`
+- `instagram_click` (placement)
+
+To measure Instagram referrals reliably, add `?utm_source=instagram` to the link in your bio and stories, for example `https://your-site.com/?utm_source=instagram`.
+
+## Deploy
+
+**Vercel (recommended)**
+1. Push this folder to a GitHub repo, then go to vercel.com → **Add New Project** → import it.
+2. Framework preset: Vite. Build command: `npm run build`. Output: `dist`.
+3. Under **Environment Variables**, add the three `VITE_` variables, then deploy.
+4. `vercel.json` already rewrites all routes to `index.html`, so links like `/decode/credit-cards` work.
+
+**Netlify:** build `npm run build`, publish directory `dist`, and add the same environment variables. `public/_redirects` handles routing.
+
+After deploying, add your live domain to the GA4 data stream if you use one.
+
+## Content accuracy
+
+- Sources were last checked on the date in `src/config.ts` (`sourcesCheckedOn`).
+- Rates, quotas and rules change, so re-check the linked official pages before each campaign push and update that date.
+- All examples are labelled illustrative. The calculators never promise returns. The EPF projection only runs with a dividend rate the user chooses, and is labelled "not guaranteed".
