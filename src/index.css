@@ -17,7 +17,9 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { overflow-x: clip; }
+  img, svg, video { max-width: 100%; }
   body {
     @apply bg-cream text-ink font-sans antialiased;
     font-size: 1.0625rem;
@@ -42,15 +44,20 @@
 
 @utility container-dd { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
 @utility card { @apply rounded-3xl bg-paper shadow-[0_10px_30px_-18px_rgba(60,45,20,.35)] ring-1 ring-beige/50; }
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-bold transition duration-200 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50; }
+@utility btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-center font-bold transition duration-200 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50; }
 @utility btn-primary { @apply btn bg-forest text-cream hover:bg-forest-dark; }
 @utility btn-secondary { @apply btn bg-paper text-forest ring-2 ring-forest hover:bg-sand; }
-@utility btn-ghost { @apply btn px-4 py-2 text-forest hover:bg-sand; }
+@utility btn-ghost { @apply btn min-h-11 px-4 py-2 text-forest hover:bg-sand; }
 @utility eyebrow { @apply text-sm font-bold uppercase tracking-[.14em] text-forest; }
 @utility field-label { @apply mb-1.5 block text-sm font-bold text-ink; }
 @utility field { @apply w-full rounded-2xl border-2 border-beige bg-white/70 px-4 py-3 text-ink placeholder:text-taupe/60 focus:border-forest focus:outline-none; }
 @utility chip { @apply inline-flex items-center rounded-full bg-sand px-3 py-1 text-sm font-semibold text-taupe; }
 @utility prose-dd { & p { @apply mb-4; } }
+/* Interactive chip (filters, quick-add): touch-friendly 44px target */
+@utility chip-btn { @apply inline-flex min-h-11 items-center justify-center rounded-full bg-sand px-4 text-[15px] font-bold text-ink ring-2 ring-transparent transition hover:ring-forest aria-pressed:bg-forest aria-pressed:text-cream; }
+/* Text link with an arrow, padded to a 44px touch target */
+@utility link-arrow { @apply inline-flex min-h-11 items-center gap-1 font-bold text-forest underline-offset-4 hover:underline; }
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
 
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .animate-rise { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }

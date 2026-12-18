@@ -4,6 +4,11 @@ export interface ScenarioOption { label: string; outcome: string; best?: boolean
 export interface Scenario {
   id: string
   title: string
+  /** Fictional student and the moment, for the story view */
+  who: string
+  scene: string
+  /** A short line from someone in the story (friend, message, recruiter) */
+  bubble: string
   setup: string
   options: ScenarioOption[]
   takeaway: string
@@ -13,6 +18,8 @@ export interface Scenario {
 export const SCENARIOS: Scenario[] = [
   {
     id: 'concert', title: 'The RM600 concert',
+    who: 'Aina, Year 2', scene: 'Tuesday, 11:52pm · ticket queue',
+    bubble: '“RM100 × 6 months only! Checkout closes in 08:00.”',
     setup: 'Your favourite artist just announced a Malaysia show. The ticket is RM600, and the site offers “RM100 × 6 months”. Your allowance is RM500 a month.',
     options: [
       { label: 'Buy it now on instalments. RM100 a month is nothing!', outcome: 'Best night ever… and then RM100 leaves your account for the next six months, even after the concert’s over. If anything unexpected happens, it gets tight fast.' },
@@ -24,6 +31,8 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'internship-fee', title: 'The “registration fee”',
+    who: 'Wei Jie, Year 3', scene: 'Wednesday · WhatsApp',
+    bubble: '“Bro I paid the RM150 already, just pay fast before slots full!”',
     setup: 'A friend forwards you an internship: RM2,500 a month, work from home, no interview. Your friend says: “Just pay the RM150 registration fee, I did!”',
     options: [
       { label: 'Pay it. Your friend did, so it must be fine', outcome: 'Your friend may have been scammed too. Social proof is exactly what makes these offers spread.' },
@@ -35,6 +44,8 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'split-bill', title: 'Split it equally?',
+    who: 'Priya, Year 1', scene: 'Friday night · birthday dinner',
+    bubble: '“Eh just split equally lah, easier!”',
     setup: 'Dinner with friends. You had a plain fried rice and an iced tea. Others had steak and desserts. Someone says: “Let’s just split equally!”',
     options: [
       { label: 'Stay quiet and pay the equal share', outcome: 'You keep the peace, but you’ve paid for other people’s desserts. Do this every week and it really adds up.' },
@@ -45,6 +56,8 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'bonus', title: 'Surprise RM300',
+    who: 'Hafiz, Year 2', scene: 'Sunday · family group chat',
+    bubble: '“Extra RM300 for you this month. Use it wisely ya.”',
     setup: 'Your family sends an extra RM300 this month as a surprise. Your phone screen is cracked but still works, and your emergency savings are close to zero.',
     options: [
       { label: 'New sneakers. You deserve it!', outcome: 'It feels great today. But if something urgent happens next month, you’re starting from zero again.' },
@@ -56,6 +69,8 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'trial', title: 'The trial ends tomorrow',
+    who: 'Mei Ling, Year 4', scene: 'Thursday · after finals',
+    bubble: '“Your free trial ends tomorrow. You’ll be charged monthly from then.”',
     setup: 'You signed up for a 30-day free trial of a study app during exams. Exams are over, and the trial renews into a paid plan tomorrow.',
     options: [
       { label: 'Ignore it. You’ll cancel “later”', outcome: 'Later often becomes months of paying for an app you don’t open.' },
@@ -67,6 +82,8 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'payment-request', title: 'The suspicious payment link',
+    who: 'Arjun, Year 1', scene: 'Monday · SMS',
+    bubble: '“Your parcel is held at customs. Pay RM4.50 within 2 hours: [link]”',
     setup: 'You get a message: “Your parcel is held at customs. Pay RM4.50 within 2 hours or it will be returned.” There’s a link. You are expecting a parcel.',
     options: [
       { label: 'It’s only RM4.50, just pay through the link', outcome: 'The small amount is the bait. Fake payment pages can steal your card details or banking login, and that can cost far more than RM4.50.' },

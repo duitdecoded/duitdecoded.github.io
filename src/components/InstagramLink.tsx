@@ -10,15 +10,15 @@ export function IgIcon({ className = 'h-5 w-5' }: { className?: string }) {
 }
 
 /** Links to the Instagram profile once a username is set in src/config.ts. */
-export function InstagramLink({ placement, light = false }: { placement: string; light?: boolean }) {
+export function InstagramLink({ placement, light = false, button = false }: { placement: string; light?: boolean; button?: boolean }) {
   const url = instagramProfileUrl()
   if (!url) {
-    return <span className={`inline-flex items-center gap-2 text-sm ${light ? 'text-cream/60' : 'text-taupe'}`}><IgIcon /> Instagram link coming soon</span>
+    return <span className={`inline-flex min-h-11 items-center gap-2 text-[15px] ${light ? 'text-cream/70' : 'text-taupe'}`}><IgIcon /> Instagram link coming soon</span>
   }
   return (
     <a href={url} target="_blank" rel="noopener noreferrer"
       onClick={() => track('instagram_click', { choice: placement })}
-      className={`inline-flex items-center gap-2 font-bold hover:underline ${light ? 'text-cream' : 'text-forest'}`}>
+      className={button ? 'btn-primary' : `inline-flex min-h-11 items-center gap-2 font-bold hover:underline ${light ? 'text-cream' : 'text-forest'}`}>
       <IgIcon /> @{SITE.instagramUsername}
     </a>
   )

@@ -1,10 +1,14 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { budget, epf, instalment, subscriptions, type BudgetInput } from '../lib/calc'
+import { budget, epf, instalment, saveFirst, subscriptions, type BudgetInput } from '../lib/calc'
 import { parseAmount, pct, rm } from '../lib/format'
-import { useLocalState } from '../lib/storage'
 import { trackOnce } from '../lib/analytics'
-import { Disclaimer, MoneyField, Stat } from '../components/ui'
+import { Disclaimer, MobileSummary, MoneyField, Stat } from '../components/ui'
+
+/*
+ * Privacy: calculator inputs live only in this page's memory. They are never saved to the device
+ * or sent anywhere, and they disappear when the visitor leaves or refreshes the page.
+ */
 
 /** Records a first interaction immediately and a "completion" once a meaningful result has been on screen briefly. */
 function useCalcTracking(tool: string, touched: boolean, complete: boolean) {
@@ -18,17 +22,17 @@ function useCalcTracking(tool: string, touched: boolean, complete: boolean) {
 
 function Shell({ id, kicker, title, intro, children, onReset }: { id: string; kicker: string; title: string; intro: ReactNode; children: ReactNode; onReset: () => void }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-24">
-      <div className="card p-6 sm:p-10">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-32">
+      <div className="card p-5 sm:p-10">
+        <div className="flex items-start justify-between gap-3">
           <div className="max-w-2xl">
             <p className="eyebrow">{kicker}</p>
-            <h2 id={`${id}-h`} className="mt-2 text-3xl sm:text-4xl">{title}</h2>
-            <div className="mt-3 text-taupe">{intro}</div>
+            <h2 id={`${id}-h`} className="mt-1 text-[1.75rem] leading-tight sm:mt-2 sm:text-4xl">{title}</h2>
           </div>
-          <button type="button" className="btn-ghost ring-2 ring-beige" onClick={onReset}>Reset</button>
+          <button type="button" className="btn-ghost shrink-0 ring-2 ring-beige" onClick={onReset}>Reset</button>
         </div>
-        <div className="mt-8">{children}</div>
+        <div className="mt-2 max-w-2xl text-taupe sm:mt-3">{intro}</div>
+        <div className="mt-6 sm:mt-8">{children}</div>
       </div>
     </section>
   )
@@ -38,43 +42,55 @@ const num = (s: string) => { const n = parseAmount(s); return Number.isFinite(n)
 const hasError = (...v: string[]) => v.some(s => !Number.isFinite(parseAmount(s)))
 
 /* ---------------- A. Student Budget Calculator ---------------- */
-const BUDGET_FIELDS: { key: keyof BudgetInput; label: string; hint?: string; group: 'in' | 'out' | 'save' }[] = [
-  { key: 'allowance', label: 'Monthly allowance', hint: 'From family, scholarship or loan', group: 'in' },
+type BudgetKey = keyof BudgetInput
+const BUDGET_FIELDS: { key: BudgetKey; label: string; hint?: string; group: 'in' | 'ess' | 'oth' | 'save' }[] = [
+  { key: 'allowance', label: 'Monthly allowance', hint: 'From family, scholarship or study loan', group: 'in' },
   { key: 'partTime', label: 'Part-time income', hint: 'Average per month', group: 'in' },
-  { key: 'food', label: 'Food', group: 'out' },
-  { key: 'transport', label: 'Transport', hint: 'Petrol, e-hailing, public transport', group: 'out' },
-  { key: 'phone', label: 'Phone bills', group: 'out' },
-  { key: 'subscriptions', label: 'Subscriptions', group: 'out' },
-  { key: 'education', label: 'Education', hint: 'Books, printing, materials', group: 'out' },
-  { key: 'other', label: 'Other spending', group: 'out' },
+  { key: 'internship', label: 'Internship allowance', hint: 'If you’re interning this month', group: 'in' },
+  { key: 'housing', label: 'Rent and housing', group: 'ess' },
+  { key: 'food', label: 'Food', group: 'ess' },
+  { key: 'transport', label: 'Transport', hint: 'Petrol, e-hailing, public transport', group: 'ess' },
+  { key: 'phone', label: 'Phone and internet', group: 'ess' },
+  { key: 'education', label: 'Education', hint: 'Books, printing, materials', group: 'ess' },
+  { key: 'subscriptions', label: 'Subscriptions', group: 'oth' },
+  { key: 'other', label: 'Fun and other spending', hint: 'Eating out, outings, shopping', group: 'oth' },
   { key: 'savings', label: 'Savings', hint: 'What you plan to set aside', group: 'save' },
 ]
-const COLORS: Record<string, string> = { food: '#1C6E47', transport: '#0F3B28', phone: '#6f5c3e', subscriptions: '#A9572F', education: '#2F7A50', other: '#B8A581', savings: '#DDB066' }
-const emptyBudget = Object.fromEntries(BUDGET_FIELDS.map(f => [f.key, ''])) as Record<keyof BudgetInput, string>
+const COLORS: Record<string, string> = { housing: '#6f5c3e', food: '#1C6E47', transport: '#0F3B28', phone: '#8a7a5c', education: '#2F7A50', subscriptions: '#A9572F', other: '#c98a5e', savings: '#DDB066' }
+const emptyBudget = Object.fromEntries(BUDGET_FIELDS.map(f => [f.key, ''])) as Record<BudgetKey, string>
 
 export function BudgetCalculator() {
-  const [v, setV] = useLocalState('calc:budget', emptyBudget)
-  const input = Object.fromEntries(BUDGET_FIELDS.map(f => [f.key, num(v[f.key] ?? '')])) as unknown as BudgetInput
+  const [v, setV] = useState(emptyBudget)
+  const input = Object.fromEntries(BUDGET_FIELDS.map(f => [f.key, num(v[f.key])])) as unknown as BudgetInput
   const r = budget(input)
   const touched = Object.values(v).some(s => s !== '')
   const err = hasError(...Object.values(v))
   useCalcTracking('budget', touched, !err && r.totalIncome > 0 && r.totalExpenses > 0)
 
   const field = (f: (typeof BUDGET_FIELDS)[number]) => (
-    <MoneyField key={f.key} id={`b-${f.key}`} label={f.label} hint={f.hint} max={1_000_000} value={v[f.key] ?? ''} onChange={s => setV({ ...v, [f.key]: s })} />
+    <MoneyField key={f.key} id={`b-${f.key}`} label={f.label} hint={f.hint} max={1_000_000} value={v[f.key]} onChange={s => setV(p => ({ ...p, [f.key]: s }))} />
+  )
+  const group = (g: 'in' | 'ess' | 'oth' | 'save', legend: string, total?: number) => (
+    <fieldset className="grid gap-4 sm:grid-cols-2">
+      <legend className="mb-3 flex w-full items-baseline justify-between text-lg font-extrabold text-forest">
+        <span>{legend}</span>{total !== undefined && <span className="text-[15px] tabular-nums text-taupe">{rm(total)}</span>}
+      </legend>
+      {BUDGET_FIELDS.filter(f => f.group === g).map(field)}
+    </fieldset>
   )
   const status = r.totalIncome === 0 ? null : r.remaining < 0
-    ? { tone: 'clay' as const, msg: `You’re planning to spend and save ${rm(-r.remaining)} more than you receive. Try trimming “wants” or lowering your savings target for now.` }
+    ? { tone: 'clay' as const, msg: `You’re planning to spend and save ${rm(-r.remaining)} more than you receive. Try trimming “other spending”, or lower your savings target for now.` }
     : { tone: 'forest' as const, msg: r.remaining === 0 ? 'Every ringgit has a job. Nice and tight!' : `You have ${rm(r.remaining)} unassigned. Consider adding it to savings or an emergency fund.` }
 
   return (
     <Shell id="budget" kicker="Tool A" title="Student Budget Calculator" onReset={() => setV(emptyBudget)}
-      intro="Enter your monthly numbers. Results update as you type and are saved on this device only.">
-      <div className="grid gap-10 lg:grid-cols-[1fr_1fr]">
+      intro="Enter your monthly numbers. Results update as you type. Nothing is saved or sent.">
+      <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:gap-10">
         <form className="space-y-8" onSubmit={e => e.preventDefault()} aria-label="Budget inputs">
-          <fieldset className="space-y-4"><legend className="mb-3 text-lg font-extrabold text-forest">Money in</legend>{BUDGET_FIELDS.filter(f => f.group === 'in').map(field)}</fieldset>
-          <fieldset className="grid gap-4 sm:grid-cols-2"><legend className="mb-3 text-lg font-extrabold text-forest">Money out</legend>{BUDGET_FIELDS.filter(f => f.group === 'out').map(field)}</fieldset>
-          <fieldset className="space-y-4"><legend className="mb-3 text-lg font-extrabold text-forest">Saving</legend>{BUDGET_FIELDS.filter(f => f.group === 'save').map(field)}</fieldset>
+          {group('in', 'Money in', r.totalIncome)}
+          {group('ess', 'Essential expenses', r.essentials)}
+          {group('oth', 'Other spending', r.otherSpending)}
+          {group('save', 'Saving')}
         </form>
         <div className="space-y-4 lg:sticky lg:top-24 lg:self-start" aria-live="polite">
           <div className="grid grid-cols-2 gap-3">
@@ -91,19 +107,20 @@ export function BudgetCalculator() {
                   {r.breakdown.filter(b => b.amount > 0).map(b => <div key={b.key} style={{ width: `${b.share * 100}%`, background: COLORS[b.key] }} className="h-full transition-all duration-500" />)}
                 </div>
                 <ul className="mt-4 space-y-2 text-[15px]">
-                  {r.breakdown.map(b => (
+                  {r.breakdown.filter(b => b.amount > 0).map(b => (
                     <li key={b.key} className="flex items-center justify-between gap-3">
-                      <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full" style={{ background: COLORS[b.key] }} aria-hidden="true" />{b.label}</span>
-                      <span className="tabular-nums font-semibold">{rm(b.amount)} <span className="text-taupe">· {Math.round(b.share * 100)}%</span></span>
+                      <span className="flex min-w-0 items-center gap-2"><span className="h-3 w-3 shrink-0 rounded-full" style={{ background: COLORS[b.key] }} aria-hidden="true" />{b.label}</span>
+                      <span className="shrink-0 tabular-nums font-semibold">{rm(b.amount)} <span className="text-taupe">· {Math.round(b.share * 100)}%</span></span>
                     </li>
                   ))}
                 </ul>
               </>
-            ) : <p className="mt-2 text-sm text-taupe">Add some expenses to see the breakdown.</p>}
+            ) : <p className="mt-2 text-[15px] text-taupe">Add some expenses to see the breakdown.</p>}
           </div>
           {status && <p className={`rounded-2xl p-4 font-semibold ${status.tone === 'clay' ? 'bg-clay/10 text-clay' : 'bg-forest/10 text-forest'}`}>{status.msg}</p>}
         </div>
       </div>
+      {touched && <MobileSummary items={[['Remaining', rm(r.remaining), r.remaining < 0], ['Saving', pct(r.savingsPct), false]]} />}
     </Shell>
   )
 }
@@ -111,50 +128,70 @@ export function BudgetCalculator() {
 /* ---------------- B. Concert Instalment Calculator ---------------- */
 const emptyInst = { price: '600', months: '6', fees: '' }
 export function InstalmentCalculator() {
-  const [v, setV] = useLocalState('calc:instalment', emptyInst)
+  const [v, setV] = useState(emptyInst)
   const price = num(v.price), fees = num(v.fees)
   const monthsN = Number(v.months)
   const monthsErr = v.months !== '' && (!Number.isInteger(monthsN) || monthsN < 1 || monthsN > 60)
   const r = instalment(price, monthsErr ? 0 : monthsN, fees)
+  const sf = saveFirst(price, monthsErr ? 0 : monthsN, fees)
   const err = hasError(v.price, v.fees) || monthsErr
   const touched = v.price !== emptyInst.price || v.months !== emptyInst.months || v.fees !== emptyInst.fees
-  useCalcTracking('instalment', touched, !err && price > 0 && monthsN >= 1)
+  const ready = price > 0 && monthsN >= 1 && !monthsErr
+  useCalcTracking('instalment', touched, !err && ready)
 
   return (
     <Shell id="instalment" kicker="Tool B" title="Concert Instalment Calculator" onReset={() => setV(emptyInst)}
       intro={<>Splitting a payment changes <em>when</em> you pay, not <em>how much</em> you owe.</>}>
-      <div className="grid gap-10 lg:grid-cols-2">
+      <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
         <form className="space-y-4" onSubmit={e => e.preventDefault()} aria-label="Instalment inputs">
-          <MoneyField id="i-price" label="Concert ticket price" value={v.price} max={100_000} onChange={s => setV({ ...v, price: s })} />
+          <MoneyField id="i-price" label="Ticket price" value={v.price} max={100_000} onChange={s => setV(p => ({ ...p, price: s }))} />
           <div>
             <label htmlFor="i-months" className="field-label">Number of instalments</label>
             <input id="i-months" type="number" min={1} max={60} step={1} inputMode="numeric" className={`field ${monthsErr ? 'border-clay' : ''}`} value={v.months}
-              aria-invalid={monthsErr} aria-describedby="i-months-msg" onChange={e => setV({ ...v, months: e.target.value })} />
+              aria-invalid={monthsErr} aria-describedby="i-months-msg" onChange={e => setV(p => ({ ...p, months: e.target.value }))} />
             <p id="i-months-msg" className={`mt-1 text-sm ${monthsErr ? 'font-semibold text-clay' : 'text-taupe'}`} role={monthsErr ? 'alert' : undefined}>{monthsErr ? 'Enter a whole number from 1 to 60' : 'For example, 6 monthly payments'}</p>
-            <div className="mt-2 flex flex-wrap gap-2">{[3, 6, 12].map(n => <button key={n} type="button" onClick={() => setV({ ...v, months: String(n) })} className={`chip ring-2 ${String(n) === v.months ? 'bg-forest text-cream ring-forest' : 'ring-transparent hover:ring-forest'}`}>{n} months</button>)}</div>
+            <div className="mt-2 flex flex-wrap gap-2">{[3, 6, 12].map(n => <button key={n} type="button" aria-pressed={String(n) === v.months} onClick={() => setV(p => ({ ...p, months: String(n) }))} className="chip-btn">{n} months</button>)}</div>
           </div>
-          <MoneyField id="i-fees" label="Additional fees, if any (total)" hint="Processing, admin or late fees stated in the provider’s terms. Leave empty if none." value={v.fees} max={100_000} onChange={s => setV({ ...v, fees: s })} />
+          <MoneyField id="i-fees" label="Additional fees, if any (total)" hint="Processing or admin fees in the provider’s terms. Leave empty if none." value={v.fees} max={100_000} onChange={s => setV(p => ({ ...p, fees: s }))} />
         </form>
         <div className="space-y-4" aria-live="polite">
           <div className="grid grid-cols-2 gap-3">
             <Stat label="Monthly payment" value={rm(r.monthly)} big tone="forest" />
             <Stat label="Total repayment" value={rm(r.totalRepayment)} big />
-            <Stat label="Additional cost (fees)" value={rm(r.extraCost)} tone={r.extraCost > 0 ? 'clay' : 'ink'} />
-            <Stat label="Payments last" value={monthsErr || !monthsN ? '—' : `${monthsN} month${monthsN > 1 ? 's' : ''}`} />
+            <Stat label="Extra cost (fees)" value={rm(r.extraCost)} tone={r.extraCost > 0 ? 'clay' : 'ink'} />
+            <Stat label="Payments last" value={!ready ? '—' : `${monthsN} month${monthsN > 1 ? 's' : ''}`} />
           </div>
-          {price > 0 && monthsN >= 1 && !monthsErr && (
-            <div className="rounded-2xl bg-white/60 p-5 ring-1 ring-beige/60">
-              <p className="font-bold">The concert is one night. The payments are {monthsN} month{monthsN > 1 ? 's' : ''}.</p>
-              <div className="mt-3 flex flex-wrap gap-1.5" aria-hidden="true">
-                {Array.from({ length: Math.min(monthsN, 24) }, (_, k) => <span key={k} className="grid h-9 min-w-9 place-items-center rounded-lg bg-forest px-1 text-xs font-bold text-cream">M{k + 1}</span>)}
-                {monthsN > 24 && <span className="self-center text-sm font-semibold text-taupe">+{monthsN - 24} more</span>}
+          {ready && (
+            <>
+              <div className="rounded-2xl bg-white/60 p-5 ring-1 ring-beige/60">
+                <p className="font-bold">The concert is one night. The payments are {monthsN} month{monthsN > 1 ? 's' : ''}.</p>
+                <div className="mt-3 flex flex-wrap gap-1.5" aria-hidden="true">
+                  {Array.from({ length: Math.min(monthsN, 24) }, (_, k) => <span key={k} className="grid h-9 min-w-9 place-items-center rounded-lg bg-forest px-1 text-[13px] font-bold text-cream">M{k + 1}</span>)}
+                  {monthsN > 24 && <span className="self-center text-sm font-semibold text-taupe">+{monthsN - 24} more</span>}
+                </div>
               </div>
-              <p className="mt-3 text-[15px] text-taupe">{rm(r.monthly)} × {monthsN} = {rm(r.monthly * monthsN)}{Math.abs(r.monthly * monthsN - r.totalRepayment) > .009 ? ` (rounded; the total is ${rm(r.totalRepayment)})` : ''}.</p>
-            </div>
+              <div className="rounded-2xl bg-white/60 p-5 ring-1 ring-beige/60">
+                <p className="font-bold">Buy now vs save first</p>
+                <div className="mt-3 grid grid-cols-2 gap-3 text-[15px]">
+                  <div className="rounded-xl bg-sand/70 p-3">
+                    <p className="font-extrabold text-ink">Buy now</p>
+                    <p className="mt-1">Go now, pay {rm(r.monthly)} a month for {monthsN} month{monthsN > 1 ? 's' : ''}.</p>
+                    <p className="mt-2 font-bold tabular-nums">Total {rm(r.totalRepayment)}</p>
+                  </div>
+                  <div className="rounded-xl bg-forest/10 p-3">
+                    <p className="font-extrabold text-forest">Save first</p>
+                    <p className="mt-1">Save {rm(r.monthly)} a month and pay in full after about {sf.monthsToSave} month{sf.monthsToSave === 1 ? '' : 's'}.</p>
+                    <p className="mt-2 font-bold tabular-nums">Total {rm(sf.totalSaveFirst)}</p>
+                  </div>
+                </div>
+                <p className="mt-3 text-[15px] text-taupe">{sf.feesAvoided > 0 ? `Saving first avoids ${rm(sf.feesAvoided)} in fees, but you’d need to wait, and only if tickets are still available.` : 'With no fees, the total is the same either way. The difference is having the money before, rather than owing it after.'}</p>
+              </div>
+            </>
           )}
           <Disclaimer>Illustrative calculation only. It splits the price and fees evenly. Actual instalment terms, fees, rounding and payment conditions vary by provider. Check the total repayment amount and terms before committing.</Disclaimer>
         </div>
       </div>
+      {touched && ready && <MobileSummary items={[['Monthly', rm(r.monthly), false], ['Total', rm(r.totalRepayment), r.extraCost > 0]]} />}
     </Shell>
   )
 }
@@ -162,7 +199,7 @@ export function InstalmentCalculator() {
 /* ---------------- C. EPF Contribution Calculator ---------------- */
 const emptyEpf = { monthly: '20', years: '10', rate: '', project: false }
 export function EpfCalculator() {
-  const [v, setV] = useLocalState('calc:epf', emptyEpf)
+  const [v, setV] = useState(emptyEpf)
   const monthly = num(v.monthly)
   const yearsN = Number(v.years)
   const yearsErr = v.years !== '' && (!Number.isInteger(yearsN) || yearsN < 1 || yearsN > 60)
@@ -178,23 +215,23 @@ export function EpfCalculator() {
   return (
     <Shell id="epf" kicker="Tool C" title="EPF Contribution Calculator" onReset={() => setV(emptyEpf)}
       intro="See how voluntary contributions add up. The main result is your total contributions before dividends.">
-      <div className="grid gap-10 lg:grid-cols-2">
+      <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
         <form className="space-y-4" onSubmit={e => e.preventDefault()} aria-label="EPF inputs">
-          <MoneyField id="e-monthly" label="Monthly voluntary contribution" value={v.monthly} max={100_000} onChange={s => setV({ ...v, monthly: s })} hint="Only contribute what you can comfortably set aside." />
+          <MoneyField id="e-monthly" label="Monthly voluntary contribution" value={v.monthly} max={100_000} onChange={s => setV(p => ({ ...p, monthly: s }))} hint="Only contribute what you can comfortably set aside." />
           <div>
             <label htmlFor="e-years" className="field-label">Number of years</label>
-            <input id="e-years" type="number" min={1} max={60} step={1} inputMode="numeric" className={`field ${yearsErr ? 'border-clay' : ''}`} value={v.years} aria-invalid={yearsErr} aria-describedby="e-years-msg" onChange={e => setV({ ...v, years: e.target.value })} />
+            <input id="e-years" type="number" min={1} max={60} step={1} inputMode="numeric" className={`field ${yearsErr ? 'border-clay' : ''}`} value={v.years} aria-invalid={yearsErr} aria-describedby="e-years-msg" onChange={e => setV(p => ({ ...p, years: e.target.value }))} />
             <p id="e-years-msg" className={`mt-1 text-sm ${yearsErr ? 'font-semibold text-clay' : 'text-taupe'}`}>{yearsErr ? 'Enter a whole number from 1 to 60' : 'For example, 10 years'}</p>
           </div>
           <div className="rounded-2xl bg-sand/70 p-4">
-            <label className="flex cursor-pointer items-start gap-3 font-bold">
-              <input type="checkbox" className="mt-1 h-5 w-5 accent-[#1C6E47]" checked={v.project} onChange={e => setV({ ...v, project: e.target.checked })} />
-              <span>Show an illustrative projection with a dividend rate I choose<span className="block text-sm font-normal text-taupe">Optional. This is an assumption for illustration, not a prediction.</span></span>
+            <label className="flex min-h-11 cursor-pointer items-start gap-3 font-bold">
+              <input type="checkbox" className="mt-1 h-6 w-6 shrink-0 accent-[#1C6E47]" checked={v.project} onChange={e => setV(p => ({ ...p, project: e.target.checked }))} />
+              <span>Show an illustrative projection with a dividend rate I choose<span className="block text-sm font-normal text-taupe">Optional. Your own assumption for illustration, not a prediction.</span></span>
             </label>
             {v.project && (
               <div className="mt-4">
                 <label htmlFor="e-rate" className="field-label">Assumed annual dividend rate (%)</label>
-                <input id="e-rate" inputMode="decimal" className={`field ${rateErr ? 'border-clay' : ''}`} placeholder="Type a rate, e.g. 3" value={v.rate} aria-invalid={rateErr} onChange={e => setV({ ...v, rate: e.target.value })} />
+                <input id="e-rate" inputMode="decimal" className={`field ${rateErr ? 'border-clay' : ''}`} placeholder="Type a rate, e.g. 3" value={v.rate} aria-invalid={rateErr} onChange={e => setV(p => ({ ...p, rate: e.target.value }))} />
                 {rateErr && <p className="mt-1 text-sm font-semibold text-clay" role="alert">Enter a rate between 0 and 15</p>}
               </div>
             )}
@@ -203,7 +240,7 @@ export function EpfCalculator() {
         <div className="space-y-4" aria-live="polite">
           <div className="grid grid-cols-2 gap-3">
             <Stat label="Total contributions before dividends" value={rm(r.totalContributions)} big tone="forest" />
-            <Stat label={useRate ? `Illustration at ${rateN}% a year` : 'Illustrative projection'} value={useRate && r.projected !== null ? rm(r.projected) : 'Off'} big={useRate} />
+            <Stat label={useRate ? `Illustration at ${rateN}% a year (not guaranteed)` : 'Illustrative projection'} value={useRate && r.projected !== null ? rm(r.projected) : 'Off'} big={useRate} />
           </div>
           {monthly > 0 && yearsN >= 1 && !yearsErr && (
             <p className="text-[15px] text-taupe">{rm(monthly)} × 12 months × {yearsN} year{yearsN > 1 ? 's' : ''} = <strong className="text-ink">{rm(r.totalContributions)}</strong> contributed.</p>
@@ -211,7 +248,7 @@ export function EpfCalculator() {
           {r.yearly.length > 0 && (
             <div className="rounded-2xl bg-white/60 p-5 ring-1 ring-beige/60">
               <p className="font-bold">Year by year</p>
-              <div className="mt-4 flex h-40 items-end gap-1" role="img" aria-label={`Contributions grow to ${rm(r.totalContributions)} after ${r.yearly.length} years`}>
+              <div className="mt-4 flex h-36 items-end gap-0.5 sm:h-40 sm:gap-1" role="img" aria-label={`Contributions grow to ${rm(r.totalContributions)} after ${r.yearly.length} years`}>
                 {r.yearly.map(y => (
                   <div key={y.year} className="relative flex h-full flex-1 items-end" title={`Year ${y.year}: ${rm(y.contributions)} contributed${y.projected !== null ? `, ${rm(y.projected)} illustrated` : ''}`}>
                     {y.projected !== null && <div className="absolute bottom-0 w-full rounded-t bg-gold/70" style={{ height: `${(y.projected / maxBar) * 100}%` }} />}
@@ -219,8 +256,8 @@ export function EpfCalculator() {
                   </div>
                 ))}
               </div>
-              <div className="mt-2 flex justify-between text-xs font-semibold text-taupe"><span>Year 1</span><span>Year {r.yearly.length}</span></div>
-              {useRate && <p className="mt-3 flex items-center gap-4 text-sm"><span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-forest" />Contributions</span><span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-gold/70" />Illustration incl. assumed dividends</span></p>}
+              <div className="mt-2 flex justify-between text-[13px] font-semibold text-taupe"><span>Year 1</span><span>Year {r.yearly.length}</span></div>
+              {useRate && <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"><span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-forest" />Contributions</span><span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-gold/70" />Illustration with your assumed rate</span></p>}
             </div>
           )}
           <Disclaimer>EPF dividends are declared yearly, vary and are not guaranteed. Any projection here uses your own assumed rate and a simplified method. It is not a forecast or a financial promise. i-Simpan is available to eligible Malaysian citizens and permanent residents who are registered EPF members and below 75 years old. Contributions are subject to EPF terms and conditions, and withdrawals follow EPF rules. See <Link className="font-bold underline" to="/decode/epf-i-simpan">EPF and i-Simpan</Link>.</Disclaimer>
@@ -234,8 +271,8 @@ export function EpfCalculator() {
 interface Row { id: number; name: string; price: string }
 const starter: Row[] = [{ id: 1, name: '', price: '' }]
 export function SubscriptionCalculator() {
-  const [rows, setRows] = useLocalState<Row[]>('calc:subs', starter)
-  const nextId = useRef(Math.max(0, ...rows.map(r => r.id)) + 1)
+  const [rows, setRows] = useState<Row[]>(starter)
+  const nextId = useRef(2)
   const [announce, setAnnounce] = useState('')
   const items = rows.map(r => ({ name: r.name.trim(), price: num(r.price) })).filter(i => i.price > 0 || i.name)
   const r = subscriptions(items)
@@ -250,32 +287,32 @@ export function SubscriptionCalculator() {
   return (
     <Shell id="subscriptions" kicker="Tool D" title="Subscription Cost Calculator" onReset={() => { nextId.current = 2; setRows(starter) }}
       intro="List everything that charges you every month. Small recurring payments add up faster than you think.">
-      <div className="grid gap-10 lg:grid-cols-2">
+      <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
         <form onSubmit={e => e.preventDefault()} aria-label="Subscriptions" className="space-y-3">
           {rows.map((x, k) => (
-            <div key={x.id} className="grid grid-cols-[1fr_9rem_auto] items-end gap-2">
-              <div>
+            <div key={x.id} className="grid grid-cols-[1fr_6.5rem_auto] items-end gap-2 sm:grid-cols-[1fr_9rem_auto]">
+              <div className="min-w-0">
                 <label htmlFor={`s-name-${x.id}`} className={k ? 'sr-only' : 'field-label'}>Subscription name</label>
-                <input id={`s-name-${x.id}`} className="field" maxLength={40} placeholder="e.g. Music streaming" value={x.name} onChange={e => update(x.id, { name: e.target.value })} />
+                <input id={`s-name-${x.id}`} className="field" maxLength={40} placeholder="e.g. Music" value={x.name} onChange={e => update(x.id, { name: e.target.value })} />
               </div>
               <div>
-                <label htmlFor={`s-price-${x.id}`} className={k ? 'sr-only' : 'field-label'}>Monthly price (RM)</label>
-                <input id={`s-price-${x.id}`} inputMode="decimal" className={`field ${!Number.isFinite(parseAmount(x.price)) ? 'border-clay' : ''}`} placeholder="0.00" value={x.price}
+                <label htmlFor={`s-price-${x.id}`} className={k ? 'sr-only' : 'field-label'}>RM / month</label>
+                <input id={`s-price-${x.id}`} inputMode="decimal" className={`field px-3 ${!Number.isFinite(parseAmount(x.price)) ? 'border-clay' : ''}`} placeholder="0.00" value={x.price}
                   aria-invalid={!Number.isFinite(parseAmount(x.price))} onChange={e => update(x.id, { price: e.target.value })} />
               </div>
-              <button type="button" onClick={() => remove(x.id)} className="grid h-[52px] w-12 place-items-center rounded-2xl text-taupe ring-2 ring-beige hover:bg-sand hover:text-clay" aria-label={`Remove ${x.name || `row ${k + 1}`}`}>✕</button>
+              <button type="button" onClick={() => remove(x.id)} className="grid h-[52px] w-11 place-items-center rounded-2xl text-taupe ring-2 ring-beige hover:bg-sand hover:text-clay" aria-label={`Remove ${x.name || `row ${k + 1}`}`}>✕</button>
             </div>
           ))}
           {err && <p className="text-sm font-semibold text-clay" role="alert">Prices must be numbers, like 14.90</p>}
           <div className="flex flex-wrap gap-2 pt-2">
-            <button type="button" className="btn-secondary px-5 py-2.5" onClick={() => add()} disabled={rows.length >= 30}>+ Add subscription</button>
-            {['Music', 'Video streaming', 'Cloud storage', 'Gaming', 'Study app'].map(n => <button key={n} type="button" className="chip ring-2 ring-transparent hover:ring-forest" onClick={() => add(n)}>+ {n}</button>)}
+            <button type="button" className="btn-secondary px-5" onClick={() => add()} disabled={rows.length >= 30}>+ Add subscription</button>
+            {['Music', 'Video streaming', 'Cloud storage', 'Gaming', 'Study app'].map(n => <button key={n} type="button" className="chip-btn" onClick={() => add(n)}>+ {n}</button>)}
           </div>
           <p className="sr-only" aria-live="polite">{announce}</p>
         </form>
         <div className="space-y-4" aria-live="polite">
           <div className="grid grid-cols-2 gap-3">
-            <Stat label="Number of subscriptions" value={r.count} />
+            <Stat label="Subscriptions" value={r.count} />
             <Stat label="Monthly total" value={rm(r.monthly)} tone="forest" />
             <Stat label="Yearly total" value={rm(r.annual)} big tone="clay" />
             <Stat label="Over 3 years" value={rm(r.threeYears)} big />
@@ -284,10 +321,10 @@ export function SubscriptionCalculator() {
             <div className="rounded-2xl bg-white/60 p-5 ring-1 ring-beige/60">
               <p className="font-bold">How it piles up</p>
               <div className="mt-4 space-y-3">
-                {[[1, 'This month'], [6, 'After 6 months'], [12, 'After 1 year']].map(([m, l]) => (
-                  <div key={l as string}>
-                    <div className="flex justify-between text-sm font-semibold"><span>{l}</span><span className="tabular-nums">{rm(r.monthly * (m as number))}</span></div>
-                    <div className="mt-1 h-3 rounded-full bg-sand"><div className="h-full rounded-full bg-clay transition-all duration-500" style={{ width: `${((m as number) / 12) * 100}%` }} /></div>
+                {([[1, 'This month'], [6, 'After 6 months'], [12, 'After 1 year']] as const).map(([m, l]) => (
+                  <div key={l}>
+                    <div className="flex justify-between text-sm font-semibold"><span>{l}</span><span className="tabular-nums">{rm(r.monthly * m)}</span></div>
+                    <div className="mt-1 h-3 rounded-full bg-sand"><div className="h-full rounded-full bg-clay transition-all duration-500" style={{ width: `${(m / 12) * 100}%` }} /></div>
                   </div>
                 ))}
               </div>
@@ -297,6 +334,7 @@ export function SubscriptionCalculator() {
           <Disclaimer>Totals assume each price stays the same every month. Prices, taxes and renewal terms depend on each service.</Disclaimer>
         </div>
       </div>
+      {touched && r.monthly > 0 && <MobileSummary items={[['Monthly', rm(r.monthly), false], ['Yearly', rm(r.annual), true]]} />}
     </Shell>
   )
 }

@@ -10,7 +10,8 @@ const Quiz = lazy(() => import('./pages/Quiz'))
 const Scenarios = lazy(() => import('./pages/Scenarios'))
 const About = lazy(() => import('./pages/About'))
 const Privacy = lazy(() => import('./pages/Privacy'))
-const Dashboard = lazy(() => import('./pages/Dashboard'))
+const RealityCheck = lazy(() => import('./pages/RealityCheck'))
+const Glossary = lazy(() => import('./pages/Glossary'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 const Loading = () => (
@@ -31,7 +32,8 @@ export default function App() {
         <Route path="scenarios" element={<Suspense fallback={<Loading />}><Scenarios /></Suspense>} />
         <Route path="about" element={<Suspense fallback={<Loading />}><About /></Suspense>} />
         <Route path="privacy" element={<Suspense fallback={<Loading />}><Privacy /></Suspense>} />
-        <Route path="dashboard" element={<Suspense fallback={<Loading />}><Dashboard /></Suspense>} />
+        <Route path="reality-check" element={<Suspense fallback={<Loading />}><RealityCheck /></Suspense>} />
+        <Route path="glossary" element={<Suspense fallback={<Loading />}><Glossary /></Suspense>} />
         <Route path="*" element={<Suspense fallback={<Loading />}><NotFound /></Suspense>} />
       </Route>
     </Routes>

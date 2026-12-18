@@ -5,9 +5,10 @@
 import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { TOPICS } from '../src/data/topics.ts'
+import { STATIC_ROUTES } from '../src/data/nav.ts'
 
 const dist = 'dist'
-const routes = ['decode', 'tools', 'quiz', 'scenarios', 'about', 'privacy', 'dashboard', ...TOPICS.map(t => `decode/${t.slug}`)]
+const routes = [...STATIC_ROUTES, ...TOPICS.map(t => `decode/${t.slug}`)]
 for (const r of routes) {
   mkdirSync(join(dist, r), { recursive: true })
   copyFileSync(join(dist, 'index.html'), join(dist, r, 'index.html'))

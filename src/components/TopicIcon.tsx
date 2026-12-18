@@ -33,6 +33,17 @@ export function TopicIcon({ slug, className = 'h-14 w-14' }: { slug: TopicSlug |
     'emergency-funds': <>
       <path d="M10 34a22 22 0 0 1 44 0z" fill={g} /><path d="M32 12v40a5 5 0 0 1-10 0" fill="none" stroke={d} strokeWidth="3.5" strokeLinecap="round" />
       <path d="M10 34c4-4 7-4 11 0 4-4 7-4 11 0 4-4 7-4 11 0 4-4 7-4 11 0" fill={c} /></>,
+    'social-spending': <>
+      <circle cx="22" cy="26" r="9" fill={g} /><circle cx="42" cy="26" r="9" fill={gold} />
+      <path d="M8 54c1-9 7-14 14-14s13 5 14 14z" fill={g} /><path d="M28 54c1-9 7-14 14-14s13 5 14 14z" fill={gold} />
+      <rect x="26" y="8" width="12" height="9" rx="3" fill={c} stroke={d} strokeWidth="2.5" /><path d="M30 12.5h4" stroke={clay} strokeWidth="2.5" strokeLinecap="round" /></>,
+    'reality-check': <>
+      <rect x="10" y="10" width="44" height="44" rx="10" fill={c} stroke={d} strokeWidth="3" />
+      <rect x="17" y="36" width="7" height="11" rx="2" fill={b} /><rect x="28.5" y="28" width="7" height="19" rx="2" fill={gold} /><rect x="40" y="20" width="7" height="27" rx="2" fill={g} />
+      <path d="M16 22l8-5 6 4 10-7" fill="none" stroke={clay} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></>,
+    glossary: <>
+      <path d="M12 14h18a4 4 0 0 1 4 4v34a4 4 0 0 0-4-4H12z" fill={g} /><path d="M52 14H34a4 4 0 0 0-4 4v34a4 4 0 0 1 4-4h18z" fill={gold} />
+      <path d="M38 24h9M38 30h9M38 36h6" stroke={d} strokeWidth="2.5" strokeLinecap="round" /><path d="M17 26l4 8 4-8M18.5 31h5" fill="none" stroke={c} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></>,
   }
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">

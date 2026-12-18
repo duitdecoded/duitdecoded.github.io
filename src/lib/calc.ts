@@ -3,28 +3,34 @@
 const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100
 
 export interface BudgetInput {
-  allowance: number; partTime: number
-  food: number; transport: number; phone: number; subscriptions: number; education: number; other: number
+  allowance: number; partTime: number; internship?: number
+  /** Essentials */
+  housing?: number; food: number; transport: number; phone: number; education: number
+  /** Other spending */
+  subscriptions: number; other: number
   savings: number
 }
 export interface BudgetResult {
-  totalIncome: number; totalExpenses: number; savings: number
+  totalIncome: number; essentials: number; otherSpending: number; totalExpenses: number; savings: number
   remaining: number; savingsPct: number
-  breakdown: { key: string; label: string; amount: number; share: number }[]
+  breakdown: { key: string; label: string; amount: number; share: number; group: 'essential' | 'other' | 'savings' }[]
 }
 export function budget(i: BudgetInput): BudgetResult {
-  const totalIncome = round2(i.allowance + i.partTime)
-  const parts: [string, string, number][] = [
-    ['food', 'Food', i.food], ['transport', 'Transport', i.transport], ['phone', 'Phone bills', i.phone],
-    ['subscriptions', 'Subscriptions', i.subscriptions], ['education', 'Education', i.education], ['other', 'Other spending', i.other],
+  const totalIncome = round2(i.allowance + i.partTime + (i.internship ?? 0))
+  const ess: [string, string, number][] = [
+    ['housing', 'Rent and housing', i.housing ?? 0], ['food', 'Food', i.food], ['transport', 'Transport', i.transport],
+    ['phone', 'Phone and internet', i.phone], ['education', 'Education', i.education],
   ]
-  const totalExpenses = round2(parts.reduce((a, [, , v]) => a + v, 0))
+  const oth: [string, string, number][] = [['subscriptions', 'Subscriptions', i.subscriptions], ['other', 'Fun and other spending', i.other]]
+  const sum = (xs: [string, string, number][]) => round2(xs.reduce((a, [, , v]) => a + v, 0))
+  const essentials = sum(ess), otherSpending = sum(oth)
+  const totalExpenses = round2(essentials + otherSpending)
   const remaining = round2(totalIncome - totalExpenses - i.savings)
   const savingsPct = totalIncome > 0 ? (i.savings / totalIncome) * 100 : 0
   const base = totalExpenses + i.savings
-  const breakdown = [...parts, ['savings', 'Savings', i.savings] as [string, string, number]]
-    .map(([key, label, amount]) => ({ key, label, amount, share: base > 0 ? amount / base : 0 }))
-  return { totalIncome, totalExpenses, savings: round2(i.savings), remaining, savingsPct, breakdown }
+  const row = (group: 'essential' | 'other' | 'savings') => ([key, label, amount]: [string, string, number]) => ({ key, label, amount, group, share: base > 0 ? amount / base : 0 })
+  const breakdown = [...ess.map(row('essential')), ...oth.map(row('other')), row('savings')(['savings', 'Savings', i.savings])]
+  return { totalIncome, essentials, otherSpending, totalExpenses, savings: round2(i.savings), remaining, savingsPct, breakdown }
 }
 
 export interface InstalmentResult { monthly: number; totalRepayment: number; extraCost: number }
@@ -33,6 +39,21 @@ export function instalment(price: number, n: number, fees: number): InstalmentRe
   if (!(n >= 1)) return { monthly: 0, totalRepayment: 0, extraCost: 0 }
   const totalRepayment = round2(price + fees)
   return { monthly: round2(totalRepayment / n), totalRepayment, extraCost: round2(fees) }
+}
+
+export interface SaveFirstResult {
+  /** Months needed to save the price if you set aside the same amount as the instalment each month. */
+  monthsToSave: number
+  /** Total paid when saving first (the price, with no instalment fees). */
+  totalSaveFirst: number
+  /** Fees avoided by saving first. */
+  feesAvoided: number
+}
+/** Buy now vs save first: save the same monthly amount as the instalment, then pay in full. Illustrative. */
+export function saveFirst(price: number, n: number, fees: number): SaveFirstResult {
+  const { monthly } = instalment(price, n, fees)
+  if (!(monthly > 0) || !(price > 0)) return { monthsToSave: 0, totalSaveFirst: 0, feesAvoided: 0 }
+  return { monthsToSave: Math.ceil(round2(price / monthly) - 1e-9), totalSaveFirst: round2(price), feesAvoided: round2(fees) }
 }
 
 export interface EpfResult {

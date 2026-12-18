@@ -2,7 +2,7 @@ import { SITE } from '../config'
 
 export type TopicSlug =
   | 'epf-i-simpan' | 'budi95-petrol' | 'credit-cards' | 'buy-now-pay-later'
-  | 'concert-instalments' | 'internship-scams' | 'subscriptions' | 'emergency-funds'
+  | 'concert-instalments' | 'internship-scams' | 'subscriptions' | 'emergency-funds' | 'social-spending'
 
 export interface Source { label: string; url: string; publisher: string; note?: string }
 
@@ -19,6 +19,8 @@ export interface Topic {
   tool: { label: string; to: string; blurb: string }
   sources: Source[]
   extraDisclaimer?: string
+  /** Date the content and sources were last reviewed. Defaults to SITE.sourcesCheckedOn. */
+  updated?: string
 }
 
 const S = {
@@ -277,7 +279,61 @@ export const TOPICS: Topic[] = [
     tool: { label: 'Student Budget Calculator', to: '/tools#budget', blurb: 'Find a realistic monthly amount to set aside.' },
     sources: [S.bnmConsumers, S.finEd],
   },
+  {
+    slug: 'social-spending',
+    title: 'Financial pressure and social spending',
+    short: 'When keeping up with friends costs more than you planned.',
+    category: 'Lifestyle',
+    intro: 'Mamak at midnight, a birthday dinner, a weekend trip, matching concert tickets. None of it feels expensive on its own, until you check your balance in week three.',
+    explanation: [
+      'Social spending is money you spend to join in: eating out, outings, gifts, trips and events with friends. It’s a normal and important part of student life. The problem starts when it happens without a plan, or when you feel you can’t say no.',
+      'Pressure can be loud (“Come lah, everyone’s going!”) or quiet, like scrolling past photos and feeling left out. Either way, it can push you to spend money meant for food, transport or savings, or to use BNPL or instalments for things you hadn’t planned to buy.',
+      'You don’t have to choose between your friends and your budget. Setting a social spending limit, suggesting cheaper plans and being honest early usually works better than quietly overspending and stressing later.',
+    ],
+    example: {
+      title: 'One weekend, three invites',
+      lines: [
+        'Friday: birthday dinner, your share RM45',
+        'Saturday: movie and snacks, RM30',
+        'Sunday: café hangout, RM25',
+        'Weekend total: RM100, which could be a fifth of a RM500 monthly allowance',
+        'A planned alternative: join the dinner, suggest a picnic instead of the café, skip one. Total: about RM55',
+      ],
+      note: 'Illustrative amounts. Your own costs and allowance will be different.',
+    },
+    remember: [
+      'Decide a monthly “fun money” amount when your allowance or pay arrives, and stick to it.',
+      'It’s okay to say: “I’m on a budget this month, can we do something cheaper?” Most friends understand.',
+      'Suggest low-cost plans: potluck, picnic, campus events, study sessions with snacks.',
+      'Don’t use BNPL or instalments just to keep up with a group plan.',
+      'If money worries are affecting your studies or wellbeing, talk to someone you trust or your university’s counselling service.',
+    ],
+    mistakes: [
+      'Saying yes to everything, then cutting back on food or transport later in the month.',
+      'Splitting bills equally when you ordered much less, every single time.',
+      'Comparing your spending to curated social media posts.',
+      'Borrowing from friends to cover outings, then feeling stressed about paying them back.',
+    ],
+    tool: { label: 'Money Reality Check', to: '/reality-check', blurb: 'Before you say yes, see how a plan fits with the rest of your month.' },
+    sources: [S.finEd, S.bnmConsumers],
+  },
 ]
+
+/** Related topics shown at the bottom of each topic page. */
+export const RELATED: Record<TopicSlug, TopicSlug[]> = {
+  'epf-i-simpan': ['emergency-funds', 'subscriptions', 'social-spending'],
+  'budi95-petrol': ['social-spending', 'emergency-funds', 'subscriptions'],
+  'credit-cards': ['buy-now-pay-later', 'concert-instalments', 'emergency-funds'],
+  'buy-now-pay-later': ['credit-cards', 'concert-instalments', 'social-spending'],
+  'concert-instalments': ['buy-now-pay-later', 'social-spending', 'credit-cards'],
+  'internship-scams': ['emergency-funds', 'credit-cards', 'subscriptions'],
+  subscriptions: ['social-spending', 'buy-now-pay-later', 'emergency-funds'],
+  'emergency-funds': ['epf-i-simpan', 'social-spending', 'internship-scams'],
+  'social-spending': ['concert-instalments', 'buy-now-pay-later', 'emergency-funds'],
+}
+
+/** Topic categories, in display order, for the Decode Your Money filters. */
+export const CATEGORIES = ['Saving', 'Spending', 'Credit', 'Scams', 'Lifestyle'] as const
 
 export const topicBySlug = (slug: string | undefined) => TOPICS.find(t => t.slug === slug)
 

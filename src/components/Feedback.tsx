@@ -85,7 +85,7 @@ export function Feedback({ page }: { page: string }) {
       <div>
         <label htmlFor={`${page}-comment`} className="field-label">Anything else? (optional)</label>
         <textarea id={`${page}-comment`} className="field min-h-24" maxLength={500} value={comment} onChange={e => setComment(e.target.value)} placeholder="What should we explain better?" />
-        <p className="mt-1 text-right text-xs text-taupe">{comment.length}/500</p>
+        <p className="mt-1 text-right text-[13px] text-taupe">{comment.length}/500</p>
       </div>
       {err && <p className="font-semibold text-clay" role="alert">{err}</p>}
       {status === 'error' && <p className="font-semibold text-clay" role="alert">Sorry, we couldn’t send that. Check your connection and try again.</p>}

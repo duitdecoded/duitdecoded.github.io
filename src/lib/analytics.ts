@@ -4,7 +4,7 @@ import { readLocal, writeLocal } from './storage'
 /**
  * Anonymous engagement tracking.
  * - GA4 (if VITE_GA_MEASUREMENT_ID is set) receives every event.
- * - Supabase (if configured) stores a small anonymous copy so the campaign dashboard can show real totals.
+ * - Supabase (if configured) stores a small anonymous copy so the campaign team can see real totals privately.
  * No names, emails or other personal details are ever sent. The session id is a random value
  * kept in this browser only, used to count unique visitors.
  */
@@ -114,24 +114,5 @@ export async function insertRow(table: 'events' | 'poll_responses' | 'feedback',
   if (!res.ok) throw new Error(`Supabase insert failed (${res.status})`)
 }
 
-export interface CampaignStats {
-  total_visitors: number; total_page_views: number; instagram_visitors: number; instagram_clicks: number
-  quiz_starts: number; quiz_completions: number; average_quiz_score: number | null
-  calculator_interactions: number; calculator_completions: number
-  scenario_selections: number; poll_responses: number; feedback_submissions: number; average_rating: number | null
-  top_topics: { topic: string; views: number }[]
-  calculators: { tool: string; interactions: number; completions: number }[]
-  poll_breakdown: { topic: string; votes: number }[]
-  since: string | null
-}
-
-/** Reads aggregate totals only, through a security-definer database function. */
-export async function fetchStats(): Promise<CampaignStats> {
-  const res = await fetch(`${ENV.supabaseUrl}/rest/v1/rpc/campaign_stats`, {
-    method: 'POST',
-    headers: { apikey: ENV.supabaseAnonKey, Authorization: `Bearer ${ENV.supabaseAnonKey}`, 'Content-Type': 'application/json' },
-    body: '{}',
-  })
-  if (!res.ok) throw new Error(`Could not load stats (${res.status})`)
-  return (await res.json()) as CampaignStats
-}
+// Campaign totals are not shown on the public site. Run `select public.campaign_stats();`
+// in your own Supabase SQL Editor (see README.md) to see them privately.

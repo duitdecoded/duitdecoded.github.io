@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { budget, epf, instalment, subscriptions } from '../src/lib/calc.ts'
+import { budget, epf, instalment, saveFirst, subscriptions } from '../src/lib/calc.ts'
 import { parseAmount, rm } from '../src/lib/format.ts'
 
 test('budget: totals, remaining balance and savings %', () => {
@@ -70,4 +70,30 @@ test('parseAmount handles empty, commas and invalid input', () => {
 
 test('rm formats ringgit', () => {
   assert.match(rm(1234.5), /RM\s?1,234\.50/)
+})
+
+test('budget: internship income, essentials and other spending are grouped', () => {
+  const r = budget({ allowance: 500, partTime: 0, internship: 800, housing: 400, food: 300, transport: 100, phone: 40, education: 60, subscriptions: 30, other: 120, savings: 150 })
+  assert.equal(r.totalIncome, 1300)
+  assert.equal(r.essentials, 900)
+  assert.equal(r.otherSpending, 150)
+  assert.equal(r.totalExpenses, 1050)
+  assert.equal(r.remaining, 100)
+  assert.ok(Math.abs(r.savingsPct - 11.538) < 0.01)
+})
+
+test('save first: same monthly amount, no fees', () => {
+  assert.deepEqual(saveFirst(600, 6, 0), { monthsToSave: 6, totalSaveFirst: 600, feesAvoided: 0 })
+  const r = saveFirst(600, 6, 30) // instalment RM105/month; saving RM105/month reaches RM600 in 6 months
+  assert.equal(r.monthsToSave, 6)
+  assert.equal(r.feesAvoided, 30)
+  assert.equal(saveFirst(1200, 12, 120).monthsToSave, 11) // RM110/month → 10.9 months → 11
+  assert.equal(saveFirst(0, 6, 0).monthsToSave, 0)
+})
+
+import { rm0 } from '../src/lib/format.ts'
+test('negative amounts format as −RM', () => {
+  assert.equal(rm(-110), '−RM110.00')
+  assert.equal(rm(0), 'RM0.00')
+  assert.equal(rm0(-1200), '−RM1,200')
 })

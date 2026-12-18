@@ -6,21 +6,27 @@
 
 | Page | Route | Highlights |
 |---|---|---|
-| Home | `/` | Hero, 8 topic cards, quiz call-to-action, featured Reels, poll |
-| Decode Your Money | `/decode`, `/decode/:slug` | 8 topic guides, each with an example, tips, mistakes, official sources and dates, a Reel link and feedback |
-| Money Tools | `/tools` (`#budget`, `#instalment`, `#epf`, `#subscriptions`) | 4 live calculators. Inputs are saved in localStorage |
-| Money IQ Quiz | `/quiz` | 19 questions, instant feedback, saved progress, results, share, restart |
-| What Would You Do? | `/scenarios` | 6 scenarios × 3 choices with consequences |
-| About Us | `/about` | Mission and educational disclaimer (`#disclaimer`) |
+| Home | `/` | Hero, campaign intro, Reality Check feature, topics, tools, quiz and stories, Reels, Instagram, poll |
+| Decode Your Money | `/decode`, `/decode/:slug` | 9 topic guides with search and category filters (`?q=`, `?cat=`). Each has an example, tips, mistakes, official sources, a last-updated date, related topics and feedback |
+| Money Tools | `/tools` (`#budget`, `#instalment`, `#epf`, `#subscriptions`) | 4 live calculators. **Inputs are never saved or sent** |
+| Money IQ | `/quiz` | 19 questions one at a time, instant feedback, saved progress, score by topic, share, restart |
+| What Would You Do? | `/scenarios` | 6 story-style scenarios × 3 choices, consequences, the more informed choice and why, a takeaway |
+| Money Reality Check | `/reality-check` | Before-you-buy check: what's left, total cost, monthly payment, month-by-month cash flow, buy now vs save first, trade-offs. Runs in the browser; nothing saved or sent |
+| Money Slang Decoder | `/glossary` | 26 money terms with search and groups (`?q=`, `?group=`) |
+| About | `/about` | Mission, who it's for, non-affiliation and educational disclaimer (`#disclaimer`) |
 | Privacy notice | `/privacy` | What is and isn't collected |
-| Dashboard | `/dashboard` | Real campaign totals from Supabase. Shows "—" until data exists |
+
+There is **no public dashboard**. To see campaign totals privately, sign in to Supabase and run `select public.campaign_stats();` in the SQL Editor.
 
 Key files:
 - `src/config.ts`: **Instagram username**, the date sources were checked, and environment settings
 - `src/data/topics.ts`: topic content and official sources
 - `src/data/reels.ts`: Reel cards. **Paste each Reel's Instagram URL here**
 - `src/data/quiz.ts`, `src/data/scenarios.ts`: quiz questions and scenarios
-- `src/lib/calc.ts`: calculator maths (pure functions, unit-tested)
+- `src/data/nav.ts`: menu items and the list of routes built for GitHub Pages
+- `src/data/glossary.ts`: Money Slang Decoder terms
+- `src/lib/calc.ts`, `src/lib/reality.ts`: calculator and Reality Check maths (pure functions, unit-tested)
+- `src/features/multiverse/`: **Money Multiverse** groundwork (story format, engine, tests). Not live yet; see its README
 - `src/lib/analytics.ts`: GA4 and Supabase event tracking
 - `supabase/schema.sql`: database tables, security rules and the stats function
 
@@ -36,7 +42,7 @@ npm run build      # production build in dist/
 npm run preview    # serve the production build
 ```
 
-The site runs fully without any keys. Analytics simply stay off and the dashboard shows "Data unavailable".
+The site runs fully without any keys. Analytics simply stay off.
 
 ## Configuration placeholders
 
@@ -57,7 +63,7 @@ The site runs fully without any keys. Analytics simply stay off and the dashboar
 1. Create a free project at supabase.com.
 2. Open **SQL Editor → New query**, paste all of `supabase/schema.sql`, and click **Run**.
 3. Copy the Project URL and anon key into `.env.local` (and into your hosting provider's environment variables).
-4. Restart `npm run dev`, browse the site, then open `/dashboard`. The totals come from your real visits.
+4. Restart `npm run dev` and browse the site. To see totals, run `select public.campaign_stats();` in the Supabase SQL Editor (private, signed in).
 
 **Tables**
 
@@ -68,7 +74,7 @@ The site runs fully without any keys. Analytics simply stay off and the dashboar
 | `feedback` | `session_id`, `page`, `helpful`, `learned`, `rating` 1–5, `next_topic`, `comment` ≤ 500, `created_at` | Anonymous feedback |
 
 - Row Level Security is on for all three tables. Visitors can only insert rows.
-- `campaign_stats()` returns totals only and never individual rows or comments.
+- `campaign_stats()` returns totals only and never individual rows or comments. Visitors can't call it; only you can, in the SQL Editor.
 - To read comments, use the Supabase **Table Editor** (your private login).
 - `session_id` is a random UUID made in the visitor's browser. No names, emails, phone numbers, IC, bank details, passwords or OTPs are ever collected. The comment box also blocks obvious phone numbers, emails and 6-digit codes.
 

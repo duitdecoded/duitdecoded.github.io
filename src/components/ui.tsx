@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import { SITE } from '../config'
 
 export function usePageTitle(title: string) {
@@ -7,10 +8,10 @@ export function usePageTitle(title: string) {
 
 export function PageHeader({ eyebrow, title, children }: { eyebrow?: string; title: ReactNode; children?: ReactNode }) {
   return (
-    <section className="container-dd pt-14 pb-8 sm:pt-20">
+    <section className="container-dd pt-10 pb-6 sm:pt-16 sm:pb-8">
       {eyebrow && <p className="eyebrow animate-rise">{eyebrow}</p>}
-      <h1 className="mt-3 max-w-3xl text-4xl sm:text-6xl animate-rise" style={{ animationDelay: '60ms' }}>{title}</h1>
-      {children && <div className="mt-5 max-w-2xl text-lg text-taupe animate-rise" style={{ animationDelay: '120ms' }}>{children}</div>}
+      <h1 className="mt-3 max-w-3xl text-[2.25rem] leading-[1.08] sm:text-6xl animate-rise" style={{ animationDelay: '60ms' }}>{title}</h1>
+      {children && <div className="mt-4 max-w-2xl text-lg text-taupe animate-rise" style={{ animationDelay: '120ms' }}>{children}</div>}
     </section>
   )
 }
@@ -56,6 +57,39 @@ export function Stat({ label, value, tone = 'ink', big = false }: { label: strin
     <div className="rounded-2xl bg-white/60 p-4 ring-1 ring-beige/60">
       <p className="text-sm font-semibold text-taupe">{label}</p>
       <p className={`mt-1 font-extrabold tabular-nums ${big ? 'text-3xl sm:text-4xl' : 'text-2xl'} ${c}`}>{value}</p>
+    </div>
+  )
+}
+
+export function SectionHead({ eyebrow, title, id, link }: { eyebrow: string; title: ReactNode; id?: string; link?: { to: string; label: string } }) {
+  return (
+    <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+      <div>
+        <p className="eyebrow">{eyebrow}</p>
+        <h2 id={id} className="mt-2 text-3xl sm:text-5xl">{title}</h2>
+      </div>
+      {link && <Link to={link.to} className="link-arrow">{link.label} →</Link>}
+    </div>
+  )
+}
+
+/** Page header with optional sub-navigation; mobile-first type scale. */
+export function LastUpdated({ date }: { date: string }) {
+  return <p className="text-sm font-semibold text-taupe">Last updated: <time>{date}</time></p>
+}
+
+/** Small results bar that stays at the bottom of the screen on phones and tablets while the tool is in view. */
+export function MobileSummary({ items }: { items: [label: string, value: string, warn: boolean][] }) {
+  return (
+    <div className="sticky bottom-3 z-10 mt-6 lg:hidden" aria-hidden="true">
+      <div className="flex items-center justify-around gap-3 rounded-2xl bg-forest-dark px-4 py-3 text-cream shadow-xl">
+        {items.map(([l, v, warn]) => (
+          <div key={l} className="min-w-0 text-center">
+            <p className="text-[13px] font-semibold text-cream/70">{l}</p>
+            <p className={`truncate text-lg font-extrabold tabular-nums ${warn ? 'text-gold' : ''}`}>{v}</p>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }

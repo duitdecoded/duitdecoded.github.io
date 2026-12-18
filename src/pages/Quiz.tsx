@@ -5,6 +5,7 @@ import { topicBySlug } from '../data/topics'
 import { useLocalState } from '../lib/storage'
 import { track } from '../lib/analytics'
 import { Disclaimer, PageHeader, usePageTitle } from '../components/ui'
+import { scrollBehavior } from '../lib/motion'
 import { Feedback } from '../components/Feedback'
 
 interface QuizState { started: boolean; index: number; answers: (number | null)[]; finished: boolean; version: number }
@@ -19,7 +20,7 @@ function verdict(p: number) {
 }
 
 export default function Quiz() {
-  usePageTitle('Money IQ Quiz')
+  usePageTitle('Money IQ')
   const [stored, setS] = useLocalState<QuizState>('quiz', fresh())
   const s = stored.version === VERSION && stored.answers?.length === QUIZ.length ? stored : fresh()
   const [shareMsg, setShareMsg] = useState('')
@@ -35,7 +36,7 @@ export default function Quiz() {
     setS({ ...s, answers })
   }
   const next = () => {
-    if (s.index < QUIZ.length - 1) { setS({ ...s, index: s.index + 1 }); window.scrollTo({ top: 0, behavior: 'smooth' }); return }
+    if (s.index < QUIZ.length - 1) { setS({ ...s, index: s.index + 1 }); window.scrollTo({ top: 0, behavior: scrollBehavior() }); return }
     setS({ ...s, finished: true })
     track('quiz_complete', { score: Math.round((score / QUIZ.length) * 100), total: QUIZ.length })
   }
@@ -53,7 +54,7 @@ export default function Quiz() {
   if (!s.started) {
     return (
       <>
-        <PageHeader eyebrow="Money IQ Quiz" title="Think you know your money?">
+        <PageHeader eyebrow="Money IQ" title="Think you know your money?">
           {QUIZ.length} questions across budgeting, savings, EPF, credit cards, BNPL, scams, subscriptions and instalments. One at a time, with the “why” after every answer.
         </PageHeader>
         <div className="container-dd">
@@ -87,6 +88,21 @@ export default function Quiz() {
               <button className="btn ring-2 ring-cream text-cream hover:bg-forest-dark" onClick={start}>Restart quiz</button>
             </div>
             {shareMsg && <p className="mt-3 text-sm text-cream/80" role="status">{shareMsg}</p>}
+          </div>
+          <div className="border-b border-beige/60 p-6 text-left sm:p-10">
+            <h2 className="text-2xl">Your score by topic</h2>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {[...new Set(QUIZ.map(x => x.category))].map(c => {
+                const qs = QUIZ.map((x, k) => [x, k] as const).filter(([x]) => x.category === c)
+                const right = qs.filter(([x, k]) => s.answers[k] === x.answer).length
+                return (
+                  <li key={c}>
+                    <div className="flex justify-between text-[15px] font-semibold"><span>{c}</span><span className="tabular-nums">{right}/{qs.length}</span></div>
+                    <div className="mt-1 h-2.5 rounded-full bg-sand"><div className={`h-full rounded-full ${right === qs.length ? 'bg-forest' : right === 0 ? 'bg-clay' : 'bg-gold'}`} style={{ width: `${(right / qs.length) * 100}%` }} /></div>
+                  </li>
+                )
+              })}
+            </ul>
           </div>
           {missedTopics.length > 0 && (
             <div className="p-6 sm:p-10">

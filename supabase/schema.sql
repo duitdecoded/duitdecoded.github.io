@@ -7,8 +7,8 @@
 --   • No personal data: no names, emails, phone, IC, bank or card details.
 --   • session_id is a random UUID generated in the visitor's browser.
 --   • The public "anon" role can only INSERT rows. It cannot read, update or
---     delete anything. The dashboard reads totals through campaign_stats(),
---     which returns aggregates only, never individual rows or comments.
+--     delete anything. Campaign totals come from campaign_stats(), which only
+--     you can run in the Supabase SQL Editor. Visitors cannot read any data.
 --   • Read raw feedback comments in the Supabase dashboard (Table Editor),
 --     which uses your private login, not the website.
 -- =====================================================================
@@ -72,7 +72,8 @@ create policy "anon can insert poll"     on public.poll_responses  for insert to
 create policy "anon can insert feedback" on public.feedback        for insert to anon with check (true);
 -- No SELECT/UPDATE/DELETE policies exist, so visitors cannot read or change data.
 
--- ---------- 5. Aggregate stats for the public dashboard ------------------
+-- ---------- 5. Aggregate stats (private: run in the Supabase SQL Editor) ---------
+-- select public.campaign_stats();
 create or replace function public.campaign_stats()
 returns json
 language sql
@@ -113,5 +114,5 @@ as $$
   );
 $$;
 
-revoke all on function public.campaign_stats() from public;
-grant execute on function public.campaign_stats() to anon;
+revoke all on function public.campaign_stats() from public, anon, authenticated;
+-- Not granted to anon: the public website cannot read campaign totals.

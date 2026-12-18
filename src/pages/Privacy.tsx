@@ -28,11 +28,12 @@ export default function Privacy() {
           <p>We use this only to measure and improve the {SITE.name} campaign, including reporting overall engagement for a university project.</p>
         </S>
         <S h="Where it’s stored">
-          <p>Anonymous events and feedback are stored in a Supabase database. The database only allows new anonymous records to be added. Visitors can’t read other people’s submissions, and the public dashboard only shows totals.</p>
+          <p>Anonymous events and feedback are stored in a Supabase database. The database only allows new anonymous records to be added. Nobody visiting the site can read any submissions or totals. Only the campaign team can view anonymous totals, privately, in the database.</p>
           <p>If Google Analytics 4 is enabled, Google receives anonymous usage data under its own policies. IP anonymisation is requested.</p>
         </S>
         <S h="On your device">
-          <p>Calculator inputs, quiz progress and scenario answers are saved in your browser’s local storage so you can come back later. They are not sent to us. Clear your browser’s site data to remove them.</p>
+          <p><strong>Money Tools and Money Reality Check:</strong> the numbers you type (income, expenses, savings, prices) are calculated on your device and kept only while the page is open. They are not saved, not sent to us and not sent to analytics. Only an anonymous “tool used” event is recorded, with no amounts.</p>
+          <p><strong>Quiz and story progress</strong> (which answers you picked) is saved in your browser so you can continue later. It isn’t sent to us. Clear your browser’s site data to remove it.</p>
         </S>
         <S h="Questions">
           <p>This is a student campaign. For questions about this notice, contact the {SITE.name} team through our Instagram account.</p>
