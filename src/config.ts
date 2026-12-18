@@ -1,13 +1,13 @@
 /**
  * Campaign settings you can edit.
- * Instagram details are left empty on purpose: add your real username and Reel URLs here.
+ * Instagram: @duitdecoded. Reel URLs go in src/data/reels.ts (left empty until real links are added).
  * While a value is empty, the site hides the related "Watch on Instagram" link instead of guessing.
  */
 export const SITE = {
   name: 'Duit Decoded',
   tagline: 'Making Money Make Sense.',
   /** Instagram username without the @, e.g. 'duitdecoded'. */
-  instagramUsername: '',
+  instagramUsername: 'duitdecoded',
   /** Date the topic sources were last checked. Update when you re-check them. */
   sourcesCheckedOn: '18 December 2026',
 }

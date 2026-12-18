@@ -4,10 +4,13 @@ import { topicBySlug } from '../data/topics'
 import { track } from '../lib/analytics'
 import { TopicIcon } from './TopicIcon'
 import { IgIcon } from './InstagramLink'
+import { SITE, instagramProfileUrl } from '../config'
 
-/** Placeholder Reel thumbnail in the campaign style, with working "Learn more" and (once set) "Watch on Instagram" links. */
+/** Placeholder Reel thumbnail in the campaign style, with working "Learn more" and Instagram links (the Reel itself once its URL is set, else the profile). */
 export function ReelCard({ reel }: { reel: Reel }) {
   const topic = topicBySlug(reel.topic)
+  // Until a Reel's own URL is added, link to the campaign profile instead (still never a guessed Reel URL)
+  const href = reel.url || instagramProfileUrl()
   return (
     <article className="card group flex flex-col overflow-hidden">
       <div className="relative aspect-[4/5] overflow-hidden bg-forest p-5 text-cream">
@@ -24,9 +27,9 @@ export function ReelCard({ reel }: { reel: Reel }) {
         {topic && <span className="chip w-fit">{topic.title}</span>}
         <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2">
           <Link to={`/decode/${reel.topic}`} className="link-arrow">Learn more →</Link>
-          {reel.url
-            ? <a href={reel.url} target="_blank" rel="noopener noreferrer" onClick={() => track('instagram_click', { choice: `reel:${reel.id}`, topic: reel.topic })}
-                className="inline-flex min-h-11 items-center gap-1.5 font-bold text-clay hover:underline"><IgIcon className="h-4 w-4" /> Watch on Instagram</a>
+          {href
+            ? <a href={href} target="_blank" rel="noopener noreferrer" onClick={() => track('instagram_click', { choice: reel.url ? `reel:${reel.id}` : `profile-via:${reel.id}`, topic: reel.topic })}
+                className="inline-flex min-h-11 items-center gap-1.5 font-bold text-clay hover:underline"><IgIcon className="h-4 w-4" /> {reel.url ? 'Watch on Instagram' : `Watch on @${SITE.instagramUsername}`}</a>
             : <span className="inline-flex min-h-11 items-center gap-1.5 text-sm text-taupe"><IgIcon className="h-4 w-4" /> Reel link coming soon</span>}
         </div>
       </div>
