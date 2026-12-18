@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "node --import ./tests/resolve-ts.mjs --test tests/"
+    "test": "node --import ./tests/resolve-ts.mjs --test tests/",
+    "build:pages": "BASE_PATH=/duit-decoded-website/ npm run build && node --import ./tests/resolve-ts.mjs scripts/pages-routes.mjs",
+    "deploy:pages": "sh scripts/deploy-pages.sh"
   },
   "dependencies": {
     "react": "^19.3.1",

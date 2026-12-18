@@ -41,7 +41,7 @@ export default function Quiz() {
   }
   async function share() {
     const text = `I scored ${score}/${QUIZ.length} on the Duit Decoded Money IQ Quiz. Think you can beat me?`
-    const url = `${location.origin}/quiz`
+    const url = `${location.origin}${import.meta.env.BASE_URL}quiz`
     try {
       if (navigator.share) { await navigator.share({ title: 'Duit Decoded Money IQ Quiz', text, url }); setShareMsg('Thanks for sharing!') }
       else { await navigator.clipboard.writeText(`${text} ${url}`); setShareMsg('Copied! Paste it anywhere.') }

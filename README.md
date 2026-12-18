@@ -87,6 +87,22 @@ To measure Instagram referrals reliably, add `?utm_source=instagram` to the link
 
 ## Deploy
 
+**GitHub Pages (current live site)**
+
+Live address: `https://nhitrisyayuvendran-source.github.io/duit-decoded-website/`
+
+To publish your latest changes:
+
+```bash
+npm run deploy:pages
+```
+
+- This builds the site for the `/duit-decoded-website/` sub-folder and uploads it to the `gh-pages` branch.
+- GitHub republishes within 1–2 minutes.
+- `scripts/pages-routes.mjs` creates a copy of the page for every address, so links like `/scenarios` work when opened directly or refreshed.
+- Repository Settings → Pages must be set to **Deploy from a branch → gh-pages → / (root)**.
+- GitHub Pages on a free account needs the repository to be public.
+
 **Vercel (recommended)**
 1. Push this folder to a GitHub repo, then go to vercel.com → **Add New Project** → import it.
 2. Framework preset: Vite. Build command: `npm run build`. Output: `dist`.
