@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "node --import ./tests/resolve-ts.mjs --test tests/",
-    "build:pages": "BASE_PATH=/duit-decoded-website/ npm run build && node --import ./tests/resolve-ts.mjs scripts/pages-routes.mjs",
+    "build:pages": "npm run build && node --import ./tests/resolve-ts.mjs scripts/pages-routes.mjs",
     "deploy:pages": "sh scripts/deploy-pages.sh"
   },
   "dependencies": {

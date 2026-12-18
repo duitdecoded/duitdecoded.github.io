@@ -89,7 +89,7 @@ To measure Instagram referrals reliably, add `?utm_source=instagram` to the link
 
 **GitHub Pages (current live site)**
 
-Live address: `https://nhitrisyayuvendran-source.github.io/duit-decoded-website/`
+Live address: **https://duitdecoded.github.io/** (repository `duitdecoded/duitdecoded.github.io`)
 
 To publish your latest changes:
 
@@ -97,7 +97,7 @@ To publish your latest changes:
 npm run deploy:pages
 ```
 
-- This builds the site for the `/duit-decoded-website/` sub-folder and uploads it to the `gh-pages` branch.
+- This builds the site and uploads it to the `gh-pages` branch.
 - GitHub republishes within 1–2 minutes.
 - `scripts/pages-routes.mjs` creates a copy of the page for every address, so links like `/scenarios` work when opened directly or refreshed.
 - Repository Settings → Pages must be set to **Deploy from a branch → gh-pages → / (root)**.
