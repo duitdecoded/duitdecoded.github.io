@@ -91,6 +91,16 @@ When `VITE_GA_MEASUREMENT_ID` is set, these events are sent to GA4:
 
 To measure Instagram referrals reliably, add `?utm_source=instagram` to the link in your bio and stories, for example `https://your-site.com/?utm_source=instagram`.
 
+## Search engines (SEO)
+
+- **Titles and descriptions:** `src/data/seo.ts`
+- **Sitemap:** `public/sitemap.xml` (published at `/sitemap.xml`)
+- **Crawler rules:** `public/robots.txt`
+- **Sharing image:** `public/og-image.png` (1200 × 630)
+- **Google Search Console tag:** the `google-site-verification` line in the `<head>` of `index.html`. Keep it there.
+
+Adding a page? Add it to `src/data/seo.ts` and `public/sitemap.xml`. `npm test` fails if either is missing.
+
 ## Deploy
 
 **GitHub Pages (current live site)**
@@ -105,7 +115,7 @@ npm run deploy:pages
 
 - This builds the site and uploads it to the `gh-pages` branch.
 - GitHub republishes within 1–2 minutes.
-- `scripts/pages-routes.mjs` creates a copy of the page for every address, so links like `/scenarios` work when opened directly or refreshed.
+- `scripts/pages-routes.mjs` creates a page for every address, so links like `/scenarios` work when opened directly or refreshed. It also gives each page its own title, description, canonical link and sharing tags.
 - Repository Settings → Pages must be set to **Deploy from a branch → gh-pages → / (root)**.
 - GitHub Pages on a free account needs the repository to be public.
 

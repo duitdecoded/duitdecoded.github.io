@@ -1,0 +1,5 @@
+# Duit Decoded: all public pages are open to search engines.
+User-agent: *
+Allow: /
+
+Sitemap: https://duitdecoded.github.io/sitemap.xml

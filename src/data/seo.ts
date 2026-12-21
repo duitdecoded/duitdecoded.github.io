@@ -1,0 +1,97 @@
+import { TOPICS } from './topics'
+import { STATIC_ROUTES } from './nav'
+
+/**
+ * Search and sharing details for every public page: edit titles and descriptions here.
+ * Used by the app (while browsing), scripts/pages-routes.mjs (the published HTML) and the tests.
+ * Aim for titles up to about 60 characters and descriptions up to about 160.
+ * New page? Add it here AND in public/sitemap.xml (`npm test` tells you if one is missing).
+ */
+export const SITE_URL = 'https://duitdecoded.github.io'
+export const OG_IMAGE = `${SITE_URL}/og-image.png`
+
+export interface Seo { title: string; description: string }
+
+export const SEO: Record<string, Seo> = {
+  '/': {
+    title: 'Duit Decoded | Financial Literacy for Malaysian Students',
+    description: 'Duit Decoded is a student-led campaign making financial literacy simple for Malaysian university students, with money guides, calculators, a quiz and stories.',
+  },
+  '/decode': {
+    title: 'Student Money Guides for Malaysia | Duit Decoded',
+    description: 'Simple money guides for Malaysian students: EPF i-Simpan, BUDI95 petrol, credit cards, BNPL, concert instalments, internship scams and emergency funds.',
+  },
+  '/tools': {
+    title: 'Student Budget & Instalment Calculators | Duit Decoded',
+    description: 'Free calculators for students in Malaysia: plan your monthly allowance, check instalment costs, estimate EPF contributions and add up your subscriptions.',
+  },
+  '/quiz': {
+    title: 'Money IQ: Financial Literacy Quiz | Duit Decoded',
+    description: 'Test your financial literacy with a free quiz for Malaysian students on budgeting, savings, EPF, credit cards, BNPL and scams. Every answer explains why.',
+  },
+  '/scenarios': {
+    title: 'What Would You Do? Student Money Stories | Duit Decoded',
+    description: 'Step into real-life student money situations, from concert tickets to suspicious job offers. Make a choice, see what happens and learn the smarter move.',
+  },
+  '/reality-check': {
+    title: 'Money Reality Check: Can You Afford It? | Duit Decoded',
+    description: 'Thinking of buying a phone or concert ticket? See what is left of your monthly allowance, what instalments really cost and whether saving first fits better.',
+  },
+  '/glossary': {
+    title: 'Money Slang Decoder: Finance Terms Explained | Duit Decoded',
+    description: 'APR, BNPL, compound interest, inflation and more: confusing finance terms explained in plain English for students in Malaysia.',
+  },
+  '/about': {
+    title: 'About Our Student-Led Money Campaign | Duit Decoded',
+    description: 'Meet Duit Decoded, an independent student-led campaign helping Malaysian university students understand money through Reels, guides and free online tools.',
+  },
+  '/privacy': {
+    title: 'Privacy Notice | Duit Decoded',
+    description: 'How Duit Decoded handles your information: what stays on your device, what is anonymous and what we never ask for.',
+  },
+  '/decode/epf-i-simpan': {
+    title: 'EPF i-Simpan for Students Explained | Duit Decoded',
+    description: 'Can you save in EPF before your first job? A simple guide to voluntary i-Simpan contributions for Malaysian students, with examples and official sources.',
+  },
+  '/decode/budi95-petrol': {
+    title: 'BUDI95 & Student Petrol Costs Explained | Duit Decoded',
+    description: 'What does RM20 of petrol actually get you? BUDI95 and petrol expenses explained simply for Malaysian students who drive, with links to official sources.',
+  },
+  '/decode/credit-cards': {
+    title: 'Credit Cards for Students in Malaysia | Duit Decoded',
+    description: 'Thinking about your first credit card? Learn how interest and minimum payments work, plus common mistakes to avoid, in plain English for Malaysian students.',
+  },
+  '/decode/buy-now-pay-later': {
+    title: 'Buy Now, Pay Later (BNPL) in Malaysia | Duit Decoded',
+    description: 'How Buy Now, Pay Later works in Malaysia, why small instalments add up, and what students should check before splitting a payment.',
+  },
+  '/decode/concert-instalments': {
+    title: 'Paying for Concert Tickets by Instalment | Duit Decoded',
+    description: 'The concert is 3 hours. The instalments are 6 months. What Malaysian students should think about before splitting the cost of a concert ticket.',
+  },
+  '/decode/internship-scams': {
+    title: 'Internship Scams: Red Flags for Students | Duit Decoded',
+    description: 'Asked to pay a registration fee for an internship? Learn the red flags of internship scams in Malaysia and how to check an offer before you share or pay.',
+  },
+  '/decode/subscriptions': {
+    title: 'Student Subscriptions: The Real Yearly Cost | Duit Decoded',
+    description: 'Music, video, cloud storage and forgotten free trials: see how small monthly subscriptions quietly eat into a student budget, and how to take control.',
+  },
+  '/decode/emergency-funds': {
+    title: 'How to Start an Emergency Fund as a Student | Duit Decoded',
+    description: 'A broken laptop or a last-minute trip home: learn how Malaysian students can start a small emergency fund on an allowance, one step at a time.',
+  },
+  '/decode/social-spending': {
+    title: 'Social Spending & Peer Pressure for Students | Duit Decoded',
+    description: 'Dinners, birthdays, trips and matching tickets: how to handle financial pressure and social spending at university without losing your friends or your budget.',
+  },
+}
+
+/** Every public page address, starting with the homepage. */
+export const PUBLIC_PATHS = ['/', ...STATIC_ROUTES.map(r => `/${r}`), ...TOPICS.map(t => `/decode/${t.slug}`)]
+
+/** GitHub Pages serves each page at an address ending in "/", so that is the official (canonical) one. */
+export const canonicalUrl = (path: string) => SITE_URL + (path === '/' ? '/' : `${path}/`)
+
+export const cleanPath = (pathname: string) => pathname.replace(/\/+$/, '') || '/'
+export const seoFor = (pathname: string): Seo | undefined => SEO[cleanPath(pathname)]

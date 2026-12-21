@@ -84,7 +84,7 @@ export default function Home() {
             <h2 id="intro-h" className="mt-2 text-3xl sm:text-4xl">Money talk, minus the boring bank voice.</h2>
           </div>
           <div>
-            <p className="text-lg text-taupe">A student-led campaign that explains allowances, petrol, instalments, scams and savings through short Reels and the tools on this site. No jargon, no judgement, no selling.</p>
+            <p className="text-lg text-taupe">Duit Decoded is a student-led campaign making financial literacy simple for Malaysian university students. We explain allowances, petrol, instalments, scams and savings through short Reels and the tools on this site. No jargon, no judgement, no selling.</p>
             <ul className="mt-4 grid gap-2 sm:grid-cols-3">
               {[['Learn', 'Short, honest topic guides'], ['Try', 'Calculators that do the maths'], ['Test', 'Quiz and real-life stories']].map(([h, p]) => (
                 <li key={h} className="rounded-2xl bg-sand/70 px-4 py-3"><p className="font-extrabold text-forest">{h}</p><p className="text-[15px] text-taupe">{p}</p></li>

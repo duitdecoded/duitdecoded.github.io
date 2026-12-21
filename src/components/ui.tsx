@@ -1,9 +1,12 @@
 import { useEffect, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { SITE } from '../config'
+import { applySeo } from '../lib/head'
 
+/** Sets the page's title and search details from src/data/seo.ts. `title` is only used for pages not listed there. */
 export function usePageTitle(title: string) {
-  useEffect(() => { document.title = title ? `${title} | ${SITE.name}` : `${SITE.name} | ${SITE.tagline}` }, [title])
+  const { pathname } = useLocation()
+  useEffect(() => { applySeo(pathname, `${title} | ${SITE.name}`) }, [pathname, title])
 }
 
 export function PageHeader({ eyebrow, title, children }: { eyebrow?: string; title: ReactNode; children?: ReactNode }) {
