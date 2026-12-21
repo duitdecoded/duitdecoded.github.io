@@ -9,7 +9,7 @@ export const SITE = {
   /** Instagram username without the @, e.g. 'duitdecoded'. */
   instagramUsername: 'duitdecoded',
   /** Date the topic sources were last checked. Update when you re-check them. */
-  sourcesCheckedOn: '18 December 2026',
+  sourcesCheckedOn: '21 December 2026',
 }
 
 export const instagramProfileUrl = () =>

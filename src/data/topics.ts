@@ -25,6 +25,10 @@ export interface Topic {
 
 const S = {
   kwsp: { label: 'KWSP (EPF) official website: search "i-Simpan"', url: 'https://www.kwsp.gov.my/', publisher: 'Employees Provident Fund (KWSP)' },
+  kwspSimpan: { label: 'i-Simpan: contribute voluntarily', url: 'https://www.kwsp.gov.my/en/member/savings/self-contribution', publisher: 'Employees Provident Fund (KWSP)' },
+  kwspTerms: { label: 'Terms and conditions (voluntary contributions)', url: 'https://www.kwsp.gov.my/en/others/terms-and-conditions', publisher: 'Employees Provident Fund (KWSP)', note: 'Includes the RM100,000 yearly cap on combined voluntary contributions.' },
+  kwspDividend: { label: 'EPF dividend: past rates and how it works', url: 'https://www.kwsp.gov.my/en/others/resource-centre/dividend', publisher: 'Employees Provident Fund (KWSP)', note: 'Past rates do not promise future ones.' },
+  akpk: { label: 'AKPK: free money management education and counselling', url: 'https://www.akpk.org.my/', publisher: 'Agensi Kaunseling dan Pengurusan Kredit (AKPK)' },
   mofQuota: { label: 'BUDI95 quota restored to 300 litres a month', url: 'https://mof.gov.my/portal/en/news/press-citations/budi95-quota-restored-to-300-litres-a-month', publisher: 'Ministry of Finance Malaysia', note: 'Quota of 300 litres a month effective 1 September 2026.' },
   mofRm199: { label: 'Malaysians eligible for 300L RON95 petrol a month at RM1.99', url: 'https://mof.gov.my/portal/en/news/press-citations/malaysians-eligible-for-300l-ron95-petrol-a-month-at-rm1-99-mof', publisher: 'Ministry of Finance Malaysia' },
   budiPortal: { label: 'BUDI MADANI portal: check your eligibility', url: 'https://www.budimadani.gov.my/', publisher: 'Government of Malaysia' },
@@ -47,7 +51,8 @@ export const TOPICS: Topic[] = [
     explanation: [
       'EPF (KWSP) is Malaysia’s retirement savings fund. Usually, money goes in through your salary: you and your employer both contribute every month.',
       'i-Simpan lets eligible members make voluntary contributions on their own, so you can add money without a salary. i-Simpan is available to eligible Malaysian citizens and permanent residents who are registered EPF members and below 75 years old. Contributions are subject to EPF terms and conditions.',
-      'Two things to understand before you start. First, EPF savings are meant for retirement, so withdrawals follow EPF’s rules: you can’t take the money out whenever you like. Second, EPF declares a dividend each year, but the rate changes every year and is not guaranteed.',
+      'Two things to understand before you start. First, EPF savings are meant for retirement, so withdrawals follow EPF’s rules: you can’t take the money out whenever you like. Second, EPF declares a dividend each year and the rate changes. By law, Simpanan Konvensional has a minimum of 2.5% a year and Simpanan Shariah has no minimum. Anything above that is never promised.',
+      'KWSP’s terms cap voluntary contributions at RM100,000 a year in total. Most students will never get near that, but it’s good to know the rule exists.',
     ],
     example: {
       title: 'The RM20 habit',
@@ -67,7 +72,7 @@ export const TOPICS: Topic[] = [
       'Paying through links sent by strangers instead of official KWSP channels.',
     ],
     tool: { label: 'EPF Contribution Calculator', to: '/tools#epf', blurb: 'See how small monthly contributions add up, before dividends.' },
-    sources: [S.kwsp],
+    sources: [S.kwspSimpan, S.kwspTerms, S.kwspDividend, S.kwsp],
   },
   {
     slug: 'budi95-petrol',
@@ -128,7 +133,7 @@ export const TOPICS: Topic[] = [
       'Ignoring statements until the due date has passed.',
     ],
     tool: { label: 'Student Budget Calculator', to: '/tools#budget', blurb: 'Check what you can really afford before you reach for credit.' },
-    sources: [S.bnmCard, S.bnmConsumers],
+    sources: [S.bnmCard, S.bnmConsumers, S.akpk],
   },
   {
     slug: 'buy-now-pay-later',
@@ -158,7 +163,7 @@ export const TOPICS: Topic[] = [
       'Missing a payment because the due date wasn’t in your calendar.',
     ],
     tool: { label: 'Concert Instalment Calculator', to: '/tools#instalment', blurb: 'See the monthly amount and the full total side by side.' },
-    sources: [S.mofBnpl, S.dfdl, S.bnmConsumers],
+    sources: [S.mofBnpl, S.dfdl, S.bnmConsumers, S.akpk],
   },
   {
     slug: 'concert-instalments',
@@ -187,7 +192,7 @@ export const TOPICS: Topic[] = [
       'Stacking a ticket plan on top of other instalment plans.',
     ],
     tool: { label: 'Concert Instalment Calculator', to: '/tools#instalment', blurb: 'Enter the ticket price, number of instalments and any fees.' },
-    sources: [S.mofBnpl, S.dfdl, S.bnmConsumers],
+    sources: [S.mofBnpl, S.dfdl, S.bnmConsumers, S.akpk],
   },
   {
     slug: 'internship-scams',
@@ -315,7 +320,7 @@ export const TOPICS: Topic[] = [
       'Borrowing from friends to cover outings, then feeling stressed about paying them back.',
     ],
     tool: { label: 'Money Reality Check', to: '/reality-check', blurb: 'Before you say yes, see how a plan fits with the rest of your month.' },
-    sources: [S.finEd, S.bnmConsumers],
+    sources: [S.finEd, S.akpk, S.bnmConsumers],
   },
 ]
 

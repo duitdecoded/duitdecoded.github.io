@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { SITE } from '../config'
 import { applySeo } from '../lib/head'
@@ -38,11 +38,11 @@ export function MoneyField({ id, label, value, onChange, hint, prefix = 'RM', ma
   const tooBig = !invalid && max !== undefined && n > max
   const err = invalid ? 'Enter a number, like 150 or 12.50' : tooBig ? `Please enter ${max!.toLocaleString('en-MY')} or less` : ''
   return (
-    <div>
+    <div className="min-w-0">
       <label htmlFor={id} className="field-label">{label}</label>
       <div className="relative">
         {prefix && <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-bold text-taupe">{prefix}</span>}
-        <input id={id} inputMode="decimal" autoComplete="off" value={value} placeholder="0"
+        <input id={id} inputMode="decimal" autoComplete="off" maxLength={14} value={value} placeholder="0"
           onChange={e => onChange(e.target.value)}
           aria-invalid={Boolean(err)} aria-describedby={err ? `${id}-err` : hint ? `${id}-hint` : undefined}
           className={`field ${prefix ? 'pl-13' : ''} ${suffix ? 'pr-20' : ''} ${err ? 'border-clay' : ''}`} />
@@ -54,12 +54,31 @@ export function MoneyField({ id, label, value, onChange, hint, prefix = 'RM', ma
   )
 }
 
-export function Stat({ label, value, tone = 'ink', big = false }: { label: string; value: ReactNode; tone?: 'ink' | 'forest' | 'clay'; big?: boolean }) {
+/**
+ * Text that always fits its box. The size follows the box width and the number of characters,
+ * so a long amount such as RM11,999,998.80 gets smaller instead of running outside its card.
+ */
+export function Fit({ children, max = 1.5, className = '' }: { children: string | number; max?: number; className?: string }) {
+  const chars = Math.max(1, String(children).length)
+  return (
+    <span className="@container block min-w-0">
+      <span className={`block tabular-nums leading-tight [overflow-wrap:anywhere] ${className}`} style={{ fontSize: `clamp(.8rem, ${(100 / (chars * 0.62)).toFixed(2)}cqi, ${max}rem)` }}>{children}</span>
+    </span>
+  )
+}
+
+/** Result cards sit side by side when there is room and stack when there isn't. */
+export function StatGrid({ children }: { children: ReactNode }) {
+  return <div className="flex flex-wrap gap-3">{children}</div>
+}
+
+export function Stat({ label, value, tone = 'ink', big = false, wide = false, note }: { label: string; value: string | number; tone?: 'ink' | 'forest' | 'clay'; big?: boolean; wide?: boolean; note?: string }) {
   const c = tone === 'forest' ? 'text-forest' : tone === 'clay' ? 'text-clay' : 'text-ink'
   return (
-    <div className="rounded-2xl bg-white/60 p-4 ring-1 ring-beige/60">
-      <p className="text-sm font-semibold text-taupe">{label}</p>
-      <p className={`mt-1 font-extrabold tabular-nums ${big ? 'text-3xl sm:text-4xl' : 'text-2xl'} ${c}`}>{value}</p>
+    <div className={`min-w-0 grow rounded-2xl bg-white/60 p-4 ring-1 ring-beige/60 ${wide ? 'basis-full' : 'basis-32'}`}>
+      <p className="text-sm font-semibold leading-snug text-taupe">{label}</p>
+      <div className="mt-1.5"><Fit max={big ? 2.25 : 1.5} className={`font-extrabold ${c}`}>{value}</Fit></div>
+      {note && <p className="mt-1 text-sm leading-snug text-taupe">{note}</p>}
     </div>
   )
 }
@@ -87,12 +106,39 @@ export function MobileSummary({ items }: { items: [label: string, value: string,
     <div className="sticky bottom-3 z-10 mt-6 lg:hidden" aria-hidden="true">
       <div className="flex items-center justify-around gap-3 rounded-2xl bg-forest-dark px-4 py-3 text-cream shadow-xl">
         {items.map(([l, v, warn]) => (
-          <div key={l} className="min-w-0 text-center">
+          <div key={l} className="min-w-0 flex-1 text-center">
             <p className="text-[13px] font-semibold text-cream/70">{l}</p>
-            <p className={`truncate text-lg font-extrabold tabular-nums ${warn ? 'text-gold' : ''}`}>{v}</p>
+            <Fit max={1.125} className={`font-extrabold ${warn ? 'text-gold' : ''}`}>{v}</Fit>
           </div>
         ))}
       </div>
+    </div>
+  )
+}
+
+/** Deleting takes two taps, so nothing disappears by accident. */
+export function ConfirmButton({ children, confirm, onConfirm, className = 'btn-ghost' }: { children: ReactNode; confirm: string; onConfirm: () => void; className?: string }) {
+  const [asking, setAsking] = useState(false)
+  useEffect(() => {
+    if (!asking) return
+    const t = setTimeout(() => setAsking(false), 5000)
+    return () => clearTimeout(t)
+  }, [asking])
+  return <button type="button" className={`${className} ${asking ? 'text-clay ring-2 ring-clay' : ''}`} onClick={() => { if (asking) { setAsking(false); onConfirm() } else setAsking(true) }}><span aria-live="polite">{asking ? confirm : children}</span></button>
+}
+
+/** Explains, in plain words, where a planner keeps its numbers. */
+export function DeviceNote({ what, saved = true, children }: { what: string; saved?: boolean; children?: ReactNode }) {
+  return (
+    <div className="rounded-2xl bg-forest/10 p-4 text-[15px]">
+      <p className="flex items-center gap-2 font-bold text-forest">
+        <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+        {saved ? 'Saved only in this browser' : 'Not being saved'}
+      </p>
+      {saved
+        ? <p className="mt-1">{what} stays in this browser’s storage on this device. It is never sent to us, and we can’t see it or recover it. Anyone using this browser could open it, so delete it on a shared computer. <Link className="font-bold underline" to="/privacy">How this works</Link></p>
+        : <p className="mt-1">Your browser is blocking storage (private mode can do this). The page still works, but your entries will disappear when you close it.</p>}
+      {children && <div className="mt-2 flex flex-wrap gap-2">{children}</div>}
     </div>
   )
 }

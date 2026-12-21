@@ -1,43 +1,52 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { availableChoices, choose, currentNode, isEnding, startStory, validateStory } from '../src/features/multiverse/engine.ts'
-import { AINAS_MONTH } from '../src/features/multiverse/story.ts'
+import { availableChoices, canAfford, choose, endingOf, isEnding, nextMonth, replay, startStory, validateStory } from '../src/features/multiverse/engine.ts'
+import { AINAS_MONTH as S } from '../src/features/multiverse/story.ts'
 import type { PlayerState } from '../src/features/multiverse/types.ts'
 
-test('sample story is valid: no missing, dead-end or unreachable nodes', () => {
-  assert.deepEqual(validateStory(AINAS_MONTH), [])
-})
+const play = (...c: string[]) => c.reduce((s, x) => choose(S, s, x), startStory(S))
 
-test('a full play-through tracks cash, savings, commitments and flags', () => {
-  let s = startStory(AINAS_MONTH)
-  for (const c of ['save-first', 'pick-one', 'bnpl', 'use-savings', 'check-app']) s = choose(AINAS_MONTH, s, c)
-  assert.ok(isEnding(AINAS_MONTH, s))
-  assert.equal(s.cash, 600 - 60 - 55)
-  assert.equal(s.savings, 150 + 60 - 90)
+test('story is valid: no missing, dead-end or unreachable nodes', () => assert.deepEqual(validateStory(S), []))
+
+test('a full play-through tracks cash, savings and commitments', () => {
+  const s = play('save-first', 'cook', 'dinner', 'work', 'bnpl', 'ride-only', 'use-savings', 'wait', 'check-app', 'usual', 'save-50')
+  assert.ok(isEnding(S, s))
+  assert.equal(s.cash, 800 - 280 - 80 - 120 - 45 + 120 - 25 - 70 - 50)
+  assert.equal(s.savings, 150 + 80 - 90 + 50)
   assert.equal(s.commitments, 80)
-  assert.deepEqual(s.flags, ['bought-on-bnpl'])
-  assert.equal(s.history.length, 5)
+  assert.equal(endingOf(S, s).id, 'long-tail')
+  assert.deepEqual(nextMonth(S, s), { allowance: 800, rent: 280, commitments: 80, owes: 0, free: 440 })
 })
 
-test('flag-gated choices only appear when the flag is set', () => {
-  const toLaptop = (concert: string) => ['save-first', 'pick-one', concert].reduce((st, c) => choose(AINAS_MONTH, st, c), startStory(AINAS_MONTH))
-  assert.ok(availableChoices(AINAS_MONTH, toLaptop('bnpl')).some(c => c.id === 'bnpl-charger'))
-  assert.ok(!availableChoices(AINAS_MONTH, toLaptop('skip')).some(c => c.id === 'bnpl-charger'))
-  assert.throws(() => choose(AINAS_MONTH, toLaptop('skip'), 'bnpl-charger'))
+test('instalment option for the charger only appears if the app is already in use', () => {
+  const start = ['save-first', 'cook', 'dinner', 'work']
+  assert.ok(availableChoices(S, play(...start, 'bnpl', 'sort-later')).some(c => c.id === 'bnpl-charger'))
+  assert.ok(!availableChoices(S, play(...start, 'pass', 'mute')).some(c => c.id === 'bnpl-charger'))
 })
 
-test('every possible path reaches an ending', () => {
-  let endings = 0
-  const walk = (s: PlayerState, depth: number) => {
-    assert.ok(depth < 50, 'loop detected')
-    if (isEnding(AINAS_MONTH, s)) { endings++; return }
-    for (const c of availableChoices(AINAS_MONTH, s)) walk(choose(AINAS_MONTH, s, c.id), depth + 1)
+test('every reachable path: money never goes below zero, there is always a choice, every ending is possible', () => {
+  const seen = new Set<string>(), endings = new Set<string>()
+  const stack: PlayerState[] = [startStory(S)]
+  while (stack.length) {
+    const s = stack.pop()!
+    const key = [s.node, s.cash, s.savings, s.commitments, s.owes, [...s.flags].sort()].join('|')
+    if (seen.has(key)) continue
+    seen.add(key)
+    assert.ok(s.cash >= 0 && s.savings >= 0 && s.owes >= 0, key)
+    if (isEnding(S, s)) { endings.add(endingOf(S, s).id); continue }
+    const open = availableChoices(S, s).filter(c => canAfford(s, c))
+    assert.ok(open.length >= 1, `stuck at ${key}`)
+    for (const c of open) stack.push(choose(S, s, c.id))
   }
-  walk(startStory(AINAS_MONTH), 0)
-  assert.ok(endings >= 8)
-  assert.equal(currentNode(AINAS_MONTH, startStory(AINAS_MONTH)).id, 'payday')
+  assert.deepEqual([...endings].sort(), S.endings.map(e => e.id).sort())
+})
+
+test('saved games are replayed safely, even if they are damaged', () => {
+  assert.equal(replay(S, ['save-first', 'cook']).node, 'invite')
+  assert.equal(replay(S, ['save-first', 'nope', 'cook']).node, 'food')
 })
 
 test('feedback never labels the player', () => {
-  for (const n of Object.values(AINAS_MONTH.nodes)) for (const c of n.choices) assert.ok(!/irresponsible|stupid|bad with money/i.test(c.feedback), c.id)
+  const text = JSON.stringify(S)
+  assert.doesNotMatch(text, /irresponsible|stupid|foolish|bad with money/i)
 })

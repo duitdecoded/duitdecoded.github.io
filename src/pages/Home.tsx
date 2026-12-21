@@ -1,4 +1,7 @@
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { weeklyFor } from '../lib/challenges'
+import { SearchBox } from '../components/SearchBox'
 import { TOPICS } from '../data/topics'
 import { REELS } from '../data/reels'
 import { TopicIcon } from '../components/TopicIcon'
@@ -44,17 +47,21 @@ function HeroArt() {
   )
 }
 
-const TOOLS = [
-  { to: '/reality-check', icon: 'reality-check', title: 'Money Reality Check', blurb: 'Before you spend, decode the decision.', badge: 'New' },
-  { to: '/tools#budget', icon: 'emergency-funds', title: 'Budget Calculator', blurb: 'See where your allowance really goes.' },
-  { to: '/tools#instalment', icon: 'concert-instalments', title: 'Concert Instalments', blurb: 'Buy now vs save first, side by side.' },
-  { to: '/tools#epf', icon: 'epf-i-simpan', title: 'EPF Contributions', blurb: 'How small monthly amounts add up.' },
-  { to: '/tools#subscriptions', icon: 'subscriptions', title: 'Subscription Cost', blurb: 'The yearly total of “just RM15”.' },
-  { to: '/glossary', icon: 'glossary', title: 'Money Slang Decoder', blurb: 'APR, BNPL, compound interest: decoded.' },
+/** Start from a situation, not a menu. */
+const SITUATIONS = [
+  { say: '“My allowance is gone by week three.”', to: '/dashboard', go: 'See where it goes', icon: 'dashboard' },
+  { say: '“Should I buy this?”', to: '/reality-check', go: 'Run a Reality Check', icon: 'reality-check' },
+  { say: '“I’m saving for something big.”', to: '/goals', go: 'Plan the goal', icon: 'goals' },
+  { say: '“This message looks a bit off…”', to: '/challenges#spot-the-scam', go: 'Practise spotting scams', icon: 'internship-scams' },
+  { say: '“What does BNPL even mean?”', to: '/glossary?q=BNPL', go: 'Decode the word', icon: 'glossary' },
+  { say: '“I’m bored. Entertain me.”', to: '/multiverse', go: 'Play Money Multiverse', icon: 'multiverse' },
 ]
 
 export default function Home() {
   usePageTitle('')
+  const navigate = useNavigate()
+  const [q, setQ] = useState('')
+  const [weekly] = useState(() => weeklyFor(new Date()))
   const featured = REELS.filter(r => r.featured)
   return (
     <>
@@ -76,22 +83,23 @@ export default function Home() {
         <HeroArt />
       </section>
 
-      {/* What is Duit Decoded */}
-      <section className="container-dd" aria-labelledby="intro-h">
-        <div className="card grid gap-6 p-6 sm:p-8 md:grid-cols-[1fr_1.4fr] md:items-center">
-          <div>
-            <p className="eyebrow">What is Duit Decoded?</p>
-            <h2 id="intro-h" className="mt-2 text-3xl sm:text-4xl">Money talk, minus the boring bank voice.</h2>
-          </div>
-          <div>
-            <p className="text-lg text-taupe">Duit Decoded is a student-led campaign making financial literacy simple for Malaysian university students. We explain allowances, petrol, instalments, scams and savings through short Reels and the tools on this site. No jargon, no judgement, no selling.</p>
-            <ul className="mt-4 grid gap-2 sm:grid-cols-3">
-              {[['Learn', 'Short, honest topic guides'], ['Try', 'Calculators that do the maths'], ['Test', 'Quiz and real-life stories']].map(([h, p]) => (
-                <li key={h} className="rounded-2xl bg-sand/70 px-4 py-3"><p className="font-extrabold text-forest">{h}</p><p className="text-[15px] text-taupe">{p}</p></li>
-              ))}
-            </ul>
-          </div>
-        </div>
+      {/* Start from a situation */}
+      <section className="container-dd" aria-labelledby="sit-h">
+        <h2 id="sit-h" className="text-3xl sm:text-5xl">What’s going on with your money?</h2>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {SITUATIONS.map(x => (
+            <li key={x.to}>
+              <Link to={x.to} className="card group flex h-full items-start gap-4 p-5 transition hover:-translate-y-0.5 hover:ring-forest">
+                <TopicIcon slug={x.icon} className="h-12 w-12 shrink-0 transition group-hover:scale-110" />
+                <span><span className="block font-serif text-2xl leading-tight">{x.say}</span><span className="mt-2 block font-bold text-forest">{x.go} →</span></span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <form className="mt-5 flex gap-2" role="search" onSubmit={e => { e.preventDefault(); navigate(`/search${q.trim() ? `?q=${encodeURIComponent(q.trim())}` : ''}`) }}>
+          <div className="min-w-0 flex-1"><SearchBox id="home-search" label="Search Duit Decoded" placeholder="Or search" value={q} onChange={setQ} /></div>
+          <button className="btn-primary">Search</button>
+        </form>
       </section>
 
       {/* Signature feature */}
@@ -100,7 +108,7 @@ export default function Home() {
           <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-forest-dark/50" aria-hidden="true" />
           <div className="relative grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
             <div>
-              <span className="inline-flex rounded-full bg-gold px-3 py-1 text-sm font-extrabold text-forest-dark">New</span>
+              <span className="inline-flex rounded-full bg-gold px-3 py-1 text-sm font-extrabold text-forest-dark">Signature tool</span>
               <h2 id="rc-h" className="mt-3 text-4xl text-cream sm:text-5xl">Money Reality Check</h2>
               <p className="mt-2 font-serif text-2xl italic text-beige sm:text-3xl">Before you spend, decode the decision.</p>
               <p className="mt-4 max-w-lg text-lg text-cream/80">Thinking about a new phone, a concert or a trip? Enter your numbers and see what’s left this month, what instalments really cost, and whether saving first gives you more room.</p>
@@ -141,42 +149,53 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* Tools */}
-      <section className="bg-sand/60 py-12 sm:py-16" aria-labelledby="tools-h">
+      {/* Play */}
+      <section className="bg-sand/60 py-12 sm:py-16" aria-labelledby="play-h">
         <div className="container-dd">
-          <SectionHead eyebrow="Interactive tools" id="tools-h" title="Do the maths before the money moves." link={{ to: '/tools', label: 'All tools' }} />
+          <SectionHead eyebrow="Learn by playing" id="play-h" title="Make the mistakes here first." />
+          <div className="mt-6 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
+            <Link to="/multiverse" className="group flex flex-col rounded-[2rem] bg-forest-dark p-6 text-cream transition hover:-translate-y-0.5 sm:p-10">
+              <span className="text-sm font-bold uppercase tracking-[.14em] text-gold">Money Multiverse</span>
+              <span className="mt-2 text-3xl font-extrabold leading-tight sm:text-5xl">Aina has RM800 and 30 days.</span>
+              <span className="mt-3 max-w-md text-lg text-cream/80">A birthday, a concert, a dead charger. You make the calls and find out how her month ends.</span>
+              <span className="mt-6 flex flex-wrap gap-2 text-[15px] font-semibold" aria-hidden="true">{['Day 1 · Allowance', 'Day 14 · Concert drop', 'Day 18 · Surprise', 'Day 30 · ?'].map(x => <span key={x} className="rounded-full bg-cream/10 px-3 py-1">{x}</span>)}</span>
+              <span className="mt-auto pt-6"><span className="btn bg-gold text-forest-dark group-hover:bg-cream">Play the month</span></span>
+            </Link>
+            <div className="grid gap-3">
+              {[['/challenges', 'challenges', `This week: ${weekly.title}`, 'Weekly challenges, scam spotting and badges'], ['/quiz', 'quiz', 'Think you know your money?', 'Money IQ: 19 quick questions, each with the “why”'], ['/scenarios', 'scenarios', 'What would you do?', 'Six quick dilemmas, from concert drops to “registration fees”']].map(([to, icon, h, t]) => (
+                <Link key={to} to={to} className="card flex items-center gap-4 p-5 transition hover:ring-forest"><TopicIcon slug={icon} className="h-14 w-14 shrink-0" /><span><span className="block text-xl font-extrabold leading-tight">{h}</span><span className="mt-1 block text-[15px] leading-snug text-taupe">{t}</span></span></Link>
+              ))}
+            </div>
+          </div>
         </div>
-        <ul className="no-scrollbar container-dd mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:overflow-visible">
-          {TOOLS.map(t => (
-            <li key={t.to} className="w-[78%] shrink-0 snap-start sm:w-[45%] md:w-auto">
-              <Link to={t.to} className="card group flex h-full flex-col p-5 transition hover:-translate-y-0.5 hover:ring-forest">
-                <span className="flex items-start justify-between">
-                  <TopicIcon slug={t.icon} className="h-12 w-12" />
-                  {t.badge && <span className="rounded-full bg-gold px-2.5 py-0.5 text-sm font-extrabold text-forest-dark">{t.badge}</span>}
-                </span>
-                <span className="mt-3 text-lg font-extrabold text-ink">{t.title}</span>
-                <span className="mt-1 text-[15px] text-taupe">{t.blurb}</span>
-                <span className="mt-auto pt-3 font-bold text-forest">Open →</span>
-              </Link>
-            </li>
+      </section>
+
+      {/* Calculators */}
+      <section className="container-dd py-12 sm:py-16" aria-labelledby="tools-h">
+        <SectionHead eyebrow="Quick maths" id="tools-h" title="Do the maths before the money moves." link={{ to: '/tools', label: 'All tools' }} />
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[['/tools#budget', 'tools', 'Budget'], ['/tools#instalment', 'concert-instalments', 'Concert instalments'], ['/tools#epf', 'epf-i-simpan', 'EPF contributions'], ['/tools#subscriptions', 'subscriptions', 'Subscriptions']].map(([to, icon, h]) => (
+            <li key={to}><Link to={to} className="card flex h-full items-center gap-3 p-4 font-extrabold leading-tight transition hover:ring-forest"><TopicIcon slug={icon} className="h-11 w-11 shrink-0" />{h}</Link></li>
           ))}
         </ul>
       </section>
 
-      {/* Quiz + scenarios */}
-      <section className="container-dd grid gap-4 py-12 sm:py-16 md:grid-cols-2">
-        <Link to="/quiz" className="card group relative overflow-hidden p-6 transition hover:ring-forest sm:p-8">
-          <p className="eyebrow">Money IQ</p>
-          <h2 className="mt-2 text-3xl">Think you know your money?</h2>
-          <p className="mt-2 text-taupe">19 quick questions. Every answer comes with the “why”.</p>
-          <span className="btn-primary mt-5">Take the quiz</span>
-        </Link>
-        <Link to="/scenarios" className="card group relative overflow-hidden p-6 transition hover:ring-forest sm:p-8">
-          <p className="eyebrow">What would you do?</p>
-          <h2 className="mt-2 text-3xl">Six real student moments. Your call.</h2>
-          <p className="mt-2 text-taupe">A RM600 concert, a “registration fee”, a free trial ending tomorrow…</p>
-          <span className="btn-secondary mt-5">Play the stories</span>
-        </Link>
+      {/* What is Duit Decoded */}
+      <section className="container-dd pb-8" aria-labelledby="intro-h">
+        <div className="card grid gap-6 p-6 sm:p-8 md:grid-cols-[1fr_1.4fr] md:items-center">
+          <div>
+            <p className="eyebrow">What is Duit Decoded?</p>
+            <h2 id="intro-h" className="mt-2 text-3xl sm:text-4xl">Money talk, minus the boring bank voice.</h2>
+          </div>
+          <div>
+            <p className="text-lg text-taupe">Duit Decoded is a student-led campaign making financial literacy simple for Malaysian university students. We explain allowances, petrol, instalments, scams and savings through short Reels and the tools on this site. No jargon, no judgement, no selling.</p>
+            <ul className="mt-4 grid gap-2 sm:grid-cols-3">
+              {[['Learn', 'Short guides with official sources'], ['Plan', 'Tools for your own numbers'], ['Play', 'Stories, quizzes and challenges']].map(([h, p]) => (
+                <li key={h} className="rounded-2xl bg-sand/70 px-4 py-3"><p className="font-extrabold text-forest">{h}</p><p className="text-[15px] text-taupe">{p}</p></li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </section>
 
       {/* Reels */}

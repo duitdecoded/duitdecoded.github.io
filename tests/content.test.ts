@@ -63,3 +63,25 @@ test('glossary: required terms exist, ids unique, links point at real topics', (
     if (g.source) assert.ok(g.source.url.startsWith('https://'), g.id)
   }
 })
+
+import { NAV_GROUPS, STATIC_ROUTES } from '../src/data/nav.ts'
+import { CHALLENGES, SCAM_CASES, WEEKLY } from '../src/data/challenges.ts'
+import { INDEX, search } from '../src/lib/search.ts'
+test('every internal link in the menu, challenges and search goes to a real page', () => {
+  const pages = new Set(['', ...STATIC_ROUTES, ...TOPICS.map(t => `decode/${t.slug}`)])
+  const links = [...NAV_GROUPS.flatMap(g => g.items.map(i => i.to)), ...WEEKLY.map(w => w.link.to), ...CHALLENGES.flatMap(c => c.steps.flatMap(s => (s.link ? [s.link.to] : []))), ...INDEX.map(i => i.to)]
+  for (const l of links) assert.ok(pages.has(l.split(/[?#]/)[0].slice(1)), l)
+  assert.equal(new Set(INDEX.map(i => i.to)).size, INDEX.length, 'no duplicate search entries')
+})
+test('search: best match first, every word must match, nothing for nonsense', () => {
+  assert.equal(search('bnpl')[0].title, 'BNPL')
+  assert.equal(search('goal')[0].title, 'Goal Getter')
+  assert.ok(search('scam').some(r => r.type === 'Challenge') && search('scam').some(r => r.type === 'Guide'))
+  assert.deepEqual(search('zzzz'), [])
+  assert.deepEqual(search('  '), [])
+  assert.deepEqual(search('(['), [])
+})
+test('scam game has both kinds of message, and practice links use a reserved domain', () => {
+  assert.ok(SCAM_CASES.some(c => c.redFlag) && SCAM_CASES.some(c => !c.redFlag))
+  for (const m of SCAM_CASES.flatMap(c => c.text.match(/[\w-]+\.[a-z]{3,}\b/g) ?? [])) assert.match(m, /\.example$/)
+})

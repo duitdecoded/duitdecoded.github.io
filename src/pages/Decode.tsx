@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { CATEGORIES, TOPICS, type Topic } from '../data/topics'
+import { SITE } from '../config'
 import { TopicIcon } from '../components/TopicIcon'
 import { PageHeader, usePageTitle } from '../components/ui'
 import { SearchBox } from '../components/SearchBox'
@@ -48,7 +49,7 @@ export default function Decode() {
                     <span className="chip">{t.category}</span>
                     <span className="mt-2 block text-xl font-extrabold leading-tight text-ink sm:text-2xl">{t.title}</span>
                     <span className="mt-1 block text-taupe">{t.short}</span>
-                    <span className="mt-3 inline-block font-bold text-forest">Read the guide →</span>
+                    <span className="mt-3 flex flex-wrap items-center gap-x-3 font-bold text-forest">Read the guide → <span className="text-sm font-semibold text-taupe">Updated {t.updated ?? SITE.sourcesCheckedOn}</span></span>
                   </span>
                 </Link>
               </li>
@@ -57,10 +58,10 @@ export default function Decode() {
         ) : (
           <div className="card mt-4 p-8 text-center">
             <p className="text-xl font-extrabold">No topics match that yet.</p>
-            <p className="mt-1 text-taupe">Try another word, or look it up in the Money Slang Decoder.</p>
+            <p className="mt-1 text-taupe">Try another word, or search the whole site.</p>
             <div className="mt-4 flex flex-wrap justify-center gap-2">
               <button type="button" className="btn-secondary" onClick={() => setParams({}, { replace: true })}>Clear search</button>
-              <Link to={`/glossary${q ? `?q=${encodeURIComponent(q)}` : ''}`} className="btn-primary">Search the glossary</Link>
+              <Link to={`/search${q ? `?q=${encodeURIComponent(q)}` : ''}`} className="btn-primary">Search everything</Link>
             </div>
           </div>
         )}

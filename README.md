@@ -6,12 +6,17 @@
 
 | Page | Route | Highlights |
 |---|---|---|
-| Home | `/` | Hero, campaign intro, Reality Check feature, topics, tools, quiz and stories, Reels, Instagram, poll |
+| Home | `/` | Hero, "What's going on with your money?" shortcuts, site search, Reality Check, topics, games, calculators, Reels, poll |
 | Decode Your Money | `/decode`, `/decode/:slug` | 9 topic guides with search and category filters (`?q=`, `?cat=`). Each has an example, tips, mistakes, official sources, a last-updated date, related topics and feedback |
 | Money Tools | `/tools` (`#budget`, `#instalment`, `#epf`, `#subscriptions`) | 4 live calculators. **Inputs are never saved or sent** |
 | Money IQ | `/quiz` | 19 questions one at a time, instant feedback, saved progress, score by topic, share, restart |
 | What Would You Do? | `/scenarios` | 6 story-style scenarios × 3 choices, consequences, the more informed choice and why, a takeaway |
-| Money Reality Check | `/reality-check` | Before-you-buy check: what's left, total cost, monthly payment, month-by-month cash flow, buy now vs save first, trade-offs. Runs in the browser; nothing saved or sent |
+| Money Reality Check | `/reality-check` | Before-you-buy check: four example students, what's left, total cost, monthly payment, month-by-month cash flow, buy now vs save first, trade-offs. Runs in the browser; nothing saved or sent |
+| My Money Dashboard | `/dashboard` | Monthly income, expenses, savings, breakdown chart, six-month history, what-if slider. **Saved only in the visitor's browser** |
+| Goal Getter | `/goals` | Savings goals with monthly and weekly amounts and progress. **Saved only in the visitor's browser** |
+| Challenges | `/challenges` (`#rm50`, `#spot-the-scam`, …) | Five challenges, a weekly challenge and badges. Saved only in the browser |
+| Money Multiverse | `/multiverse` | Branching month-long story, five endings, rewind to any decision |
+| Search | `/search?q=` | Searches guides, tools, money words, challenges and stories. Not listed on search engines |
 | Money Slang Decoder | `/glossary` | 26 money terms with search and groups (`?q=`, `?group=`) |
 | About | `/about` | Mission, who it's for, non-affiliation and educational disclaimer (`#disclaimer`) |
 | Privacy notice | `/privacy` | What is and isn't collected |
@@ -23,10 +28,13 @@ Key files:
 - `src/data/topics.ts`: topic content and official sources
 - `src/data/reels.ts`: Reel cards. **Paste each Reel's Instagram URL here**
 - `src/data/quiz.ts`, `src/data/scenarios.ts`: quiz questions and scenarios
-- `src/data/nav.ts`: menu items and the list of routes built for GitHub Pages
+- `src/data/nav.ts`: menu groups (Learn, Plan, Play) and the list of routes built for GitHub Pages
+- `src/data/challenges.ts`: challenges, scam messages and weekly challenges
+- `src/lib/money.ts`, `goals.ts`, `challenges.ts`, `search.ts`: logic for the new pages (pure functions, unit-tested)
+- `src/lib/storage.ts`: everything saved in the visitor's browser (also listed on the Privacy page)
 - `src/data/glossary.ts`: Money Slang Decoder terms
 - `src/lib/calc.ts`, `src/lib/reality.ts`: calculator and Reality Check maths (pure functions, unit-tested)
-- `src/features/multiverse/`: **Money Multiverse** groundwork (story format, engine, tests). Not live yet; see its README
+- `src/features/multiverse/`: **Money Multiverse** story and engine; see its README to edit the story
 - `src/lib/analytics.ts`: GA4 and Supabase event tracking
 - `supabase/schema.sql`: database tables, security rules and the stats function
 

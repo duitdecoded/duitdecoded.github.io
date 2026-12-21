@@ -44,10 +44,43 @@ export function TopicIcon({ slug, className = 'h-14 w-14' }: { slug: TopicSlug |
     glossary: <>
       <path d="M12 14h18a4 4 0 0 1 4 4v34a4 4 0 0 0-4-4H12z" fill={g} /><path d="M52 14H34a4 4 0 0 0-4 4v34a4 4 0 0 1 4-4h18z" fill={gold} />
       <path d="M38 24h9M38 30h9M38 36h6" stroke={d} strokeWidth="2.5" strokeLinecap="round" /><path d="M17 26l4 8 4-8M18.5 31h5" fill="none" stroke={c} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></>,
+    dashboard: <>
+      <rect x="9" y="12" width="46" height="40" rx="9" fill={c} stroke={d} strokeWidth="3" />
+      <path d="M26 24a10 10 0 1 0 10 10H26z" fill={g} /><path d="M30 20a10 10 0 0 1 10 10H30z" fill={gold} />
+      <path d="M44 38h5M44 44h5" stroke={clay} strokeWidth="3" strokeLinecap="round" /></>,
+    goals: <>
+      <path d="M8 54l16-26 9 13 7-10 16 23z" fill={g} /><path d="M24 28l5 8-5 3-4-4z" fill={c} />
+      <path d="M40 31V10" stroke={d} strokeWidth="3.5" strokeLinecap="round" /><path d="M41 11l14 5-14 6z" fill={gold} /></>,
+    challenges: <>
+      <path d="M22 34l-6 20 9-4 6 8 4-20zM42 34l6 20-9-4-6 8-4-20z" fill={clay} />
+      <circle cx="32" cy="25" r="17" fill={gold} /><circle cx="32" cy="25" r="11" fill={c} /><path d="M26 25l4 4 8-8" fill="none" stroke={d} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" /></>,
+    multiverse: <>
+      <path d="M12 32h10c10 0 8-18 20-18h4M22 32c10 0 8 18 20 18h4M22 32h24" fill="none" stroke={d} strokeWidth="3.5" strokeLinecap="round" />
+      <circle cx="12" cy="32" r="6" fill={g} /><circle cx="50" cy="14" r="6" fill={gold} /><circle cx="50" cy="32" r="6" fill={b} /><circle cx="50" cy="50" r="6" fill={clay} /></>,
+    phone: <>
+      <rect x="18" y="7" width="28" height="50" rx="7" fill={d} /><rect x="22" y="13" width="20" height="34" rx="2" fill={c} /><circle cx="32" cy="52" r="2.2" fill={gold} /><path d="M27 30l4 4 7-8" fill="none" stroke={g} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" /></>,
+    laptop: <>
+      <rect x="13" y="15" width="38" height="27" rx="5" fill={d} /><rect x="18" y="20" width="28" height="17" rx="2" fill={c} /><path d="M7 46h50l-4 6H11z" fill={g} /></>,
+    holiday: <>
+      <circle cx="44" cy="20" r="9" fill={gold} /><path d="M6 52c10-8 18-8 26-3s17 4 26-1v8H6z" fill={g} />
+      <path d="M24 48c0-10 1-17 5-23" fill="none" stroke={d} strokeWidth="3.5" strokeLinecap="round" /><path d="M29 25c-7-6-14-4-17 1 6-1 11-1 17-1zM29 25c-1-8-7-12-13-11 5 3 9 6 13 11zM29 25c7-3 12 0 13 6-4-3-8-5-13-6z" fill={clay} /></>,
+    tools: <>
+      <rect x="15" y="8" width="34" height="48" rx="7" fill={g} /><rect x="21" y="14" width="22" height="10" rx="3" fill={c} />
+      {[0, 1, 2].flatMap(y => [0, 1, 2].map(x => <rect key={`${x}${y}`} x={21 + x * 8} y={29 + y * 8} width="6" height="6" rx="2" fill={x === 2 && y === 2 ? clay : gold} />))}</>,
+    quiz: <>
+      <path d="M10 12h44a5 5 0 0 1 5 5v24a5 5 0 0 1-5 5H30L18 56V46h-8a5 5 0 0 1-5-5V17a5 5 0 0 1 5-5z" fill={g} />
+      <path d="M26 23c1-8 13-7 12 1-1 5-6 4-6 9" fill="none" stroke={c} strokeWidth="4" strokeLinecap="round" /><circle cx="32" cy="40" r="2.6" fill={gold} /></>,
+    scenarios: <>
+      <path d="M8 12h34v20H22l-8 8v-8H8z" fill={gold} /><path d="M26 36h30v14h-6v7l-8-7H26z" fill={g} /></>,
+    'no-spend-weekend': <>
+      <rect x="8" y="22" width="44" height="30" rx="7" fill={g} /><rect x="38" y="32" width="18" height="11" rx="5" fill={gold} /><path d="M12 54L52 14" stroke={clay} strokeWidth="5" strokeLinecap="round" /></>,
+    rm50: <>
+      <rect x="6" y="18" width="52" height="30" rx="5" fill={g} /><rect x="11" y="23" width="42" height="20" rx="3" fill={c} /><text x="32" y="38.5" textAnchor="middle" fontSize="15" fontWeight="800" fill={d}>50</text></>,
   }
+  const alias: Record<string, string> = { 'spot-the-scam': 'internship-scams', 'subscription-audit': 'subscriptions', 'emergency-starter': 'emergency-funds', concert: 'concert-instalments', emergency: 'emergency-funds', goal: 'goals' }
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-      {art[slug] ?? <circle cx="32" cy="32" r="20" fill={g} />}
+      {art[alias[slug] ?? slug] ?? <circle cx="32" cy="32" r="20" fill={g} />}
     </svg>
   )
 }

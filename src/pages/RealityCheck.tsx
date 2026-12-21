@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { realityCheck, type PayMethod, type Tone } from '../lib/reality'
 import { parseAmount, rm } from '../lib/format'
 import { trackOnce } from '../lib/analytics'
-import { Disclaimer, MobileSummary, MoneyField, usePageTitle } from '../components/ui'
+import { Disclaimer, Fit, MobileSummary, MoneyField, usePageTitle } from '../components/ui'
 import { TopicIcon } from '../components/TopicIcon'
 
 /*
@@ -19,7 +19,14 @@ const METHODS: { id: PayMethod; label: string; desc: string }[] = [
 ]
 
 const EMPTY = { income: '', savings: '', essentials: '', commitments: '', item: '', price: '', fees: '', months: '6', method: 'instalments' as PayMethod }
-const EXAMPLE = { income: '800', savings: '500', essentials: '450', commitments: '0', item: 'New phone', price: '1200', fees: '0', months: '6', method: 'instalments' as PayMethod }
+type Form = typeof EMPTY
+/** Made-up students and prices. Each one starts a different kind of decision. */
+const EXAMPLES: { label: string; icon: string; form: Form }[] = [
+  { label: 'Concert ticket', icon: 'concert', form: { income: '700', savings: '200', essentials: '480', commitments: '0', item: 'Concert ticket', price: '480', fees: '0', months: '6', method: 'instalments' } },
+  { label: 'New phone', icon: 'phone', form: { income: '800', savings: '500', essentials: '450', commitments: '60', item: 'New phone', price: '1200', fees: '60', months: '6', method: 'instalments' } },
+  { label: 'Trip with friends', icon: 'holiday', form: { income: '1000', savings: '900', essentials: '600', commitments: '0', item: 'Semester break trip', price: '650', fees: '0', months: '6', method: 'savings' } },
+  { label: 'Sale shopping', icon: 'no-spend-weekend', form: { income: '600', savings: '100', essentials: '430', commitments: '30', item: 'Clothes on sale', price: '120', fees: '8', months: '6', method: 'income' } },
+]
 
 const toneStyle: Record<Tone, string> = {
   warn: 'bg-clay/10 text-ink ring-clay/30',
@@ -77,14 +84,19 @@ export default function RealityCheck() {
         </p>
       </section>
 
-      <div className="container-dd grid gap-6 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
+      <div className="container-dd grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-10">
         {/* Inputs */}
         <form className="space-y-5" onSubmit={e => e.preventDefault()} aria-label="Your month and the purchase">
-          <fieldset className="card space-y-4 p-5 sm:p-7">
+          <fieldset className="card min-w-0 space-y-4 p-5 sm:p-7">
             <legend className="sr-only">Step 1: Your month</legend>
             <div className="flex items-center justify-between gap-3">
               <p className="text-xl font-extrabold"><span className="mr-2 inline-grid h-8 w-8 place-items-center rounded-full bg-forest text-base text-cream">1</span>Your month</p>
-              <button type="button" className="btn-ghost text-[15px]" onClick={() => setV(EXAMPLE)}>Try an example</button>
+            </div>
+            <div>
+              <p className="field-label">Try an example, then make it yours</p>
+              <div className="grid grid-cols-2 gap-2">
+                {EXAMPLES.map(x => <button key={x.label} type="button" onClick={() => setV(x.form)} aria-pressed={v.item === x.form.item} className="flex min-h-13 items-center gap-2 rounded-2xl bg-white/60 p-2 text-left text-[15px] font-bold leading-tight ring-2 ring-beige transition hover:ring-forest aria-pressed:bg-forest/10 aria-pressed:ring-forest"><TopicIcon slug={x.icon} className="h-8 w-8 shrink-0" />{x.label}</button>)}
+              </div>
             </div>
             <MoneyField id="rc-income" label="Monthly allowance or income" hint="Allowance, part-time pay, internship allowance" value={v.income} max={1_000_000} onChange={set('income')} />
             <MoneyField id="rc-essentials" label="Essential monthly expenses" hint="Food, rent, transport, phone, study costs" value={v.essentials} max={1_000_000} onChange={set('essentials')} />
@@ -92,7 +104,7 @@ export default function RealityCheck() {
             <MoneyField id="rc-savings" label="Savings available now" value={v.savings} max={10_000_000} onChange={set('savings')} />
           </fieldset>
 
-          <fieldset className="card space-y-4 p-5 sm:p-7">
+          <fieldset className="card min-w-0 space-y-4 p-5 sm:p-7">
             <legend className="sr-only">Step 2: The purchase</legend>
             <p className="text-xl font-extrabold"><span className="mr-2 inline-grid h-8 w-8 place-items-center rounded-full bg-forest text-base text-cream">2</span>The purchase</p>
             <div>
@@ -125,20 +137,20 @@ export default function RealityCheck() {
         </form>
 
         {/* Results */}
-        <section className="space-y-4 lg:sticky lg:top-24 lg:self-start" aria-labelledby="rc-results" aria-live="polite">
+        <section className="min-w-0 space-y-4 lg:sticky lg:top-24 lg:self-start" aria-labelledby="rc-results" aria-live="polite">
           <h2 id="rc-results" className="sr-only">Your reality check</h2>
           {!ready ? (
             <div className="card p-6 text-center sm:p-8">
               <TopicIcon slug="reality-check" className="mx-auto h-16 w-16" />
               <p className="mt-3 text-xl font-extrabold">Your reality check appears here</p>
-              <p className="mt-1 text-taupe">Add your monthly income and a price to start. Or tap <strong>Try an example</strong>.</p>
+              <p className="mt-1 text-taupe">Add your monthly income and a price to start. Or tap one of the examples.</p>
             </div>
           ) : (
             <>
               <div className="card overflow-hidden">
                 <div className="bg-forest px-5 py-4 text-cream sm:px-6">
                   <p className="text-sm font-bold uppercase tracking-[.14em] text-gold">Reality check</p>
-                  <p className="mt-1 text-xl font-extrabold leading-tight sm:text-2xl">{v.item.trim() || 'Your purchase'}: {rm(r.totalCost)}{v.method === 'instalments' ? ` · ${monthsN} × ${rm(r.monthlyPayment)}` : ''}</p>
+                  <p className="mt-1 text-xl font-extrabold leading-tight [overflow-wrap:anywhere] sm:text-2xl">{v.item.trim() || 'Your purchase'}: {rm(r.totalCost)}{v.method === 'instalments' ? ` · ${monthsN} × ${rm(r.monthlyPayment)}` : ''}</p>
                 </div>
                 <dl className="grid grid-cols-2 gap-px bg-beige/50">
                   {[
@@ -147,9 +159,9 @@ export default function RealityCheck() {
                     ['Monthly payment', v.method === 'savings' ? 'None' : rm(r.monthlyPayment), false],
                     [v.method === 'savings' ? 'Savings after purchase' : 'Left this month after purchase', rm(v.method === 'savings' ? r.savingsAfter : r.leftThisMonth), v.method === 'savings' ? r.savingsAfter < 0 : r.leftThisMonth < 0],
                   ].map(([l, val, bad]) => (
-                    <div key={l as string} className="bg-paper p-4">
+                    <div key={l as string} className="flex min-w-0 flex-col justify-between bg-paper p-4">
                       <dt className="text-[13px] font-semibold leading-snug text-taupe sm:text-sm">{l}</dt>
-                      <dd className={`mt-1 text-xl font-extrabold tabular-nums sm:text-2xl ${bad ? 'text-clay' : 'text-ink'}`}>{val}</dd>
+                      <dd className="mt-1"><Fit max={1.5} className={`font-extrabold ${bad ? 'text-clay' : 'text-ink'}`}>{val as string}</Fit></dd>
                     </div>
                   ))}
                 </dl>
@@ -160,9 +172,9 @@ export default function RealityCheck() {
                 <div className="mt-3 flex h-6 overflow-hidden rounded-full bg-sand" role="img" aria-label={parts.filter(p => p.amount > 0).map(p => `${p.label} ${rm(p.amount)}`).join(', ')}>
                   {parts.filter(p => p.amount > 0).map(p => <div key={p.label} className="h-full transition-all duration-500" style={{ width: `${(p.amount / barTotal) * 100}%`, background: p.color }} />)}
                 </div>
-                <ul className="mt-3 grid gap-1.5 text-[15px] sm:grid-cols-2">
+                <ul className="mt-3 grid grid-cols-1 gap-x-8 gap-y-1.5 text-[15px] sm:grid-cols-2">
                   {parts.map(p => (
-                    <li key={p.label} className="flex items-center justify-between gap-2">
+                    <li key={p.label} className="flex min-w-0 items-center justify-between gap-2">
                       <span className="flex min-w-0 items-center gap-2"><span className="h-3 w-3 shrink-0 rounded-full" style={{ background: p.color }} /><span className="truncate">{p.label}</span></span>
                       <span className="shrink-0 font-semibold tabular-nums">{rm(p.amount)}</span>
                     </li>
@@ -174,7 +186,7 @@ export default function RealityCheck() {
 
               {v.method === 'instalments' && (
                 <div className="card p-5 sm:p-6">
-                  <p className="font-bold">Month by month</p>
+                  <p className="font-bold">Cash flow, month by month</p>
                   <p className="text-sm text-taupe">Money left after essentials, commitments and this purchase</p>
                   <ol className="no-scrollbar mt-4 flex items-end gap-1.5 overflow-x-auto pb-1" aria-label="Monthly cash flow">
                     {r.timeline.map(m => {
@@ -209,6 +221,8 @@ export default function RealityCheck() {
                   </div>
                 </div>
               </div>
+
+              {n(v.price) >= 1 && <Link to="/goals" state={{ goal: { name: v.item.trim(), target: n(v.price) } }} className="card flex items-center gap-4 p-5 transition hover:ring-forest"><TopicIcon slug="goals" className="h-12 w-12 shrink-0" /><span><span className="block font-extrabold text-forest">Rather save first? Make it a goal →</span><span className="block text-[15px] text-taupe">Takes the name and price to Goal Getter, where you pick a date.</span></span></Link>}
 
               <div className="card p-5 sm:p-6">
                 <p className="font-bold">Decoded: things to think about</p>

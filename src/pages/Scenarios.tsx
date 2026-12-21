@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { SCENARIOS } from '../data/scenarios'
 import { topicBySlug } from '../data/topics'
 import { useLocalState } from '../lib/storage'
@@ -18,13 +18,16 @@ const Avatar = ({ name }: { name: string }) => (
 export default function Scenarios() {
   usePageTitle('What Would You Do?')
   const [p, setP] = useLocalState<Progress>('scenarios-v2', { picks: {}, at: 0 })
+  const [params, setParams] = useSearchParams()
+  const linked = SCENARIOS.findIndex(s => s.id === params.get('s')) // e.g. /scenarios?s=concert from search
   const top = useRef<HTMLDivElement>(null)
   const picks = p.picks ?? {}
-  const at = Math.min(Math.max(p.at ?? 0, 0), SCENARIOS.length) // SCENARIOS.length = summary screen
+  const at = linked >= 0 ? linked : Math.min(Math.max(p.at ?? 0, 0), SCENARIOS.length) // SCENARIOS.length = summary screen
   const done = Object.keys(picks).length
   const best = SCENARIOS.filter(s => picks[s.id] !== undefined && s.options[picks[s.id]]?.best).length
 
   const go = (i: number) => {
+    if (linked >= 0) setParams({}, { replace: true })
     setP(prev => ({ ...prev, at: i }))
     requestAnimationFrame(() => top.current?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' }))
   }
@@ -143,7 +146,7 @@ export default function Scenarios() {
             </div>
             <div className="flex flex-col gap-3 p-6 sm:flex-row sm:justify-center">
               <button type="button" className="btn-secondary" onClick={() => { setP({ picks: {}, at: 0 }); requestAnimationFrame(() => top.current?.scrollIntoView({ behavior: scrollBehavior() })) }}>Play again</button>
-              <Link to="/reality-check" className="btn-primary">Try Money Reality Check</Link>
+              <Link to="/multiverse" className="btn-primary">Play a whole month: Money Multiverse</Link>
             </div>
           </div>
         )}

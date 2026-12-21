@@ -1,9 +1,10 @@
-import type { Choice, PlayerState, Story, StoryNode } from './types'
+import type { Choice, Ending, PlayerState, Story, StoryNode } from './types'
 
 const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100
 
 export function startStory(story: Story): PlayerState {
-  return { storyId: story.id, node: story.start.node, cash: story.start.cash, savings: story.start.savings, commitments: story.start.commitments, stress: 0, flags: [], history: [] }
+  const { node, cash, savings, commitments } = story.start
+  return { storyId: story.id, node, cash, savings, commitments, owes: 0, stress: 0, flags: [], history: [] }
 }
 
 export function currentNode(story: Story, s: PlayerState): StoryNode {
@@ -12,7 +13,14 @@ export function currentNode(story: Story, s: PlayerState): StoryNode {
   return n
 }
 
-/** Choices the player can see right now, after checking `requires` flags. */
+const next = (s: PlayerState, { effects: e }: Choice) => ({
+  cash: round2(s.cash + (e.cash ?? 0) - (e.savings ?? 0)),
+  savings: round2(s.savings + (e.savings ?? 0)),
+})
+/** Nobody can spend money they don't have: borrowing is always its own, visible choice. */
+export const canAfford = (s: PlayerState, c: Choice) => { const n = next(s, c); return n.cash >= 0 && n.savings >= 0 }
+
+/** Choices the player can see right now, after checking `requires` flags. Some may be unaffordable: see canAfford. */
 export function availableChoices(story: Story, s: PlayerState): Choice[] {
   return currentNode(story, s).choices.filter(c => !c.requires || (c.requires.startsWith('!') ? !s.flags.includes(c.requires.slice(1)) : s.flags.includes(c.requires)))
 }
@@ -20,21 +28,36 @@ export function availableChoices(story: Story, s: PlayerState): Choice[] {
 /** Applies a choice and moves to the next node. Pure: returns a new state. */
 export function choose(story: Story, s: PlayerState, choiceId: string): PlayerState {
   const c = availableChoices(story, s).find(x => x.id === choiceId)
-  if (!c) throw new Error(`Choice "${choiceId}" is not available at "${s.node}"`)
-  const e = c.effects
+  if (!c || !canAfford(s, c)) throw new Error(`Choice "${choiceId}" is not available at "${s.node}"`)
+  const e = c.effects, money = next(s, c)
+  const cash = round2(Math.max(0, money.cash - (e.loss ?? 0)))
+  const commitments = round2(Math.max(0, s.commitments + (e.commitment ?? 0)))
   return {
-    ...s,
+    ...s, cash, commitments,
     node: c.next,
-    cash: round2(s.cash + (e.cash ?? 0) - (e.savings ?? 0)),
-    savings: round2(s.savings + (e.savings ?? 0)),
-    commitments: round2(Math.max(0, s.commitments + (e.commitment ?? 0))),
+    savings: money.savings,
+    owes: round2(Math.max(0, s.owes + (e.owes ?? 0))),
     stress: Math.max(-5, Math.min(5, s.stress + (e.stress ?? 0))),
     flags: e.flag && !s.flags.includes(e.flag) ? [...s.flags, e.flag] : s.flags,
-    history: [...s.history, { node: s.node, choice: c.id, feedback: c.feedback }],
+    history: [...s.history, { node: s.node, choice: c.id, cash, savings: money.savings, commitments }],
   }
 }
 
 export const isEnding = (story: Story, s: PlayerState) => Boolean(currentNode(story, s).ending)
+export const endingOf = (story: Story, s: PlayerState): Ending => story.endings.find(e => e.id === story.endingFor(s))!
+
+/** Replays saved choices from the start. Returns the furthest valid point, so old saves never break the page. */
+export function replay(story: Story, choices: string[]): PlayerState {
+  let s = startStory(story)
+  for (const c of choices) { try { s = choose(story, s, c) } catch { break } }
+  return s
+}
+
+/** What next month looks like before any food, transport or fun. */
+export function nextMonth(story: Story, s: PlayerState) {
+  const { allowance, rent } = story.monthly
+  return { allowance, rent, commitments: s.commitments, owes: s.owes, free: round2(allowance - rent - s.commitments - s.owes) }
+}
 
 /** Returns a list of problems: missing nodes, dead ends, unreachable nodes. Empty list = valid. */
 export function validateStory(story: Story): string[] {

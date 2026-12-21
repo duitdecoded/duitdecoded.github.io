@@ -6,7 +6,7 @@
 // 404.html also loads the app, so unknown addresses show Duit Decoded's own "page not found".
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { PUBLIC_PATHS, SEO, canonicalUrl } from '../src/data/seo.ts'
+import { NOINDEX, PUBLIC_PATHS, SEO, canonicalUrl } from '../src/data/seo.ts'
 
 const dist = 'dist'
 const html = readFileSync(join(dist, 'index.html'), 'utf8')
@@ -26,7 +26,7 @@ function pageHtml(path) {
     ['property', 'og:title', title], ['property', 'og:description', description], ['property', 'og:url', url],
     ['name', 'twitter:title', title], ['name', 'twitter:description', description],
   ]) o = swap(o, new RegExp(`<meta ${attr}="${key}" content="[^"]*"`), `<meta ${attr}="${key}" content="${esc(value)}"`)
-  return o
+  return NOINDEX.includes(path) ? o.replace('</title>', '</title>\n    <meta name="robots" content="noindex" />') : o
 }
 
 for (const path of PUBLIC_PATHS) {

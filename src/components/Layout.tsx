@@ -1,21 +1,27 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { SITE } from '../config'
 import { track, trafficSource } from '../lib/analytics'
 import { GENERAL_DISCLAIMER } from '../data/topics'
-import { NAV } from '../data/nav'
+import { NAV_GROUPS, type NavGroup } from '../data/nav'
 import { Wordmark } from './Wordmark'
 import { scrollBehavior } from '../lib/motion'
+import { TopicIcon } from './TopicIcon'
 import { InstagramLink } from './InstagramLink'
 
 function useRouteEffects() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
-    if (hash) {
-      const el = document.getElementById(hash.slice(1))
-      if (el) { el.scrollIntoView({ behavior: scrollBehavior(), block: 'start' }); return }
+    if (!hash) { window.scrollTo({ top: 0 }); return }
+    // The page may still be loading, so wait briefly for the section to exist
+    let tries = 0, t = 0
+    const go = () => {
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)))
+      if (el) el.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })
+      else if (tries++ < 30) t = window.setTimeout(go, 100)
     }
-    window.scrollTo({ top: 0 })
+    go()
+    return () => clearTimeout(t)
   }, [pathname, hash])
   useEffect(() => {
     // wait a tick so the page can set its title first
@@ -26,6 +32,42 @@ function useRouteEffects() {
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   `inline-flex min-h-11 items-center rounded-full px-3.5 text-[15px] font-semibold whitespace-nowrap transition ${isActive ? 'bg-forest text-cream' : 'text-ink hover:bg-sand'}`
+
+const NewTag = () => <span className="rounded-full bg-gold px-2 py-0.5 text-[13px] font-extrabold leading-none text-forest-dark">New</span>
+const SearchIcon = () => <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+
+/** Desktop menu group. Opens on click or keyboard; closes on Escape, outside click or when a link is chosen. */
+function Group({ g, pathname }: { g: NavGroup; pathname: string }) {
+  const [openOn, setOpenOn] = useState<string | null>(null)
+  const open = openOn === pathname
+  const box = useRef<HTMLLIElement>(null)
+  const here = g.items.some(i => pathname.startsWith(i.to))
+  useEffect(() => {
+    if (!open) return
+    const away = (e: Event) => { if (!box.current?.contains(e.target as Node)) setOpenOn(null) }
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpenOn(null); box.current?.querySelector('button')?.focus() } }
+    document.addEventListener('pointerdown', away); document.addEventListener('focusin', away); document.addEventListener('keydown', esc)
+    return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('focusin', away); document.removeEventListener('keydown', esc) }
+  }, [open])
+  return (
+    <li ref={box} className="relative">
+      <button type="button" aria-expanded={open} aria-controls={`menu-${g.id}`} onClick={() => setOpenOn(open ? null : pathname)}
+        className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 font-semibold transition ${here ? 'bg-forest text-cream' : 'text-ink hover:bg-sand'}`}>
+        {g.label}<svg width="12" height="12" viewBox="0 0 12 12" className={`transition ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M2 4l4 4 4-4" /></svg>
+      </button>
+      {open && (
+        <ul id={`menu-${g.id}`} className="card absolute left-0 top-13 w-88 p-2">
+          {g.items.map(i => (
+            <li key={i.to}><NavLink to={i.to} onClick={() => setOpenOn(null)} className={({ isActive }) => `flex items-center gap-3 rounded-2xl p-3 hover:bg-sand ${isActive ? 'bg-sand' : ''}`}>
+              <TopicIcon slug={i.icon} className="h-10 w-10 shrink-0" />
+              <span className="min-w-0"><span className="flex items-center gap-2 font-bold leading-tight">{i.label}{i.isNew && <NewTag />}</span><span className="mt-0.5 block text-sm leading-snug text-taupe">{i.blurb}</span></span>
+            </NavLink></li>
+          ))}
+        </ul>
+      )}
+    </li>
+  )
+}
 
 export function Layout() {
   const { pathname } = useLocation()
@@ -46,11 +88,14 @@ export function Layout() {
       <header className="sticky top-0 z-40 border-b border-beige/60 bg-cream/90 backdrop-blur">
         <nav className="container-dd flex h-16 items-center justify-between gap-3" aria-label="Main">
           <Link to="/" className="inline-flex min-h-11 shrink-0 items-center" aria-label={`${SITE.name} home`}><Wordmark /></Link>
-          <ul className="hidden items-center gap-0.5 xl:flex">
-            {NAV.map(n => <li key={n.to}><NavLink to={n.to} end={n.end} className={navLinkClass}>{n.label}</NavLink></li>)}
+          <ul className="hidden items-center gap-1 lg:flex">
+            <li><NavLink to="/" end className={navLinkClass}>Home</NavLink></li>
+            {NAV_GROUPS.map(g => <Group key={g.id} g={g} pathname={pathname} />)}
+            <li><NavLink to="/about" className={navLinkClass}>About</NavLink></li>
+            <li><NavLink to="/search" className={({ isActive }) => `ml-1 inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-semibold ring-2 transition ${isActive ? 'bg-forest text-cream ring-forest' : 'text-ink ring-beige hover:ring-forest'}`}><SearchIcon />Search</NavLink></li>
           </ul>
-          <div className="flex items-center gap-2 xl:hidden">
-            <Link to="/reality-check" className="hidden min-h-11 items-center rounded-full bg-forest px-4 text-sm font-bold text-cream sm:inline-flex">Reality Check</Link>
+          <div className="flex items-center gap-1 lg:hidden">
+            <Link to="/search" className="grid h-11 w-11 place-items-center rounded-full text-forest hover:bg-sand" aria-label="Search"><SearchIcon /></Link>
             <button type="button" className="grid h-11 w-11 place-items-center rounded-full text-forest hover:bg-sand" aria-expanded={open} aria-controls="mobile-menu"
               onClick={() => setOpenOn(open ? null : pathname)}>
               <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
@@ -61,22 +106,20 @@ export function Layout() {
           </div>
         </nav>
         {open && (
-          <div id="mobile-menu" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-beige/60 bg-cream xl:hidden">
-            <ul className="container-dd grid gap-1 py-4 sm:grid-cols-2 sm:gap-2">
-              {NAV.map((n, i) => (
-                <li key={n.to} className="animate-rise" style={{ animationDelay: `${i * 25}ms` }}>
-                  <NavLink to={n.to} end={n.end} className={({ isActive }) => `flex min-h-13 items-center justify-between gap-3 rounded-2xl px-4 text-lg font-bold ${isActive ? 'bg-forest text-cream' : 'text-ink hover:bg-sand'}`}>
-                    {({ isActive }) => <>
-                      <span>{n.label}</span>
-                      {n.hint && <span className={`text-sm font-semibold ${isActive ? 'text-cream/80' : n.hint === 'New' ? 'rounded-full bg-gold px-2 py-0.5 text-forest-dark' : 'text-taupe'}`}>{n.hint}</span>}
-                    </>}
-                  </NavLink>
-                </li>
+          <div id="mobile-menu" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-beige/60 bg-cream lg:hidden">
+            <div className="container-dd grid gap-5 py-5 sm:grid-cols-3">
+              {NAV_GROUPS.map(g => (
+                <section key={g.id} aria-labelledby={`m-${g.id}`}>
+                  <h2 id={`m-${g.id}`} className="eyebrow px-2">{g.label}</h2>
+                  <ul className="mt-1">
+                    {g.items.map(i => <li key={i.to}><NavLink to={i.to} onClick={() => setOpenOn(null)} className={({ isActive }) => `flex min-h-12 items-center gap-3 rounded-2xl px-2 text-lg font-bold leading-tight ${isActive ? 'bg-forest text-cream' : 'text-ink hover:bg-sand'}`}><TopicIcon slug={i.icon} className="h-8 w-8 shrink-0" /><span>{i.label}</span>{i.isNew && <NewTag />}</NavLink></li>)}
+                  </ul>
+                </section>
               ))}
-            </ul>
+            </div>
             <div className="container-dd flex flex-wrap items-center justify-between gap-3 border-t border-beige/60 py-4">
               <InstagramLink placement="menu" />
-              <Link to="/glossary" className="link-arrow">Money Slang Decoder →</Link>
+              <span className="flex gap-5"><Link to="/" onClick={() => setOpenOn(null)} className="link-arrow">Home</Link><Link to="/about" onClick={() => setOpenOn(null)} className="link-arrow">About</Link></span>
             </div>
           </div>
         )}
@@ -85,23 +128,24 @@ export function Layout() {
       <main id="main" className="flex-1"><Outlet /></main>
 
       <footer className="mt-20 bg-forest-dark text-cream sm:mt-24">
-        <div className="container-dd grid gap-10 py-12 sm:py-14 md:grid-cols-[1.3fr_1fr_1fr]">
-          <div>
+        <div className="container-dd grid grid-cols-2 gap-x-6 gap-y-9 py-12 sm:py-14 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr]">
+          <div className="col-span-full lg:col-span-1">
             <Wordmark light />
             <p className="mt-2 font-serif text-2xl italic text-beige">{SITE.tagline}</p>
             <p className="mt-4 max-w-sm text-[15px] text-cream/75">Real money lessons for real student life, made for Malaysian university students.</p>
             <div className="mt-4"><InstagramLink placement="footer" light /></div>
           </div>
-          <div>
-            <h2 className="text-sm font-bold uppercase tracking-[.14em] text-gold">Explore</h2>
-            <ul className="mt-2 grid grid-cols-2 gap-x-4 md:grid-cols-1">
-              {NAV.map(n => <li key={n.to}><Link className="inline-flex min-h-11 items-center text-cream/85 hover:text-cream hover:underline" to={n.to}>{n.label}</Link></li>)}
-            </ul>
-          </div>
+          {NAV_GROUPS.map(g => (
+            <div key={g.id}>
+              <h2 className="text-sm font-bold uppercase tracking-[.14em] text-gold">{g.label}</h2>
+              <ul className="mt-2">{g.items.map(i => <li key={i.to}><Link className="inline-flex min-h-11 items-center text-cream/85 hover:text-cream hover:underline" to={i.to}>{i.label}</Link></li>)}</ul>
+            </div>
+          ))}
           <div>
             <h2 className="text-sm font-bold uppercase tracking-[.14em] text-gold">More</h2>
             <ul className="mt-2">
-              <li><Link className="inline-flex min-h-11 items-center text-cream/85 hover:text-cream hover:underline" to="/glossary">Money Slang Decoder</Link></li>
+              <li><Link className="inline-flex min-h-11 items-center text-cream/85 hover:text-cream hover:underline" to="/about">About</Link></li>
+              <li><Link className="inline-flex min-h-11 items-center text-cream/85 hover:text-cream hover:underline" to="/about#help">Where to get help</Link></li>
               <li><Link className="inline-flex min-h-11 items-center text-cream/85 hover:text-cream hover:underline" to="/privacy">Privacy notice</Link></li>
               <li><Link className="inline-flex min-h-11 items-center text-cream/85 hover:text-cream hover:underline" to="/about#disclaimer">Educational disclaimer</Link></li>
             </ul>

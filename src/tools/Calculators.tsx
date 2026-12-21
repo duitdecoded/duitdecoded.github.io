@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { budget, epf, instalment, saveFirst, subscriptions, type BudgetInput } from '../lib/calc'
 import { parseAmount, pct, rm } from '../lib/format'
 import { trackOnce } from '../lib/analytics'
-import { Disclaimer, MobileSummary, MoneyField, Stat } from '../components/ui'
+import { SITE } from '../config'
+import { Disclaimer, MobileSummary, MoneyField, Stat, StatGrid } from '../components/ui'
 
 /*
  * Privacy: calculator inputs live only in this page's memory. They are never saved to the device
@@ -71,7 +72,7 @@ export function BudgetCalculator() {
     <MoneyField key={f.key} id={`b-${f.key}`} label={f.label} hint={f.hint} max={1_000_000} value={v[f.key]} onChange={s => setV(p => ({ ...p, [f.key]: s }))} />
   )
   const group = (g: 'in' | 'ess' | 'oth' | 'save', legend: string, total?: number) => (
-    <fieldset className="grid gap-4 sm:grid-cols-2">
+    <fieldset className="grid min-w-0 gap-4 sm:grid-cols-2">
       <legend className="mb-3 flex w-full items-baseline justify-between text-lg font-extrabold text-forest">
         <span>{legend}</span>{total !== undefined && <span className="text-[15px] tabular-nums text-taupe">{rm(total)}</span>}
       </legend>
@@ -85,7 +86,7 @@ export function BudgetCalculator() {
   return (
     <Shell id="budget" kicker="Tool A" title="Student Budget Calculator" onReset={() => setV(emptyBudget)}
       intro="Enter your monthly numbers. Results update as you type. Nothing is saved or sent.">
-      <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:gap-10">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
         <form className="space-y-8" onSubmit={e => e.preventDefault()} aria-label="Budget inputs">
           {group('in', 'Money in', r.totalIncome)}
           {group('ess', 'Essential expenses', r.essentials)}
@@ -93,12 +94,13 @@ export function BudgetCalculator() {
           {group('save', 'Saving')}
         </form>
         <div className="space-y-4 lg:sticky lg:top-24 lg:self-start" aria-live="polite">
-          <div className="grid grid-cols-2 gap-3">
+          <StatGrid>
             <Stat label="Total income" value={rm(r.totalIncome)} />
             <Stat label="Total expenses" value={rm(r.totalExpenses)} />
-            <Stat label="Remaining balance" value={rm(r.remaining)} tone={r.remaining < 0 ? 'clay' : 'forest'} big />
-            <Stat label="Savings rate" value={pct(r.savingsPct)} tone="forest" big />
-          </div>
+            <Stat wide label="Remaining balance" value={rm(r.remaining)} tone={r.remaining < 0 ? 'clay' : 'forest'} big />
+            <Stat label="Savings" value={rm(r.savings)} />
+            <Stat label="Savings rate" value={pct(r.savingsPct)} tone="forest" />
+          </StatGrid>
           <div className="rounded-2xl bg-white/60 p-5 ring-1 ring-beige/60">
             <p className="font-bold">Where your money goes</p>
             {r.totalExpenses + r.savings > 0 ? (
@@ -142,7 +144,7 @@ export function InstalmentCalculator() {
   return (
     <Shell id="instalment" kicker="Tool B" title="Concert Instalment Calculator" onReset={() => setV(emptyInst)}
       intro={<>Splitting a payment changes <em>when</em> you pay, not <em>how much</em> you owe.</>}>
-      <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
         <form className="space-y-4" onSubmit={e => e.preventDefault()} aria-label="Instalment inputs">
           <MoneyField id="i-price" label="Ticket price" value={v.price} max={100_000} onChange={s => setV(p => ({ ...p, price: s }))} />
           <div>
@@ -155,12 +157,13 @@ export function InstalmentCalculator() {
           <MoneyField id="i-fees" label="Additional fees, if any (total)" hint="Processing or admin fees in the provider’s terms. Leave empty if none." value={v.fees} max={100_000} onChange={s => setV(p => ({ ...p, fees: s }))} />
         </form>
         <div className="space-y-4" aria-live="polite">
-          <div className="grid grid-cols-2 gap-3">
-            <Stat label="Monthly payment" value={rm(r.monthly)} big tone="forest" />
-            <Stat label="Total repayment" value={rm(r.totalRepayment)} big />
+          <StatGrid>
+            <Stat wide label="Monthly payment" value={rm(r.monthly)} big tone="forest" />
+            <Stat label="Total repayment" value={rm(r.totalRepayment)} />
             <Stat label="Extra cost (fees)" value={rm(r.extraCost)} tone={r.extraCost > 0 ? 'clay' : 'ink'} />
-            <Stat label="Payments last" value={!ready ? '—' : `${monthsN} month${monthsN > 1 ? 's' : ''}`} />
-          </div>
+            <Stat label="Payments last for" value={!ready ? '—' : `${monthsN} month${monthsN > 1 ? 's' : ''}`} />
+          </StatGrid>
+          {ready && Math.abs(r.monthly * monthsN - r.totalRepayment) > 0.004 && <p className="text-sm text-taupe">{rm(r.totalRepayment)} doesn’t divide evenly by {monthsN}, so the monthly payment is rounded. One payment may differ by a few sen.</p>}
           {ready && (
             <>
               <div className="rounded-2xl bg-white/60 p-5 ring-1 ring-beige/60">
@@ -172,13 +175,13 @@ export function InstalmentCalculator() {
               </div>
               <div className="rounded-2xl bg-white/60 p-5 ring-1 ring-beige/60">
                 <p className="font-bold">Buy now vs save first</p>
-                <div className="mt-3 grid grid-cols-2 gap-3 text-[15px]">
-                  <div className="rounded-xl bg-sand/70 p-3">
+                <div className="mt-3 grid gap-3 text-[15px] sm:grid-cols-2">
+                  <div className="min-w-0 rounded-xl bg-sand/70 p-3">
                     <p className="font-extrabold text-ink">Buy now</p>
                     <p className="mt-1">Go now, pay {rm(r.monthly)} a month for {monthsN} month{monthsN > 1 ? 's' : ''}.</p>
                     <p className="mt-2 font-bold tabular-nums">Total {rm(r.totalRepayment)}</p>
                   </div>
-                  <div className="rounded-xl bg-forest/10 p-3">
+                  <div className="min-w-0 rounded-xl bg-forest/10 p-3">
                     <p className="font-extrabold text-forest">Save first</p>
                     <p className="mt-1">Save {rm(r.monthly)} a month and pay in full after about {sf.monthsToSave} month{sf.monthsToSave === 1 ? '' : 's'}.</p>
                     <p className="mt-2 font-bold tabular-nums">Total {rm(sf.totalSaveFirst)}</p>
@@ -197,13 +200,15 @@ export function InstalmentCalculator() {
 }
 
 /* ---------------- C. EPF Contribution Calculator ---------------- */
+/** KWSP terms and conditions, checked on SITE.sourcesCheckedOn. Re-check when updating. */
+const EPF_YEARLY_LIMIT = 100_000
 const emptyEpf = { monthly: '20', years: '10', rate: '', project: false }
 export function EpfCalculator() {
   const [v, setV] = useState(emptyEpf)
   const monthly = num(v.monthly)
   const yearsN = Number(v.years)
   const yearsErr = v.years !== '' && (!Number.isInteger(yearsN) || yearsN < 1 || yearsN > 60)
-  const rateN = Number(v.rate)
+  const rateN = parseAmount(v.rate)
   const rateErr = v.project && v.rate !== '' && (!Number.isFinite(rateN) || rateN < 0 || rateN > 15)
   const useRate = v.project && v.rate !== '' && !rateErr
   const r = useMemo(() => epf(monthly, yearsErr ? 0 : yearsN || 0, useRate ? rateN : null), [monthly, yearsN, yearsErr, useRate, rateN])
@@ -215,7 +220,7 @@ export function EpfCalculator() {
   return (
     <Shell id="epf" kicker="Tool C" title="EPF Contribution Calculator" onReset={() => setV(emptyEpf)}
       intro="See how voluntary contributions add up. The main result is your total contributions before dividends.">
-      <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
         <form className="space-y-4" onSubmit={e => e.preventDefault()} aria-label="EPF inputs">
           <MoneyField id="e-monthly" label="Monthly voluntary contribution" value={v.monthly} max={100_000} onChange={s => setV(p => ({ ...p, monthly: s }))} hint="Only contribute what you can comfortably set aside." />
           <div>
@@ -238,10 +243,14 @@ export function EpfCalculator() {
           </div>
         </form>
         <div className="space-y-4" aria-live="polite">
-          <div className="grid grid-cols-2 gap-3">
-            <Stat label="Total contributions before dividends" value={rm(r.totalContributions)} big tone="forest" />
-            <Stat label={useRate ? `Illustration at ${rateN}% a year (not guaranteed)` : 'Illustrative projection'} value={useRate && r.projected !== null ? rm(r.projected) : 'Off'} big={useRate} />
-          </div>
+          <StatGrid>
+            <Stat wide label="Total contributions before dividends" value={rm(r.totalContributions)} big tone="forest" note="Money you would put in yourself." />
+            {useRate && r.projected !== null && <>
+              <Stat label="Estimated growth" value={rm(r.projected - r.totalContributions)} note={`Illustration at ${rateN}% a year. Not guaranteed.`} />
+              <Stat label="Contributions + estimated growth" value={rm(r.projected)} note="Illustration only." />
+            </>}
+          </StatGrid>
+          {monthly * 12 > EPF_YEARLY_LIMIT && <p className="rounded-2xl bg-clay/10 p-4 text-[15px]"><strong className="text-clay">Above the yearly limit.</strong> KWSP’s terms cap voluntary contributions at {rm(EPF_YEARLY_LIMIT)} a year across i-Simpan, i-Topup and i-Saraan. This is {rm(monthly * 12)} a year. <a className="font-bold underline" href="https://www.kwsp.gov.my/en/others/terms-and-conditions" target="_blank" rel="noopener noreferrer">Check KWSP’s terms ↗</a></p>}
           {monthly > 0 && yearsN >= 1 && !yearsErr && (
             <p className="text-[15px] text-taupe">{rm(monthly)} × 12 months × {yearsN} year{yearsN > 1 ? 's' : ''} = <strong className="text-ink">{rm(r.totalContributions)}</strong> contributed.</p>
           )}
@@ -260,9 +269,20 @@ export function EpfCalculator() {
               {useRate && <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"><span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-forest" />Contributions</span><span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-gold/70" />Illustration with your assumed rate</span></p>}
             </div>
           )}
-          <Disclaimer>EPF dividends are declared yearly, vary and are not guaranteed. Any projection here uses your own assumed rate and a simplified method. It is not a forecast or a financial promise. i-Simpan is available to eligible Malaysian citizens and permanent residents who are registered EPF members and below 75 years old. Contributions are subject to EPF terms and conditions, and withdrawals follow EPF rules. See <Link className="font-bold underline" to="/decode/epf-i-simpan">EPF and i-Simpan</Link>.</Disclaimer>
+          <details className="rounded-2xl bg-white/60 p-5 ring-1 ring-beige/60" open={useRate}>
+            <summary className="cursor-pointer font-bold">Assumptions behind these numbers</summary>
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] text-taupe">
+              <li>You contribute the same amount every month and never withdraw.</li>
+              <li>The main figure is only what you put in. It has no dividends in it.</li>
+              <li>The optional growth figure uses one fixed rate that <strong>you</strong> choose. Real dividends are declared once a year and change.</li>
+              <li>Each month’s contribution earns a part-year share in its first year, then a full year after that. EPF’s own calculation is different.</li>
+              <li>Inflation is not included, so future ringgit will buy less than today.</li>
+            </ul>
+          </details>
+          <Disclaimer>This is not a forecast or a promise. EPF declares dividends every year and the rate changes. By law, Simpanan Konvensional has a 2.5% minimum; Simpanan Shariah has none. i-Simpan is for eligible Malaysian citizens and permanent residents who are EPF members and below 75. Check current eligibility, limits and withdrawal rules on <a className="font-bold underline" href="https://www.kwsp.gov.my/en/member/savings/self-contribution" target="_blank" rel="noopener noreferrer">KWSP’s i-Simpan page ↗</a> and <a className="font-bold underline" href="https://www.kwsp.gov.my/en/others/resource-centre/dividend" target="_blank" rel="noopener noreferrer">dividend page ↗</a>. Sources checked {SITE.sourcesCheckedOn}. Read our guide: <Link className="font-bold underline" to="/decode/epf-i-simpan">EPF and i-Simpan</Link>.</Disclaimer>
         </div>
       </div>
+      {touched && monthly > 0 && yearsN >= 1 && !yearsErr && <MobileSummary items={[['You put in', rm(r.totalContributions), false]]} />}
     </Shell>
   )
 }
@@ -274,7 +294,7 @@ export function SubscriptionCalculator() {
   const [rows, setRows] = useState<Row[]>(starter)
   const nextId = useRef(2)
   const [announce, setAnnounce] = useState('')
-  const items = rows.map(r => ({ name: r.name.trim(), price: num(r.price) })).filter(i => i.price > 0 || i.name)
+  const items = rows.map(r => ({ name: r.name.trim(), price: num(r.price) })).filter(i => i.price > 0) // rows without a price yet don't count
   const r = subscriptions(items)
   const err = rows.some(x => !Number.isFinite(parseAmount(x.price)))
   const touched = rows.some(x => x.name || x.price)
@@ -287,10 +307,10 @@ export function SubscriptionCalculator() {
   return (
     <Shell id="subscriptions" kicker="Tool D" title="Subscription Cost Calculator" onReset={() => { nextId.current = 2; setRows(starter) }}
       intro="List everything that charges you every month. Small recurring payments add up faster than you think.">
-      <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
         <form onSubmit={e => e.preventDefault()} aria-label="Subscriptions" className="space-y-3">
           {rows.map((x, k) => (
-            <div key={x.id} className="grid grid-cols-[1fr_6.5rem_auto] items-end gap-2 sm:grid-cols-[1fr_9rem_auto]">
+            <div key={x.id} className="grid grid-cols-[minmax(0,1fr)_minmax(0,6.5rem)_auto] items-end gap-2 sm:grid-cols-[minmax(0,1fr)_9rem_auto]">
               <div className="min-w-0">
                 <label htmlFor={`s-name-${x.id}`} className={k ? 'sr-only' : 'field-label'}>Subscription name</label>
                 <input id={`s-name-${x.id}`} className="field" maxLength={40} placeholder="e.g. Music" value={x.name} onChange={e => update(x.id, { name: e.target.value })} />
@@ -311,12 +331,12 @@ export function SubscriptionCalculator() {
           <p className="sr-only" aria-live="polite">{announce}</p>
         </form>
         <div className="space-y-4" aria-live="polite">
-          <div className="grid grid-cols-2 gap-3">
+          <StatGrid>
             <Stat label="Subscriptions" value={r.count} />
             <Stat label="Monthly total" value={rm(r.monthly)} tone="forest" />
-            <Stat label="Yearly total" value={rm(r.annual)} big tone="clay" />
-            <Stat label="Over 3 years" value={rm(r.threeYears)} big />
-          </div>
+            <Stat wide label="Yearly total" value={rm(r.annual)} big tone="clay" />
+            <Stat wide label="Over 3 years" value={rm(r.threeYears)} />
+          </StatGrid>
           {r.monthly > 0 && (
             <div className="rounded-2xl bg-white/60 p-5 ring-1 ring-beige/60">
               <p className="font-bold">How it piles up</p>

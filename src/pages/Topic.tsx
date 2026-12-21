@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { SITE } from '../config'
 import { GENERAL_DISCLAIMER, RELATED, TOPICS, topicBySlug } from '../data/topics'
 import { REELS } from '../data/reels'
+import { CHALLENGES } from '../data/challenges'
 import { QUIZ } from '../data/quiz'
 import { TopicIcon } from '../components/TopicIcon'
 import { ReelCard } from '../components/ReelCard'
@@ -20,6 +21,7 @@ export default function Topic() {
 
   const reels = REELS.filter(r => r.topic === t.slug)
   const qCount = QUIZ.filter(q => q.topic === t.slug).length
+  const challenge = CHALLENGES.find(c => c.topic === t.slug)
   const i = TOPICS.indexOf(t)
   const nextT = TOPICS[(i + 1) % TOPICS.length]
 
@@ -88,7 +90,7 @@ export default function Topic() {
           </section>
 
           <section aria-labelledby="sources" className="card p-5 sm:p-8">
-            <h2 id="sources" className="text-2xl">Official sources</h2>
+            <h2 id="sources" className="text-2xl">Sources and official references</h2>
             <p className="mt-1 text-sm text-taupe">Checked on {SITE.sourcesCheckedOn}. Rules and rates change, so always confirm the latest details at the source.</p>
             <ul className="mt-4 space-y-4">
               {t.sources.map(s => (
@@ -115,6 +117,7 @@ export default function Topic() {
             <p className="mt-2 text-[15px] text-taupe">{t.tool.blurb}</p>
             <Link to={t.tool.to} className="btn-primary mt-4 w-full">Open the tool</Link>
           </div>
+          {challenge && <Link to={`/challenges#${challenge.id}`} className="card flex items-center gap-4 p-5 transition hover:ring-forest"><TopicIcon slug={challenge.id} className="h-12 w-12 shrink-0" /><span><span className="block text-sm font-semibold text-taupe">Try the challenge</span><span className="font-bold text-forest">{challenge.title} →</span></span></Link>}
           <div className="card p-6">
             <p className="eyebrow">Test yourself</p>
             <h2 className="mt-2 text-xl">Money IQ Quiz</h2>

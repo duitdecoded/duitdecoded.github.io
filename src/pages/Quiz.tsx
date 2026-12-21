@@ -113,6 +113,9 @@ export default function Quiz() {
             </div>
           )}
         </div>
+        <nav aria-label="Put it into practice" className="mt-6 grid gap-3 sm:grid-cols-3">
+          {[['/multiverse', 'See it play out', 'Money Multiverse'], ['/challenges', 'Try it for real', 'Challenges'], ['/dashboard', 'Use your own numbers', 'My Money Dashboard']].map(([to, a, b]) => <Link key={to} to={to} className="card p-5 transition hover:ring-forest"><span className="block text-taupe">{a}</span><span className="block font-extrabold text-forest">{b} →</span></Link>)}
+        </nav>
         <section className="mx-auto mt-10 max-w-3xl" aria-label="Feedback"><Feedback page="quiz" /></section>
       </div>
     )

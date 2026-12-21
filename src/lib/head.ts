@@ -1,4 +1,4 @@
-import { canonicalUrl, cleanPath, seoFor } from '../data/seo'
+import { NOINDEX, canonicalUrl, cleanPath, seoFor } from '../data/seo'
 
 function setMeta(attr: 'name' | 'property', key: string, content: string | null) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)
@@ -12,7 +12,7 @@ export function applySeo(pathname: string, fallbackTitle: string) {
   const seo = seoFor(pathname)
   document.title = seo?.title ?? fallbackTitle
   let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
-  setMeta('name', 'robots', seo ? null : 'noindex')
+  setMeta('name', 'robots', seo && !NOINDEX.includes(cleanPath(pathname)) ? null : 'noindex')
   if (!seo) { link?.remove(); return }
   const url = canonicalUrl(cleanPath(pathname))
   if (!link) { link = document.createElement('link'); link.rel = 'canonical'; document.head.append(link) }

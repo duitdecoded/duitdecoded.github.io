@@ -37,6 +37,26 @@ export const SEO: Record<string, Seo> = {
     title: 'Money Reality Check: Can You Afford It? | Duit Decoded',
     description: 'Thinking of buying a phone or concert ticket? See what is left of your monthly allowance, what instalments really cost and whether saving first fits better.',
   },
+  '/dashboard': {
+    title: 'My Money Dashboard for Students | Duit Decoded',
+    description: 'A free monthly money dashboard for students in Malaysia. Track allowance, part-time pay, expenses and savings privately in your own browser, with no account.',
+  },
+  '/goals': {
+    title: 'Goal Getter: Student Savings Goal Planner | Duit Decoded',
+    description: 'Saving for a laptop, concert ticket, trip or emergency fund? Set a target and date, and see how much to put aside each month and week.',
+  },
+  '/challenges': {
+    title: 'Student Money Challenges | Duit Decoded',
+    description: 'Try a No-Spend Weekend, the RM50 Challenge, Spot the Scam and more. Realistic money challenges for students, with progress tracking and badges.',
+  },
+  '/multiverse': {
+    title: 'Money Multiverse: Interactive Student Story | Duit Decoded',
+    description: 'Play one month as a Malaysian university student. Friends, flash sales, concerts and surprise costs: every choice changes how the month ends.',
+  },
+  '/search': {
+    title: 'Search | Duit Decoded',
+    description: 'Search every Duit Decoded money guide, calculator, challenge, story and money word in one place.',
+  },
   '/glossary': {
     title: 'Money Slang Decoder: Finance Terms Explained | Duit Decoded',
     description: 'APR, BNPL, compound interest, inflation and more: confusing finance terms explained in plain English for students in Malaysia.',
@@ -89,6 +109,9 @@ export const SEO: Record<string, Seo> = {
 
 /** Every public page address, starting with the homepage. */
 export const PUBLIC_PATHS = ['/', ...STATIC_ROUTES.map(r => `/${r}`), ...TOPICS.map(t => `/decode/${t.slug}`)]
+
+/** Real pages that search engines shouldn't list. Left out of public/sitemap.xml. */
+export const NOINDEX = ['/search']
 
 /** GitHub Pages serves each page at an address ending in "/", so that is the official (canonical) one. */
 export const canonicalUrl = (path: string) => SITE_URL + (path === '/' ? '/' : `${path}/`)
