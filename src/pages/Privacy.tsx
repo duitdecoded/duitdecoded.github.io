@@ -27,7 +27,7 @@ export default function Privacy() {
             <li>A random ID stored in your browser, so we can count unique visitors without knowing who you are.</li>
             <li>Whether you arrived from Instagram, so we can measure the campaign.</li>
           </ul>
-          <p>We use this only to measure and improve the {SITE.name} campaign, including reporting overall engagement for a university project.</p>
+          <p>We use this only to measure and improve the {SITE.name} campaign, including reporting overall engagement.</p>
         </S>
         <S h="Where it’s stored">
           <p>Anonymous events and feedback are stored in a Supabase database. The database only allows new anonymous records to be added. Nobody visiting the site can read any submissions or totals. Only the campaign team can view anonymous totals, privately, in the database.</p>

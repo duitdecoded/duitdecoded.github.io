@@ -152,7 +152,7 @@ export function Layout() {
           </div>
         </div>
         <div className="border-t border-cream/10">
-          <p className="container-dd py-6 text-[13px] leading-relaxed text-cream/65">{GENERAL_DISCLAIMER} {SITE.name} is an independent student campaign and is not affiliated with, or endorsed by, the Ministry of Finance, Bank Negara Malaysia, KWSP (EPF) or any other institution mentioned on this site.</p>
+          <p className="container-dd py-6 text-[13px] leading-relaxed text-cream/65">{GENERAL_DISCLAIMER} {SITE.name} is an independent student campaign and is not affiliated with, or endorsed by, the Ministry of Finance, Bank Negara Malaysia, KWSP (EPF), any university or any other institution mentioned on this site.</p>
         </div>
       </footer>
     </div>

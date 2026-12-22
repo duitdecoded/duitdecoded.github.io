@@ -29,7 +29,7 @@ export default function About() {
         {[
           ['Why we exist', 'Money talk is often too formal, too boring or too far from student life. We explain allowances, petrol, instalments, scams and savings using the situations you actually face.'],
           ['How we explain', 'Short Instagram Reels meet the situations students actually face: allowance day, concert drops, “registration fees”. This site goes deeper with plain-language guides, official sources, calculators, planners, challenges and stories you can play.'],
-          ['What we’re not', 'We’re not financial advisers, a bank or a government agency. We don’t sell products, and we never ask for your bank details, passwords or OTPs. Duit Decoded is independent and is not affiliated with or endorsed by the Ministry of Finance, Bank Negara Malaysia, KWSP (EPF) or any institution we cite.'],
+          ['What we’re not', 'We’re not financial advisers, a bank or a government agency. We don’t sell products, and we never ask for your bank details, passwords or OTPs. Duit Decoded is independent and is not affiliated with or endorsed by the Ministry of Finance, Bank Negara Malaysia, KWSP (EPF), any university or any institution we cite.'],
         ].map(([h, p]) => <div key={h} className="card p-6 sm:p-8"><h2 className="text-2xl">{h}</h2><p className="mt-3 text-taupe">{p}</p></div>)}
       </div>
       <section className="container-dd mt-12 grid gap-6 lg:grid-cols-[1.2fr_1fr]">
