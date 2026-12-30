@@ -44,7 +44,7 @@ function Quiz({ step, back, answers, choose, goBack, goNext, quit }: {
         <Mirror className="w-11 shrink-0 sm:w-14"><div className="mm-reflection text-xl font-extrabold text-forest sm:text-2xl" style={{ filter: `blur(${((1 - done / TOTAL) * 7).toFixed(1)}px)` }}>?</div></Mirror>
         <div className="min-w-0 flex-1">
           <p className="flex flex-wrap justify-between gap-x-3 text-[15px] font-bold"><span className="text-forest">Question {step + 1} of {TOTAL}</span><span className="hidden text-taupe sm:inline">{q.tag}</span></p>
-          <div className="track mt-2" role="progressbar" aria-label="Questions answered" aria-valuemin={0} aria-valuemax={TOTAL} aria-valuenow={done}><div className="fill" style={{ width: `${(done / TOTAL) * 100}%` }} /></div>
+          <div className="track mt-2 h-3" role="progressbar" aria-label="Questions answered" aria-valuemin={0} aria-valuemax={TOTAL} aria-valuenow={done}><div className="fill h-full" style={{ width: `${(done / TOTAL) * 100}%` }} /></div>
         </div>
       </div>
       <div key={q.id} className={back ? 'slide-prev' : 'slide-next'}>
@@ -159,7 +159,7 @@ function Results({ answers, retake }: { answers: number[]; retake: () => void })
             {ranked.map(id => (
               <div key={id}>
                 <div className="flex justify-between gap-3 font-bold"><dt>{PERSONALITIES[id].name}</dt><dd className="tabular-nums">{r.scores[id]} of {TOTAL_POINTS}</dd></div>
-                <dd className="track mt-1.5" aria-hidden="true"><div className="fill anim-grow" style={{ width: `${(r.scores[id] / TOTAL_POINTS) * 100}%`, opacity: id === r.primary ? 1 : 0.55 }} /></dd>
+                <dd className="track mt-1.5 h-3" aria-hidden="true"><div className="fill h-full anim-grow" style={{ width: `${(r.scores[id] / TOTAL_POINTS) * 100}%`, opacity: id === r.primary ? 1 : 0.55 }} /></dd>
               </div>
             ))}
           </dl>
