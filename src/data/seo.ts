@@ -53,6 +53,10 @@ export const SEO: Record<string, Seo> = {
     title: 'Money Multiverse: Interactive Student Story | Duit Decoded',
     description: 'Play one month as a Malaysian university student. Friends, flash sales, concerts and surprise costs: every choice changes how the month ends.',
   },
+  '/money-mirror': {
+    title: 'Money Mirror: Your Money Personality | Duit Decoded',
+    description: 'What does your money say about you? Answer 10 quick questions about student life in Malaysia and discover your money personality. Free, private, no account.',
+  },
   '/search': {
     title: 'Search | Duit Decoded',
     description: 'Search every Duit Decoded money guide, calculator, challenge, story and money word in one place.',

@@ -16,6 +16,7 @@
 | Goal Getter | `/goals` | Savings goals with monthly and weekly amounts and progress. **Saved only in the visitor's browser** |
 | Challenges | `/challenges` (`#rm50`, `#spot-the-scam`, …) | Five challenges, a weekly challenge and badges. Saved only in the browser |
 | Money Multiverse | `/multiverse` | Branching month-long story, five endings, rewind to any decision |
+| Money Mirror | `/money-mirror` | Ten questions, four money personalities, a downloadable share card. **Answers are never saved or sent** |
 | Search | `/search?q=` | Searches guides, tools, money words, challenges and stories. Not listed on search engines |
 | Money Slang Decoder | `/glossary` | 26 money terms with search and groups (`?q=`, `?group=`) |
 | About | `/about` | Mission, who it's for, non-affiliation and educational disclaimer (`#disclaimer`) |
@@ -35,6 +36,7 @@ Key files:
 - `src/data/glossary.ts`: Money Slang Decoder terms
 - `src/lib/calc.ts`, `src/lib/reality.ts`: calculator and Reality Check maths (pure functions, unit-tested)
 - `src/features/multiverse/`: **Money Multiverse** story and engine; see its README to edit the story
+- `src/features/mirror/`: **Money Mirror** questions and points (`questions.ts`), result text (`personalities.ts`), scoring (`engine.ts`), drawings (`art.tsx`) and share card (`card.ts`)
 - `src/lib/analytics.ts`: GA4 and Supabase event tracking
 - `supabase/schema.sql`: database tables, security rules and the stats function
 

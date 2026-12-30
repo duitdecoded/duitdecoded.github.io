@@ -14,6 +14,7 @@ export const NAV_GROUPS: NavGroup[] = [
     { to: '/tools', label: 'Money Tools', blurb: 'Budget, instalment, EPF and subscription calculators', icon: 'tools', keywords: 'calculator calculators maths budget' },
   ] },
   { id: 'play', label: 'Play', items: [
+    { to: '/money-mirror', label: 'Money Mirror', blurb: 'Discover your money personality', icon: 'money-mirror', isNew: true, keywords: 'personality quiz planner treat yourself last-minute saver social spender habits spending' },
     { to: '/multiverse', label: 'Money Multiverse', blurb: 'One student, one month, five endings', icon: 'multiverse', isNew: true, keywords: 'story game' },
     { to: '/challenges', label: 'Challenges', blurb: 'Weekly challenges, scam spotting and badges', icon: 'challenges', isNew: true, keywords: 'badges no spend rm50' },
     { to: '/quiz', label: 'Money IQ', blurb: '19 questions, each with the “why”', icon: 'quiz', keywords: 'quiz test questions financial literacy' },

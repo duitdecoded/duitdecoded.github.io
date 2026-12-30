@@ -16,6 +16,7 @@ const Dashboard = lazy(() => import('./pages/Dashboard'))
 const Goals = lazy(() => import('./pages/Goals'))
 const Challenges = lazy(() => import('./pages/Challenges'))
 const Multiverse = lazy(() => import('./pages/Multiverse'))
+const MoneyMirror = lazy(() => import('./pages/MoneyMirror'))
 const Search = lazy(() => import('./pages/Search'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
@@ -43,6 +44,7 @@ export default function App() {
         <Route path="goals" element={<Suspense fallback={<Loading />}><Goals /></Suspense>} />
         <Route path="challenges" element={<Suspense fallback={<Loading />}><Challenges /></Suspense>} />
         <Route path="multiverse" element={<Suspense fallback={<Loading />}><Multiverse /></Suspense>} />
+        <Route path="money-mirror" element={<Suspense fallback={<Loading />}><MoneyMirror /></Suspense>} />
         <Route path="search" element={<Suspense fallback={<Loading />}><Search /></Suspense>} />
         <Route path="*" element={<Suspense fallback={<Loading />}><NotFound /></Suspense>} />
       </Route>

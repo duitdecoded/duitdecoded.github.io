@@ -8,6 +8,8 @@ import { TopicIcon } from '../components/TopicIcon'
 import { ReelCard } from '../components/ReelCard'
 import { Poll } from '../components/Feedback'
 import { SectionHead, usePageTitle } from '../components/ui'
+import { Emblem, Mirror, Orbs } from '../features/mirror/art'
+import { ORDER } from '../features/mirror/personalities'
 import { InstagramLink } from '../components/InstagramLink'
 
 function HeroArt() {
@@ -100,6 +102,24 @@ export default function Home() {
           <div className="min-w-0 flex-1"><SearchBox id="home-search" label="Search Duit Decoded" placeholder="Or search" value={q} onChange={setQ} /></div>
           <button className="btn-primary">Search</button>
         </form>
+      </section>
+
+      {/* Money Mirror */}
+      <section className="mm mt-10 overflow-hidden py-8 sm:mt-14 sm:py-14" aria-labelledby="mirror-h">
+        <Orbs />
+        <div className="container-dd">
+          <div className="glass grid items-center gap-7 p-6 sm:p-10 md:grid-cols-[1.4fr_1fr]">
+            <div>
+              <h2 id="mirror-h" className="text-[3.2rem] sm:text-7xl">Meet your Money Mirror</h2>
+              <p className="mt-3 max-w-lg text-lg font-medium">Your money habits have a personality. Find yours.</p>
+              <Link to="/money-mirror" className="mm-btn mm-btn-main mt-6 w-full uppercase tracking-wide sm:w-auto">Try Money Mirror</Link>
+              <p className="mt-4 text-sm font-medium text-taupe">10 questions, about 3 minutes. Your answers are never saved or sent.</p>
+            </div>
+            <Mirror className="mx-auto w-40 sm:w-56">
+              <div className="mm-reflection grid-cols-2 content-center gap-[6%] px-[13%] pt-[14%] blur-[2px]">{ORDER.map(id => <Emblem key={id} id={id} className="w-full" />)}</div>
+            </Mirror>
+          </div>
+        </div>
       </section>
 
       {/* Signature feature */}

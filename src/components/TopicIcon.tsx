@@ -57,6 +57,10 @@ export function TopicIcon({ slug, className = 'h-14 w-14' }: { slug: TopicSlug |
     multiverse: <>
       <path d="M12 32h10c10 0 8-18 20-18h4M22 32c10 0 8 18 20 18h4M22 32h24" fill="none" stroke={d} strokeWidth="3.5" strokeLinecap="round" />
       <circle cx="12" cy="32" r="6" fill={g} /><circle cx="50" cy="14" r="6" fill={gold} /><circle cx="50" cy="32" r="6" fill={b} /><circle cx="50" cy="50" r="6" fill={clay} /></>,
+    'money-mirror': <>
+      <path d="M12 54V28a20 20 0 0 1 40 0v26z" fill={gold} /><path d="M17 50V28a15 15 0 0 1 30 0v22z" fill={c} />
+      <circle cx="32" cy="29" r="6" fill={g} /><path d="M21 50c1-9 5-12 11-12s10 3 11 12z" fill={g} />
+      <path d="M22 30a10 10 0 0 1 5-9" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" /><rect x="8" y="52" width="48" height="5" rx="2.5" fill={d} /></>,
     phone: <>
       <rect x="18" y="7" width="28" height="50" rx="7" fill={d} /><rect x="22" y="13" width="20" height="34" rx="2" fill={c} /><circle cx="32" cy="52" r="2.2" fill={gold} /><path d="M27 30l4 4 7-8" fill="none" stroke={g} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" /></>,
     laptop: <>
