@@ -1,13 +1,12 @@
 import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { CATEGORIES, TOPICS, type Topic } from '../data/topics'
+import { CATEGORIES, TOPICS, topicText, type Topic } from '../data/topics'
 import { SITE } from '../config'
 import { TopicIcon } from '../components/TopicIcon'
 import { PageHeader, usePageTitle } from '../components/ui'
 import { SearchBox } from '../components/SearchBox'
 
-const haystack = (t: Topic) =>
-  [t.title, t.short, t.category, t.intro, ...t.explanation, ...t.remember, ...t.mistakes].join(' ').toLowerCase()
+const haystack = (t: Topic) => [t.title, t.short, topicText(t)].join(' ').toLowerCase()
 
 export default function Decode() {
   usePageTitle('Decode Your Money')
@@ -27,11 +26,11 @@ export default function Decode() {
   return (
     <>
       <PageHeader eyebrow="Decode your money" title="Your student money library">
-        Short, honest guides with real student examples, the mistakes to avoid, and links to official sources.
+        Honest guides with real student examples, the mistakes to avoid, and links to official sources.
       </PageHeader>
       <div className="container-dd">
         <div className="space-y-3">
-          <SearchBox id="topic-search" label="Search topics" placeholder="Try “instalment”, “scam” or “EPF”" value={q} onChange={v => set('q', v)} />
+          <SearchBox id="topic-search" label="Search topics" placeholder="Try “payslip”, “scam” or “tax”" value={q} onChange={v => set('q', v)} />
           <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Filter by category">
             <button type="button" className="chip-btn shrink-0" aria-pressed={!cat} onClick={() => set('cat', '')}>All topics</button>
             {CATEGORIES.map(c => <button key={c} type="button" className="chip-btn shrink-0" aria-pressed={cat === c} onClick={() => set('cat', cat === c ? '' : c)}>{c}</button>)}

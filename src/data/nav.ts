@@ -4,7 +4,7 @@ export interface NavGroup { id: string; label: string; items: NavItem[] }
 
 export const NAV_GROUPS: NavGroup[] = [
   { id: 'learn', label: 'Learn', items: [
-    { to: '/decode', label: 'Decode Your Money', blurb: 'Nine short guides with official sources', icon: 'epf-i-simpan', keywords: 'guides topics learn' },
+    { to: '/decode', label: 'Decode Your Money', blurb: '20 guides with official sources', icon: 'epf-i-simpan', keywords: 'guides topics learn library articles' },
     { to: '/glossary', label: 'Money Slang Decoder', blurb: 'Confusing money words in plain English', icon: 'glossary', keywords: 'glossary terms words' },
   ] },
   { id: 'plan', label: 'Plan', items: [

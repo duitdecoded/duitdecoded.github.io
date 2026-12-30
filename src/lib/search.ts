@@ -1,4 +1,4 @@
-import { TOPICS } from '../data/topics'
+import { TOPICS, topicText } from '../data/topics'
 import { GLOSSARY } from '../data/glossary'
 import { SCENARIOS } from '../data/scenarios'
 import { CHALLENGES } from '../data/challenges'
@@ -11,7 +11,7 @@ interface Item extends Result { body: string }
 const tool = (title: string, text: string, to: string, icon: string, extra: string): Item => ({ type: 'Tool', title, text, to, icon, body: extra })
 /** Built only from content already on the site. */
 export const INDEX: Item[] = [
-  ...TOPICS.map((t): Item => ({ type: 'Guide', title: t.title, text: t.short, to: `/decode/${t.slug}`, icon: t.slug, body: [t.category, t.intro, ...t.explanation, ...t.remember, ...t.mistakes].join(' ') })),
+  ...TOPICS.map((t): Item => ({ type: 'Guide', title: t.title, text: t.short, to: `/decode/${t.slug}`, icon: t.slug, body: topicText(t) })),
   ...NAV_GROUPS.flatMap(g => g.items).filter(i => !['/decode', '/glossary', '/multiverse', '/challenges', '/scenarios'].includes(i.to)).map(i => tool(i.label, i.blurb, i.to, i.icon, i.keywords)),
   tool('Student Budget Calculator', 'See where your allowance really goes.', '/tools#budget', 'tools', 'budget allowance expenses money plan'),
   tool('Concert Instalment Calculator', 'Buy now vs save first, side by side.', '/tools#instalment', 'concert-instalments', 'bnpl instalment ticket monthly payment fees'),

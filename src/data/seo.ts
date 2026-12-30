@@ -19,7 +19,7 @@ export const SEO: Record<string, Seo> = {
   },
   '/decode': {
     title: 'Student Money Guides for Malaysia | Duit Decoded',
-    description: 'Simple money guides for Malaysian students: EPF i-Simpan, BUDI95 petrol, credit cards, BNPL, concert instalments, internship scams and emergency funds.',
+    description: 'Simple money guides for Malaysian students: first payslip, income tax, EPF, PTPTN, renting, e-wallets, BNPL, credit cards, side hustles and scams.',
   },
   '/tools': {
     title: 'Student Budget & Instalment Calculators | Duit Decoded',
@@ -108,6 +108,50 @@ export const SEO: Record<string, Seo> = {
   '/decode/social-spending': {
     title: 'Social Spending & Peer Pressure for Students | Duit Decoded',
     description: 'Dinners, birthdays, trips and matching tickets: how to handle financial pressure and social spending at university without losing your friends or your budget.',
+  },
+  '/decode/first-payslip': {
+    title: 'Your First Payslip Explained (Malaysia) | Duit Decoded',
+    description: 'Basic, gross and net pay, EPF, SOCSO, EIS and PCB: how Malaysian students can read a first payslip, check every deduction and spot salary mistakes.',
+  },
+  '/decode/socso-and-eis': {
+    title: 'SOCSO and EIS Explained for New Workers | Duit Decoded',
+    description: 'What do SOCSO and EIS actually cover? Contribution rates, benefits, the 60-day EIS deadline and how to claim, explained simply with PERKESO sources.',
+  },
+  '/decode/pcb-income-tax': {
+    title: 'Do Students and Interns Pay Tax in Malaysia? | Duit Decoded',
+    description: 'PCB, reliefs, rebates and filing made simple. Find out when students and interns in Malaysia may need to pay income tax, with worked RM examples.',
+  },
+  '/decode/scholarships-and-aid': {
+    title: 'Scholarships, Bursaries and Student Loans | Duit Decoded',
+    description: 'Scholarship, bursary, grant or loan? Compare student funding in Malaysia, understand bonds and PTPTN repayment, and learn to spot fake offers.',
+  },
+  '/decode/renting-first-room': {
+    title: 'Renting Your First Room in Malaysia | Duit Decoded',
+    description: 'Security deposits, utility deposits, tenancy agreements, stamp duty and rental scams: what Malaysian students should know before renting a first room.',
+  },
+  '/decode/insurance-and-takaful': {
+    title: 'Insurance and Takaful for Young Adults | Duit Decoded',
+    description: 'Premiums, contributions, deductibles, exclusions and waiting periods in plain English: insurance and takaful basics for Malaysian students.',
+  },
+  '/decode/e-wallets': {
+    title: 'How E-Wallets and QR Payments Work | Duit Decoded',
+    description: 'How e-wallets and DuitNow QR work in Malaysia, how your balance is protected, and what to do about failed payments or suspicious transactions.',
+  },
+  '/decode/foreign-exchange': {
+    title: 'Currency Exchange Tips Before You Travel | Duit Decoded',
+    description: 'Buying and selling rates, overseas card fees and dynamic currency conversion explained for Malaysian students, with clear RM calculations.',
+  },
+  '/decode/side-hustle-pricing': {
+    title: 'How to Price Your Student Side Hustle | Duit Decoded',
+    description: 'Photography, design, video editing or tutoring? A simple pricing formula for Malaysian students, with costs, deposits, invoices and RM examples.',
+  },
+  '/decode/freelancing-malaysia': {
+    title: 'Freelancing in Malaysia: Tax and Records | Duit Decoded',
+    description: 'Freelance income, bookkeeping, tax, allowable expenses and SSM registration explained simply for Malaysian students, with LHDN and SSM sources.',
+  },
+  '/decode/marketplace-rights': {
+    title: 'Online Marketplace Scams: Your Rights | Duit Decoded',
+    description: 'Fake listing or wrong item? Know your consumer rights in Malaysia, what evidence to keep, how platform protection works and where to complain.',
   },
 }
 

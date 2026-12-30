@@ -2,7 +2,9 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { QUIZ } from '../src/data/quiz.ts'
 import { SCENARIOS } from '../src/data/scenarios.ts'
-import { RELATED, TOPICS } from '../src/data/topics.ts'
+import { CATEGORIES, RELATED, TOPICS } from '../src/data/topics.ts'
+import { articleText } from '../src/data/articles/types.ts'
+import { R } from '../src/data/articles/refs.ts'
 import { GLOSSARY } from '../src/data/glossary.ts'
 import { REELS } from '../src/data/reels.ts'
 
@@ -27,9 +29,14 @@ test('scenarios: at least 6, each with exactly 3 options and one best answer', (
 })
 
 test('topics: every topic has sources with https links and all required sections', () => {
-  assert.equal(TOPICS.length, 9)
+  assert.equal(TOPICS.length, 20)
+  assert.equal(new Set(TOPICS.map(t => t.slug)).size, 20)
+  assert.equal(new Set(TOPICS.map(t => t.title)).size, 20)
+  assert.equal(TOPICS.filter(t => t.load).length, 11)
   assert.ok(TOPICS.some(t => t.slug === 'social-spending'))
   for (const t of TOPICS) {
+    assert.ok((CATEGORIES as readonly string[]).includes(t.category), t.slug)
+    if (t.load) continue
     assert.ok(t.sources.length > 0 && t.sources.every(s => s.url.startsWith('https://')), t.slug)
     assert.ok(t.explanation.length && t.remember.length && t.mistakes.length && t.example.lines.length, t.slug)
   }
@@ -84,4 +91,27 @@ test('search: best match first, every word must match, nothing for nonsense', ()
 test('scam game has both kinds of message, and practice links use a reserved domain', () => {
   assert.ok(SCAM_CASES.some(c => c.redFlag) && SCAM_CASES.some(c => !c.redFlag))
   for (const m of SCAM_CASES.flatMap(c => c.text.match(/[\w-]+\.[a-z]{3,}\b/g) ?? [])) assert.match(m, /\.example$/)
+})
+
+test('long articles: complete, the right length, and every citation matches a reference', async () => {
+  const usedRefs = new Set<string>()
+  for (const t of TOPICS) {
+    if (!t.load) continue
+    const a = (await t.load()).default, text = articleText(a).join('\n'), body = text.replace(/\[\d+\]|\*\*/g, ' ')
+    const words = body.split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length
+    assert.ok(words >= 800 && words <= 1200, `${t.slug}: ${words} words`)
+    for (const part of [a.intro, a.why, a.sections, a.examples, a.mistakes, a.tips, a.takeaways, a.faqs]) assert.ok(part.length, t.slug)
+    assert.ok(a.refs.length >= 3, `${t.slug}: at least three references`)
+    const cited = [...new Set([...text.matchAll(/\[(\d+)\]/g)].map(m => Number(m[1])))]
+    assert.deepEqual([...cited].sort((x, y) => x - y), a.refs.map((_, i) => i + 1), `${t.slug}: citations and references match`)
+    assert.deepEqual(cited, a.refs.map((_, i) => i + 1), `${t.slug}: references are numbered in reading order`)
+    assert.equal(new Set(a.refs.map(r => r.url)).size, a.refs.length, `${t.slug}: no repeated reference`)
+    for (const r of a.refs) { assert.ok(r.org && r.title && r.url.startsWith('https://'), t.slug); usedRefs.add(r.url) }
+    assert.doesNotMatch(text, /—/, `${t.slug}: no long dashes`)
+  }
+  for (const r of Object.values(R)) assert.ok(usedRefs.has(r.url), `unused reference: ${r.title}`)
+})
+test('search finds every long article by its everyday words', () => {
+  const words: Record<string, string> = { 'first-payslip': 'payslip', 'socso-and-eis': 'perkeso', 'pcb-income-tax': 'income tax', 'scholarships-and-aid': 'ptptn', 'renting-first-room': 'deposit rent', 'insurance-and-takaful': 'takaful', 'e-wallets': 'duitnow', 'foreign-exchange': 'money changer', 'side-hustle-pricing': 'side hustle', 'freelancing-malaysia': 'freelance ssm', 'marketplace-rights': 'refund shopee' }
+  for (const [slug, q] of Object.entries(words)) assert.ok(search(q).slice(0, 5).some(r => r.to === `/decode/${slug}`), `${q} -> ${slug}`)
 })

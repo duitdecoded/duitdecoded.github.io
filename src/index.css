@@ -189,6 +189,8 @@
 /* ── 4. Small utilities ── */
 @utility container-dd { @apply mx-auto w-full max-w-6xl px-4 sm:px-8; }
 @utility prose-dd { & p { @apply mb-4; } }
+/* Citation numbers such as [1] in the long articles */
+@utility cite { @apply mx-px rounded px-0.5 align-super text-[.72em] font-bold leading-none text-forest no-underline hover:underline; }
 /* Text link with an arrow, padded to a 44px touch target */
 @utility link-arrow { @apply inline-flex min-h-11 items-center gap-1 font-bold text-forest underline-offset-4 hover:underline; }
 @utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }

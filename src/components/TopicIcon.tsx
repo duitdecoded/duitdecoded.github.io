@@ -37,6 +37,38 @@ export function TopicIcon({ slug, className = 'h-14 w-14' }: { slug: TopicSlug |
       <circle cx="22" cy="26" r="9" fill={g} /><circle cx="42" cy="26" r="9" fill={gold} />
       <path d="M8 54c1-9 7-14 14-14s13 5 14 14z" fill={g} /><path d="M28 54c1-9 7-14 14-14s13 5 14 14z" fill={gold} />
       <rect x="26" y="8" width="12" height="9" rx="3" fill={c} stroke={d} strokeWidth="2.5" /><path d="M30 12.5h4" stroke={clay} strokeWidth="2.5" strokeLinecap="round" /></>,
+    'first-payslip': <>
+      <path d="M14 8h36v48l-6-4-6 4-6-4-6 4-6-4-6 4z" fill={c} stroke={d} strokeWidth="3" strokeLinejoin="round" />
+      <rect x="20" y="15" width="24" height="7" rx="3" fill={g} /><path d="M21 29h13M21 36h13" stroke={b} strokeWidth="3.5" strokeLinecap="round" /><path d="M39 29h4M39 36h4" stroke={clay} strokeWidth="3.5" strokeLinecap="round" /><rect x="20" y="42" width="24" height="5" rx="2.5" fill={gold} /></>,
+    'socso-and-eis': <>
+      <path d="M32 7l21 7v16c0 13-8 22-21 27-13-5-21-14-21-27V14z" fill={g} /><path d="M32 13l15 5v12c0 9-5 16-15 20z" fill={d} opacity=".45" />
+      <path d="M32 21v20M22 31h20" stroke={c} strokeWidth="6" strokeLinecap="round" /></>,
+    'pcb-income-tax': <>
+      <path d="M14 8h26l10 10v38H14z" fill={c} stroke={d} strokeWidth="3" strokeLinejoin="round" /><path d="M40 8v10h10" fill={b} stroke={d} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M24 46l16-18" stroke={g} strokeWidth="4" strokeLinecap="round" /><circle cx="25" cy="30" r="4.5" fill={gold} /><circle cx="39" cy="44" r="4.5" fill={clay} /></>,
+    'scholarships-and-aid': <>
+      <path d="M32 13L4 26l28 13 28-13z" fill={g} /><path d="M16 34v11c8 8 24 8 32 0V34l-16 7z" fill={d} />
+      <path d="M54 29v15" stroke={gold} strokeWidth="3.5" strokeLinecap="round" /><circle cx="54" cy="47" r="4.5" fill={gold} /></>,
+    'renting-first-room': <>
+      <path d="M8 31L32 10l24 21v3H8z" fill={clay} /><rect x="13" y="32" width="38" height="23" rx="3" fill={c} stroke={d} strokeWidth="3" />
+      <rect x="27" y="38" width="11" height="17" rx="2" fill={g} /><circle cx="35" cy="47" r="1.6" fill={gold} /><rect x="17.5" y="38" width="6" height="7" rx="1.5" fill={gold} /></>,
+    'insurance-and-takaful': <>
+      <circle cx="21" cy="45" r="7" fill={gold} /><circle cx="43" cy="45" r="7" fill={gold} /><path d="M10 58c1-6 5-8 11-8s10 2 11 8zM32 58c1-6 5-8 11-8s10 2 11 8z" fill={d} />
+      <path d="M8 30a24 22 0 0 1 48 0c-4-4-8-4-12 0-4-4-8-4-12 0-4-4-8-4-12 0-4-4-8-4-12 0z" fill={g} /><path d="M32 30v8" stroke={d} strokeWidth="3" strokeLinecap="round" /></>,
+    'e-wallets': <>
+      <rect x="17" y="6" width="30" height="52" rx="7" fill={d} /><rect x="21" y="12" width="22" height="38" rx="2" fill={c} />
+      <rect x="24" y="17" width="7" height="7" rx="1.5" fill={g} /><rect x="33" y="17" width="7" height="7" rx="1.5" fill={g} /><rect x="24" y="26" width="7" height="7" rx="1.5" fill={g} /><rect x="33" y="26" width="3" height="3" fill={clay} /><rect x="37" y="30" width="3" height="3" fill={clay} /><rect x="24" y="39" width="16" height="6" rx="3" fill={gold} /></>,
+    'foreign-exchange': <>
+      <circle cx="22" cy="24" r="14" fill={gold} /><circle cx="42" cy="40" r="14" fill={g} /><text x="22" y="29" textAnchor="middle" fontSize="12" fontWeight="800" fill={d}>RM</text><text x="42" y="46.5" textAnchor="middle" fontSize="18" fontWeight="800" fill={c}>$</text>
+      <path d="M42 12c7 0 11 4 11 10M53 22l-4-4M53 22l4-4M22 52c-7 0-11-4-11-10M11 42l-4 4M11 42l4 4" fill="none" stroke={clay} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></>,
+    'side-hustle-pricing': <>
+      <path d="M33 8h20a3 3 0 0 1 3 3v20L31 56a4 4 0 0 1-6 0L8 39a4 4 0 0 1 0-6z" fill={gold} /><circle cx="46" cy="18" r="4.5" fill={c} stroke={d} strokeWidth="2.5" /><text x="28" y="40" textAnchor="middle" fontSize="14" fontWeight="800" fill={d}>RM</text></>,
+    'freelancing-malaysia': <>
+      <rect x="12" y="10" width="40" height="27" rx="5" fill={d} /><rect x="17" y="15" width="30" height="17" rx="2" fill={c} /><path d="M22 27l5-5 5 4 9-8" fill="none" stroke={g} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M6 40h52l-4 7H10z" fill={g} /><rect x="38" y="42" width="18" height="15" rx="2.5" fill={gold} /><path d="M42 47h10M42 52h6" stroke={d} strokeWidth="2.5" strokeLinecap="round" /></>,
+    'marketplace-rights': <>
+      <path d="M12 22h34l4 34H8z" fill={g} /><path d="M21 27v-8a8 8 0 0 1 16 0v8" fill="none" stroke={d} strokeWidth="3.5" strokeLinecap="round" />
+      <circle cx="45" cy="42" r="13" fill={clay} /><path d="M45 35v8" stroke={c} strokeWidth="4" strokeLinecap="round" /><circle cx="45" cy="48.5" r="2.3" fill={c} /></>,
     'reality-check': <>
       <rect x="10" y="10" width="44" height="44" rx="10" fill={c} stroke={d} strokeWidth="3" />
       <rect x="17" y="36" width="7" height="11" rx="2" fill={b} /><rect x="28.5" y="28" width="7" height="19" rx="2" fill={gold} /><rect x="40" y="20" width="7" height="27" rx="2" fill={g} />

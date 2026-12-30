@@ -1,27 +1,49 @@
 import { SITE } from '../config'
+import type { Article } from './articles/types'
 
 export type TopicSlug =
   | 'epf-i-simpan' | 'budi95-petrol' | 'credit-cards' | 'buy-now-pay-later'
   | 'concert-instalments' | 'internship-scams' | 'subscriptions' | 'emergency-funds' | 'social-spending'
+  | 'first-payslip'
+  | 'socso-and-eis'
+  | 'pcb-income-tax'
+  | 'scholarships-and-aid'
+  | 'renting-first-room'
+  | 'insurance-and-takaful'
+  | 'e-wallets'
+  | 'foreign-exchange'
+  | 'side-hustle-pricing'
+  | 'freelancing-malaysia'
+  | 'marketplace-rights'
 
 export interface Source { label: string; url: string; publisher: string; note?: string }
 
-export interface Topic {
+interface TopicBase {
   slug: TopicSlug
   title: string
   short: string
   category: string
   intro: string
-  explanation: string[]
-  example: { title: string; lines: string[]; note: string }
-  remember: string[]
-  mistakes: string[]
   tool: { label: string; to: string; blurb: string }
-  sources: Source[]
   extraDisclaimer?: string
   /** Date the content and sources were last reviewed. Defaults to SITE.sourcesCheckedOn. */
   updated?: string
 }
+/** A short guide, with all its text in this file. */
+export interface ShortGuide extends TopicBase {
+  load?: undefined
+  explanation: string[]
+  example: { title: string; lines: string[]; note: string }
+  remember: string[]
+  mistakes: string[]
+  sources: Source[]
+}
+/** A long article. `keywords` are extra words the search bar should find it by. */
+export interface LongArticle extends TopicBase {
+  keywords: string
+  load: () => Promise<{ default: Article }>
+}
+export type Topic = ShortGuide | LongArticle
 
 const S = {
   kwsp: { label: 'KWSP (EPF) official website: search "i-Simpan"', url: 'https://www.kwsp.gov.my/', publisher: 'Employees Provident Fund (KWSP)' },
@@ -322,6 +344,128 @@ export const TOPICS: Topic[] = [
     tool: { label: 'Money Reality Check', to: '/reality-check', blurb: 'Before you say yes, see how a plan fits with the rest of your month.' },
     sources: [S.finEd, S.akpk, S.bnmConsumers],
   },
+  // Long, researched articles. The text of each one is in src/data/articles/ and downloads when it is opened.
+  {
+    slug: 'first-payslip',
+    title: 'Your First Payslip: Understanding Every Deduction',
+    short: 'Why your bank balance is smaller than your offer letter.',
+    category: 'Work & Income',
+    intro: 'Basic, gross, net, EPF, SOCSO, EIS and PCB: what every line on a Malaysian payslip means, and how to spot a mistake.',
+    keywords: 'salary wages basic gross net pay deduction allowance overtime epf kwsp socso perkeso eis pcb minimum wage internship first job slip gaji',
+    tool: { label: 'Student Budget Calculator', to: '/tools#budget', blurb: 'Plan your month with net pay, not the number in your offer letter.' },
+    updated: SITE.articlesCheckedOn,
+    load: () => import('./articles/payslip'),
+  },
+  {
+    slug: 'socso-and-eis',
+    title: 'SOCSO and EIS Explained: What Protection Do Employees Get?',
+    short: 'Two small payslip lines that matter on a bad day.',
+    category: 'Work & Income',
+    intro: 'What PERKESO’s SOCSO and EIS schemes cover, who pays what, what changed in 2026, and how to claim in time.',
+    keywords: 'perkeso socso eis sip lindung 24 jam kerjaya job loss retrenchment retrenched accident injury invalidity claim job search allowance insurance',
+    tool: { label: 'Goal Getter', to: '/goals', blurb: 'Set a target for an emergency fund, so a gap between jobs hurts less.' },
+    updated: SITE.articlesCheckedOn,
+    load: () => import('./articles/socso-eis'),
+  },
+  {
+    slug: 'pcb-income-tax',
+    title: 'PCB and Income Tax: Does a Student or Intern Need to Pay Tax?',
+    short: 'What those three letters mean, and whether you owe anything.',
+    category: 'Work & Income',
+    intro: 'How income tax and PCB work in Malaysia, what counts as income, and when students and interns should file.',
+    keywords: 'tax cukai lhdn hasil pcb mtd monthly tax deduction intern internship relief rebate filing e-filing be form mytax refund taxable income part-time',
+    tool: { label: 'My Money Dashboard', to: '/dashboard', blurb: 'Track income from work and allowance in one place, privately in your browser.' },
+    updated: SITE.articlesCheckedOn,
+    load: () => import('./articles/student-tax'),
+  },
+  {
+    slug: 'scholarships-and-aid',
+    title: 'Scholarships, Bursaries and Financial Aid: Understanding Your Options',
+    short: 'Free money, borrowed money, or money with strings?',
+    category: 'Lifestyle',
+    intro: 'How scholarships, bursaries, grants and education loans differ, and what to check before you sign.',
+    keywords: 'scholarship bursary grant loan ptptn jpa biasiswa pinjaman financial aid sponsor bond ujrah repayment cgpa university fees ekasih',
+    tool: { label: 'Goal Getter', to: '/goals', blurb: 'Work out how much to put aside for the part your funding does not cover.' },
+    updated: SITE.articlesCheckedOn,
+    load: () => import('./articles/scholarships'),
+  },
+  {
+    slug: 'renting-first-room',
+    title: 'Renting Your First Room: Deposits, Agreements and Hidden Costs',
+    short: 'Why a RM600 room can cost over RM2,000 to move into.',
+    category: 'Lifestyle',
+    intro: 'What you pay upfront, what a tenancy agreement should say, and how to keep your deposit safe.',
+    keywords: 'rent rental room hostel tenant tenancy landlord deposit security utility stamp duty agreement roommate housemate rumah sewa agent scam accommodation',
+    tool: { label: 'Student Budget Calculator', to: '/tools#budget', blurb: 'See if the rent fits before you fall in love with the room.' },
+    updated: SITE.articlesCheckedOn,
+    load: () => import('./articles/first-room'),
+  },
+  {
+    slug: 'insurance-and-takaful',
+    title: 'Insurance and Takaful: What Should Young Adults Understand?',
+    short: 'Decode the medical card before you sign for one.',
+    category: 'Financial Basics',
+    intro: 'What insurance and takaful do, how they differ, and the words that decide whether a claim gets paid.',
+    keywords: 'insurance takaful medical card life personal accident premium contribution deductible co-payment exclusion waiting period policy claim agent',
+    tool: { label: 'Goal Getter', to: '/goals', blurb: 'Build a small fund that could cover a deductible or co-payment.' },
+    updated: SITE.articlesCheckedOn,
+    load: () => import('./articles/insurance-takaful'),
+  },
+  {
+    slug: 'e-wallets',
+    title: 'E-Wallets Explained: How Digital Payments Actually Work',
+    short: 'Where your balance sits, and what to do when a scan fails.',
+    category: 'Financial Basics',
+    intro: 'What happens when you scan to pay, how your balance is protected, and what to do when a payment goes wrong.',
+    keywords: 'e-wallet ewallet wallet duitnow qr touch n go tng grabpay e-money digital payment cashless debit card transfer failed transaction refund otp limit',
+    tool: { label: 'Subscription Cost Calculator', to: '/tools#subscriptions', blurb: 'Find the small automatic payments hiding in your wallet.' },
+    updated: SITE.articlesCheckedOn,
+    load: () => import('./articles/e-wallets'),
+  },
+  {
+    slug: 'foreign-exchange',
+    title: 'Foreign Currency Exchange: Understanding Rates Before Travelling',
+    short: 'Buy rate, sell rate and the button that costs you extra.',
+    category: 'Financial Basics',
+    intro: 'How exchange rates work, what cards really charge overseas, and how to plan travel money in ringgit.',
+    keywords: 'currency exchange rate forex money changer travel overseas singapore dollar yen usd thai baht holiday trip dcc dynamic currency conversion foreign transaction fee atm',
+    tool: { label: 'Goal Getter', to: '/goals', blurb: 'Set a travel target and see how much to save each month.' },
+    updated: SITE.articlesCheckedOn,
+    load: () => import('./articles/foreign-exchange'),
+  },
+  {
+    slug: 'side-hustle-pricing',
+    title: 'Starting a Side Hustle: How to Price Your Skills and Services',
+    short: 'Stop charging RM20 for six hours of work.',
+    category: 'Work & Income',
+    intro: 'A simple way to price photography, design, editing or tutoring, so your side hustle pays you properly.',
+    keywords: 'side hustle price pricing freelance photography graphic design video editing tutoring tuition rate quote invoice deposit client business part-time',
+    tool: { label: 'My Money Dashboard', to: '/dashboard', blurb: 'Log side hustle income and see what a slow month does to your budget.' },
+    updated: SITE.articlesCheckedOn,
+    load: () => import('./articles/side-hustle'),
+  },
+  {
+    slug: 'freelancing-malaysia',
+    title: 'Freelancing in Malaysia: Income Records, Tax and Financial Responsibilities',
+    short: 'You are the worker, the boss and the accounts department.',
+    category: 'Work & Income',
+    intro: 'Records, receipts, Form B, SSM and protection: the money admin behind freelance work in Malaysia.',
+    keywords: 'freelance freelancer self-employed gig ssm business registration tax form b lhdn invoice receipt bookkeeping expenses content creator influencer records',
+    tool: { label: 'My Money Dashboard', to: '/dashboard', blurb: 'Start with a simple monthly view of money in and money out.' },
+    updated: SITE.articlesCheckedOn,
+    load: () => import('./articles/freelancing'),
+  },
+  {
+    slug: 'marketplace-rights',
+    title: 'Financial Scams in Online Marketplaces: Understanding Your Consumer Rights',
+    short: 'The parcel is wrong and the seller is gone. Now what?',
+    category: 'Scams',
+    intro: 'Fake listings, refunds, evidence and complaints: what to do when an online purchase goes wrong in Malaysia.',
+    keywords: 'online shopping marketplace shopee lazada carousell seller fake listing refund return consumer rights kpdn tribunal ttpm complaint scam buyer protection 997',
+    tool: { label: 'Spot the Scam', to: '/challenges#spot-the-scam', blurb: 'Practise telling a scam message from a normal one.' },
+    updated: SITE.articlesCheckedOn,
+    load: () => import('./articles/marketplace-rights'),
+  },
 ]
 
 /** Related topics shown at the bottom of each topic page. */
@@ -335,10 +479,25 @@ export const RELATED: Record<TopicSlug, TopicSlug[]> = {
   subscriptions: ['social-spending', 'buy-now-pay-later', 'emergency-funds'],
   'emergency-funds': ['epf-i-simpan', 'social-spending', 'internship-scams'],
   'social-spending': ['concert-instalments', 'buy-now-pay-later', 'emergency-funds'],
+  'first-payslip': ['socso-and-eis', 'pcb-income-tax', 'epf-i-simpan'],
+  'socso-and-eis': ['first-payslip', 'insurance-and-takaful', 'emergency-funds'],
+  'pcb-income-tax': ['first-payslip', 'freelancing-malaysia', 'scholarships-and-aid'],
+  'scholarships-and-aid': ['pcb-income-tax', 'internship-scams', 'renting-first-room'],
+  'renting-first-room': ['emergency-funds', 'marketplace-rights', 'scholarships-and-aid'],
+  'insurance-and-takaful': ['socso-and-eis', 'emergency-funds', 'first-payslip'],
+  'e-wallets': ['foreign-exchange', 'marketplace-rights', 'credit-cards'],
+  'foreign-exchange': ['e-wallets', 'credit-cards', 'social-spending'],
+  'side-hustle-pricing': ['freelancing-malaysia', 'pcb-income-tax', 'emergency-funds'],
+  'freelancing-malaysia': ['side-hustle-pricing', 'pcb-income-tax', 'socso-and-eis'],
+  'marketplace-rights': ['internship-scams', 'e-wallets', 'renting-first-room'],
 }
 
 /** Topic categories, in display order, for the Decode Your Money filters. */
-export const CATEGORIES = ['Saving', 'Spending', 'Credit', 'Scams', 'Lifestyle'] as const
+export const CATEGORIES = ['Saving', 'Spending', 'Credit', 'Scams', 'Lifestyle', 'Work & Income', 'Financial Basics'] as const
+
+/** Everything about a topic that the search boxes look through. */
+export const topicText = (t: Topic) =>
+  [t.category, t.intro, ...(t.load ? [t.keywords] : [...t.explanation, ...t.remember, ...t.mistakes])].join(' ')
 
 export const topicBySlug = (slug: string | undefined) => TOPICS.find(t => t.slug === slug)
 

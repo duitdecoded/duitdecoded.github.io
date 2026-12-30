@@ -10,6 +10,8 @@ export const SITE = {
   instagramUsername: 'duitdecoded',
   /** Date the topic sources were last checked. Update when you re-check them. */
   sourcesCheckedOn: '21 December 2026',
+  /** Date the long articles in src/data/articles/ and their references were last checked. */
+  articlesCheckedOn: '30 December 2026',
 }
 
 export const instagramProfileUrl = () =>

@@ -115,9 +115,9 @@ export default function Home() {
 
       {/* Topics */}
       <section className="container-dd py-12 sm:py-16" aria-labelledby="topics-h">
-        <SectionHead eyebrow="Decode your money" id="topics-h" title="Pick a topic. Get the real talk." link={{ to: '/decode', label: 'All topics' }} />
+        <SectionHead eyebrow="Decode your money" id="topics-h" title="Pick a topic. Get the real talk." link={{ to: '/decode', label: `All ${TOPICS.length} guides` }} />
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {TOPICS.map(t => (
+          {TOPICS.slice(0, 9).map(t => (
             <li key={t.slug}>
               <Link to={`/decode/${t.slug}`} className="card card-link group flex h-full items-center gap-4 p-4  sm:p-5">
                 <TopicIcon slug={t.slug} className="h-12 w-12 shrink-0 transition group-hover:scale-110 sm:h-14 sm:w-14" />
