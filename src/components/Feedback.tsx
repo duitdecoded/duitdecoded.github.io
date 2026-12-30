@@ -9,7 +9,7 @@ const YesNo = ({ name, legend, value, set }: { name: string; legend: string; val
     <legend className="field-label">{legend}</legend>
     <div className="flex gap-2">
       {[true, false].map(v => (
-        <label key={String(v)} className={`cursor-pointer rounded-full px-5 py-2 font-bold ring-2 transition ${value === v ? 'bg-forest text-cream ring-forest' : 'bg-white/60 text-ink ring-beige hover:ring-forest'}`}>
+        <label key={String(v)} className={`chip-btn px-5 focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-forest ${value === v ? 'is-on' : ''}`}>
           <input type="radio" name={name} className="sr-only" checked={value === v} onChange={() => set(v)} />{v ? 'Yes' : 'Not really'}
         </label>
       ))}
@@ -71,7 +71,7 @@ export function Feedback({ page }: { page: string }) {
         <div className="flex gap-1.5">
           {[1, 2, 3, 4, 5].map(n => (
             <button key={n} type="button" aria-label={`${n} out of 5`} aria-pressed={rating === n} onClick={() => setRating(rating === n ? 0 : n)}
-              className={`grid h-11 w-11 place-items-center rounded-full text-lg font-extrabold ring-2 transition ${n <= rating ? 'bg-gold text-forest-dark ring-gold' : 'bg-white/60 text-taupe ring-beige hover:ring-gold'}`}>{n}</button>
+              className={`badge h-11 w-11 cursor-pointer text-lg transition ${n <= rating ? 'badge-gold' : ''}`}>{n}</button>
           ))}
         </div>
       </fieldset>
@@ -120,7 +120,7 @@ export function Poll() {
         <div className="mt-5 grid gap-2 sm:grid-cols-2">
           {topics.map(t => (
             <button key={t} type="button" disabled={sending} onClick={() => vote(t)}
-              className="rounded-2xl bg-white/70 px-4 py-3 text-left font-bold ring-2 ring-beige transition hover:bg-sand hover:ring-forest disabled:opacity-60">{t}</button>
+              className="option">{t}</button>
           ))}
         </div>
       )}

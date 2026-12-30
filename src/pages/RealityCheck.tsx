@@ -29,12 +29,12 @@ const EXAMPLES: { label: string; icon: string; form: Form }[] = [
 ]
 
 const toneStyle: Record<Tone, string> = {
-  warn: 'bg-clay/10 text-ink ring-clay/30',
-  info: 'bg-sand/80 text-ink ring-beige',
-  good: 'bg-forest/10 text-ink ring-forest/30',
+  warn: 'tile-clay',
+  info: 'tile-warm',
+  good: 'tile-green',
 }
 const toneIcon: Record<Tone, string> = { warn: '!', info: 'i', good: '✓' }
-const toneDot: Record<Tone, string> = { warn: 'bg-clay text-cream', info: 'bg-taupe text-cream', good: 'bg-forest text-cream' }
+const toneDot: Record<Tone, string> = { warn: 'badge-clay', info: '', good: 'badge-on' }
 
 export default function RealityCheck() {
   usePageTitle('Money Reality Check')
@@ -73,12 +73,12 @@ export default function RealityCheck() {
       <section className="container-dd pt-10 pb-6 sm:pt-16 sm:pb-8">
         <div className="flex items-center gap-3 animate-rise">
           <TopicIcon slug="reality-check" className="h-12 w-12 sm:h-14 sm:w-14" />
-          <span className="rounded-full bg-gold px-3 py-1 text-sm font-extrabold text-forest-dark">Signature tool</span>
+          <span className="badge-gold rounded-full px-3 py-1 text-sm font-bold">Signature tool</span>
         </div>
-        <h1 className="mt-4 text-[2.4rem] leading-[1.05] sm:text-6xl animate-rise" style={{ animationDelay: '60ms' }}>Money Reality Check</h1>
-        <p className="mt-2 font-serif text-[1.6rem] italic leading-snug text-forest sm:text-4xl animate-rise" style={{ animationDelay: '100ms' }}>Before you spend, decode the decision.</p>
+        <h1 className="mt-4 text-[3.12rem] sm:text-7xl animate-rise" style={{ animationDelay: '60ms' }}>Money Reality Check</h1>
+        <p className="mt-2 lead text-xl text-forest sm:text-2xl animate-rise" style={{ animationDelay: '100ms' }}>Before you spend, decode the decision.</p>
         <p className="mt-4 max-w-2xl text-lg text-taupe animate-rise" style={{ animationDelay: '140ms' }}>Enter your month and the thing you’re thinking of buying. See what’s left, what instalments really cost, and whether saving first gives you more room.</p>
-        <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-forest/10 px-4 py-2 text-[15px] font-semibold text-forest">
+        <p className="mt-4 inline-flex items-center gap-2 tile-green rounded-full px-4 py-2 text-[15px] font-semibold text-forest">
           <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
           Calculated on your device. Nothing is saved or sent.
         </p>
@@ -90,12 +90,12 @@ export default function RealityCheck() {
           <fieldset className="card min-w-0 space-y-4 p-5 sm:p-7">
             <legend className="sr-only">Step 1: Your month</legend>
             <div className="flex items-center justify-between gap-3">
-              <p className="text-xl font-extrabold"><span className="mr-2 inline-grid h-8 w-8 place-items-center rounded-full bg-forest text-base text-cream">1</span>Your month</p>
+              <p className="text-xl font-extrabold"><span className="mr-2 inline-grid badge badge-on h-8 w-8">1</span>Your month</p>
             </div>
             <div>
               <p className="field-label">Try an example, then make it yours</p>
               <div className="grid grid-cols-2 gap-2">
-                {EXAMPLES.map(x => <button key={x.label} type="button" onClick={() => setV(x.form)} aria-pressed={v.item === x.form.item} className="flex min-h-13 items-center gap-2 rounded-2xl bg-white/60 p-2 text-left text-[15px] font-bold leading-tight ring-2 ring-beige transition hover:ring-forest aria-pressed:bg-forest/10 aria-pressed:ring-forest"><TopicIcon slug={x.icon} className="h-8 w-8 shrink-0" />{x.label}</button>)}
+                {EXAMPLES.map(x => <button key={x.label} type="button" onClick={() => setV(x.form)} aria-pressed={v.item === x.form.item} className="option pick min-h-13 gap-2 p-2 text-[15px] leading-tight"><TopicIcon slug={x.icon} className="h-8 w-8 shrink-0" />{x.label}</button>)}
               </div>
             </div>
             <MoneyField id="rc-income" label="Monthly allowance or income" hint="Allowance, part-time pay, internship allowance" value={v.income} max={1_000_000} onChange={set('income')} />
@@ -106,7 +106,7 @@ export default function RealityCheck() {
 
           <fieldset className="card min-w-0 space-y-4 p-5 sm:p-7">
             <legend className="sr-only">Step 2: The purchase</legend>
-            <p className="text-xl font-extrabold"><span className="mr-2 inline-grid h-8 w-8 place-items-center rounded-full bg-forest text-base text-cream">2</span>The purchase</p>
+            <p className="text-xl font-extrabold"><span className="mr-2 inline-grid badge badge-on h-8 w-8">2</span>The purchase</p>
             <div>
               <label htmlFor="rc-item" className="field-label">What are you thinking of buying?</label>
               <input id="rc-item" className="field" maxLength={40} placeholder="e.g. Concert ticket, new phone" value={v.item} onChange={e => set('item')(e.target.value)} autoComplete="off" />
@@ -116,7 +116,7 @@ export default function RealityCheck() {
               <p id="rc-method-label" className="field-label">How would you pay?</p>
               <div className="grid gap-2">
                 {METHODS.map(m => (
-                  <label key={m.id} className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 ring-2 transition ${v.method === m.id ? 'bg-forest/10 ring-forest' : 'bg-white/60 ring-beige hover:ring-forest/60'}`}>
+                  <label key={m.id} className={`option min-h-14 gap-3 ${v.method === m.id ? 'is-right' : ''}`}>
                     <input type="radio" name="rc-method" className="h-5 w-5 shrink-0 accent-[#1C6E47]" checked={v.method === m.id} onChange={() => setV(p => ({ ...p, method: m.id }))} />
                     <span><span className="block font-bold">{m.label}</span><span className="block text-sm text-taupe">{m.desc}</span></span>
                   </label>
@@ -137,7 +137,7 @@ export default function RealityCheck() {
         </form>
 
         {/* Results */}
-        <section className="min-w-0 space-y-4 lg:sticky lg:top-24 lg:self-start" aria-labelledby="rc-results" aria-live="polite">
+        <section className="min-w-0 space-y-4 lg:sticky lg:top-28 lg:self-start" aria-labelledby="rc-results" aria-live="polite">
           <h2 id="rc-results" className="sr-only">Your reality check</h2>
           {!ready ? (
             <div className="card p-6 text-center sm:p-8">
@@ -148,18 +148,18 @@ export default function RealityCheck() {
           ) : (
             <>
               <div className="card overflow-hidden">
-                <div className="bg-forest px-5 py-4 text-cream sm:px-6">
-                  <p className="text-sm font-bold uppercase tracking-[.14em] text-gold">Reality check</p>
+                <div className="deep px-5 py-4 text-cream sm:px-6">
+                  <p className="eyebrow-light">Reality check</p>
                   <p className="mt-1 text-xl font-extrabold leading-tight [overflow-wrap:anywhere] sm:text-2xl">{v.item.trim() || 'Your purchase'}: {rm(r.totalCost)}{v.method === 'instalments' ? ` · ${monthsN} × ${rm(r.monthlyPayment)}` : ''}</p>
                 </div>
-                <dl className="grid grid-cols-2 gap-px bg-beige/50">
+                <dl className="grid grid-cols-2 gap-2.5 p-3 sm:p-4">
                   {[
                     ['Available after essentials and commitments', rm(r.available), r.available <= 0],
                     ['Total purchase cost', rm(r.totalCost), false],
                     ['Monthly payment', v.method === 'savings' ? 'None' : rm(r.monthlyPayment), false],
                     [v.method === 'savings' ? 'Savings after purchase' : 'Left this month after purchase', rm(v.method === 'savings' ? r.savingsAfter : r.leftThisMonth), v.method === 'savings' ? r.savingsAfter < 0 : r.leftThisMonth < 0],
                   ].map(([l, val, bad]) => (
-                    <div key={l as string} className="flex min-w-0 flex-col justify-between bg-paper p-4">
+                    <div key={l as string} className="tile flex min-w-0 flex-col justify-between p-4">
                       <dt className="text-[13px] font-semibold leading-snug text-taupe sm:text-sm">{l}</dt>
                       <dd className="mt-1"><Fit max={1.5} className={`font-extrabold ${bad ? 'text-clay' : 'text-ink'}`}>{val as string}</Fit></dd>
                     </div>
@@ -169,7 +169,7 @@ export default function RealityCheck() {
 
               <div className="card p-5 sm:p-6">
                 <p className="font-bold">Where this month’s money goes</p>
-                <div className="mt-3 flex h-6 overflow-hidden rounded-full bg-sand" role="img" aria-label={parts.filter(p => p.amount > 0).map(p => `${p.label} ${rm(p.amount)}`).join(', ')}>
+                <div className="mt-3 flex h-6 track" role="img" aria-label={parts.filter(p => p.amount > 0).map(p => `${p.label} ${rm(p.amount)}`).join(', ')}>
                   {parts.filter(p => p.amount > 0).map(p => <div key={p.label} className="h-full transition-all duration-500" style={{ width: `${(p.amount / barTotal) * 100}%`, background: p.color }} />)}
                 </div>
                 <ul className="mt-3 grid grid-cols-1 gap-x-8 gap-y-1.5 text-[15px] sm:grid-cols-2">
@@ -194,8 +194,8 @@ export default function RealityCheck() {
                       return (
                         <li key={m.month} className="flex min-w-10 flex-1 flex-col items-center gap-1">
                           <span className={`text-[13px] font-bold tabular-nums ${m.left < 0 ? 'text-clay' : 'text-ink'}`}>{m.left < 0 ? '−' : ''}{Math.abs(Math.round(m.left))}</span>
-                          <div className="flex h-28 w-full items-end rounded-lg bg-sand/70">
-                            <div className={`w-full rounded-lg transition-all duration-500 ${m.left < 0 ? 'bg-clay' : after ? 'bg-forest' : 'bg-gold'}`} style={{ height: `${Math.max(4, (Math.abs(m.left) / maxLeft) * 100)}%` }} />
+                          <div className="flex h-28 w-full items-end track rounded-lg">
+                            <div className={`w-full rounded-lg ${m.left < 0 ? 'fill-clay' : after ? 'fill' : 'fill-gold'}`} style={{ height: `${Math.max(4, (Math.abs(m.left) / maxLeft) * 100)}%` }} />
                           </div>
                           <span className="text-[13px] font-semibold text-taupe">{after ? 'After' : `M${m.month}`}</span>
                         </li>
@@ -209,12 +209,12 @@ export default function RealityCheck() {
               <div className="card p-5 sm:p-6">
                 <p className="font-bold">Buy now vs save first</p>
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-2xl bg-sand/70 p-4">
+                  <div className="tile-warm p-4">
                     <p className="font-extrabold">Buy now</p>
                     <p className="mt-1 text-[15px]">{v.method === 'instalments' ? `Have it now. Pay ${rm(r.monthlyPayment)} a month for ${monthsN} month${monthsN > 1 ? 's' : ''}.` : v.method === 'income' ? `Have it now. ${rm(r.totalCost)} comes out of this month.` : `Have it now. Savings drop to ${rm(r.savingsAfter)}.`}</p>
                     <p className="mt-2 font-bold tabular-nums">Total {rm(r.totalCost)}</p>
                   </div>
-                  <div className="rounded-2xl bg-forest/10 p-4">
+                  <div className="tile-green p-4">
                     <p className="font-extrabold text-forest">Save first</p>
                     <p className="mt-1 text-[15px]">{r.saveFirst.months ? `Set aside ${rm(r.saveFirst.monthly)} a month. Pay in full in about ${r.saveFirst.months} month${r.saveFirst.months > 1 ? 's' : ''}.` : 'There’s no money left over each month to save right now. Reducing other spending would come first.'}</p>
                     <p className="mt-2 font-bold tabular-nums">Total {rm(r.saveFirst.total)}{r.saveFirst.feesAvoided > 0 ? ` (saves ${rm(r.saveFirst.feesAvoided)})` : ''}</p>
@@ -222,14 +222,14 @@ export default function RealityCheck() {
                 </div>
               </div>
 
-              {n(v.price) >= 1 && <Link to="/goals" state={{ goal: { name: v.item.trim(), target: n(v.price) } }} className="card flex items-center gap-4 p-5 transition hover:ring-forest"><TopicIcon slug="goals" className="h-12 w-12 shrink-0" /><span><span className="block font-extrabold text-forest">Rather save first? Make it a goal →</span><span className="block text-[15px] text-taupe">Takes the name and price to Goal Getter, where you pick a date.</span></span></Link>}
+              {n(v.price) >= 1 && <Link to="/goals" state={{ goal: { name: v.item.trim(), target: n(v.price) } }} className="card card-link flex items-center gap-4 p-5 "><TopicIcon slug="goals" className="h-12 w-12 shrink-0" /><span><span className="block font-extrabold text-forest">Rather save first? Make it a goal →</span><span className="block text-[15px] text-taupe">Takes the name and price to Goal Getter, where you pick a date.</span></span></Link>}
 
               <div className="card p-5 sm:p-6">
                 <p className="font-bold">Decoded: things to think about</p>
                 <ul className="mt-3 space-y-2">
                   {r.notes.map(note => (
-                    <li key={note.text} className={`flex gap-3 rounded-2xl p-3 ring-1 ${toneStyle[note.tone]}`}>
-                      <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-sm font-extrabold ${toneDot[note.tone]}`} aria-hidden="true">{toneIcon[note.tone]}</span>
+                    <li key={note.text} className={`flex gap-3 p-3 ${toneStyle[note.tone]}`}>
+                      <span className={`badge h-6 w-6 text-sm ${toneDot[note.tone]}`} aria-hidden="true">{toneIcon[note.tone]}</span>
                       <span className="text-[15px]">{note.text}</span>
                     </li>
                   ))}
@@ -240,7 +240,7 @@ export default function RealityCheck() {
                     <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[15px] text-taupe">{r.tradeOffs.map(t => <li key={t}>{t}</li>)}</ul>
                   </>
                 )}
-                <div className="mt-5 rounded-2xl bg-sand/60 p-4 text-[15px]">
+                <div className="mt-5 tile-warm p-4 text-[15px]">
                   <p className="font-bold">Before you decide, ask yourself:</p>
                   <ul className="mt-1 list-disc space-y-1 pl-5 text-taupe">
                     <li>Do I need it now, or do I just want it now?</li>

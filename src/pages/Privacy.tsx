@@ -4,7 +4,7 @@ import { SITE } from '../config'
 import { ConfirmButton, PageHeader, usePageTitle } from '../components/ui'
 
 function S({ h, children }: { h: string; children: ReactNode }) {
-  return <section className="card p-6 sm:p-8"><h2 className="text-2xl">{h}</h2><div className="mt-3 space-y-3 text-[17px]">{children}</div></section>
+  return <section className="card p-6 sm:p-8"><h2 className="text-3xl">{h}</h2><div className="mt-3 space-y-3 text-[17px]">{children}</div></section>
 }
 
 export default function Privacy() {
@@ -44,7 +44,7 @@ export default function Privacy() {
         </S>
         <S h="Delete what’s on this device">
           <p>This removes your dashboard, goals, challenges, badges, Multiverse progress, quiz answers and story progress from this browser. It can’t be undone.</p>
-          {deleted ? <p className="rounded-2xl bg-forest/10 p-4 font-bold text-forest" role="status">Done. Nothing you entered is left in this browser.</p>
+          {deleted ? <p className="tile-green p-4 font-bold text-forest" role="status">Done. Nothing you entered is left in this browser.</p>
             : <ConfirmButton className="btn-secondary" confirm="Tap again to delete everything" onConfirm={() => { clearDevice(); setDeleted(true) }}>Delete my data from this browser</ConfirmButton>}
         </S>
         <S h="Questions">

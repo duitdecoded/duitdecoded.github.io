@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useGlassLight, useScrollReveals } from '../lib/glass'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { SITE } from '../config'
 import { track, trafficSource } from '../lib/analytics'
@@ -31,9 +32,9 @@ function useRouteEffects() {
 }
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `inline-flex min-h-11 items-center rounded-full px-3.5 text-[15px] font-semibold whitespace-nowrap transition ${isActive ? 'bg-forest text-cream' : 'text-ink hover:bg-sand'}`
+  `inline-flex min-h-11 items-center rounded-full px-3.5 text-[15px] font-semibold whitespace-nowrap transition ${isActive ? 'chip-btn is-on' : 'text-ink hover:bg-white/80'}`
 
-const NewTag = () => <span className="rounded-full bg-gold px-2 py-0.5 text-[13px] font-extrabold leading-none text-forest-dark">New</span>
+const NewTag = () => <span className="badge-gold rounded-full px-2 py-0.5 text-[12px] font-bold leading-snug">New</span>
 const SearchIcon = () => <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
 
 /** Desktop menu group. Opens on click or keyboard; closes on Escape, outside click or when a link is chosen. */
@@ -52,13 +53,13 @@ function Group({ g, pathname }: { g: NavGroup; pathname: string }) {
   return (
     <li ref={box} className="relative">
       <button type="button" aria-expanded={open} aria-controls={`menu-${g.id}`} onClick={() => setOpenOn(open ? null : pathname)}
-        className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 font-semibold transition ${here ? 'bg-forest text-cream' : 'text-ink hover:bg-sand'}`}>
+        className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 font-semibold transition ${here ? 'chip-btn is-on' : 'text-ink hover:bg-white/80'}`}>
         {g.label}<svg width="12" height="12" viewBox="0 0 12 12" className={`transition ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M2 4l4 4 4-4" /></svg>
       </button>
       {open && (
-        <ul id={`menu-${g.id}`} className="card absolute left-0 top-13 w-88 p-2">
+        <ul id={`menu-${g.id}`} className="menu animate-rise absolute left-0 top-14 w-96 p-2">
           {g.items.map(i => (
-            <li key={i.to}><NavLink to={i.to} onClick={() => setOpenOn(null)} className={({ isActive }) => `flex items-center gap-3 rounded-2xl p-3 hover:bg-sand ${isActive ? 'bg-sand' : ''}`}>
+            <li key={i.to}><NavLink to={i.to} onClick={() => setOpenOn(null)} className={({ isActive }) => `flex items-center gap-3 rounded-2xl p-3 transition hover:bg-sand/70 ${isActive ? 'tile-green' : ''}`}>
               <TopicIcon slug={i.icon} className="h-10 w-10 shrink-0" />
               <span className="min-w-0"><span className="flex items-center gap-2 font-bold leading-tight">{i.label}{i.isNew && <NewTag />}</span><span className="mt-0.5 block text-sm leading-snug text-taupe">{i.blurb}</span></span>
             </NavLink></li>
@@ -73,7 +74,10 @@ export function Layout() {
   const { pathname } = useLocation()
   const [openOn, setOpenOn] = useState<string | null>(null)
   const open = openOn === pathname // the menu closes automatically when the route changes
+  const main = useRef<HTMLElement>(null)
   useRouteEffects()
+  useGlassLight()
+  useScrollReveals(main, pathname)
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpenOn(null)
@@ -84,19 +88,20 @@ export function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <div key={pathname} className="ambient" aria-hidden="true"><i /><i /><i /><i /></div>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-forest focus:px-4 focus:py-2 focus:text-cream">Skip to content</a>
-      <header className="sticky top-0 z-40 border-b border-beige/60 bg-cream/90 backdrop-blur">
-        <nav className="container-dd flex h-16 items-center justify-between gap-3" aria-label="Main">
+      <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6">
+        <nav className="glass-bar mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 pl-5 pr-2.5 sm:pl-7" aria-label="Main">
           <Link to="/" className="inline-flex min-h-11 shrink-0 items-center" aria-label={`${SITE.name} home`}><Wordmark /></Link>
           <ul className="hidden items-center gap-1 lg:flex">
             <li><NavLink to="/" end className={navLinkClass}>Home</NavLink></li>
             {NAV_GROUPS.map(g => <Group key={g.id} g={g} pathname={pathname} />)}
             <li><NavLink to="/about" className={navLinkClass}>About</NavLink></li>
-            <li><NavLink to="/search" className={({ isActive }) => `ml-1 inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-semibold ring-2 transition ${isActive ? 'bg-forest text-cream ring-forest' : 'text-ink ring-beige hover:ring-forest'}`}><SearchIcon />Search</NavLink></li>
+            <li><NavLink to="/search" className={({ isActive }) => `ml-1 inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-semibold ring-1 transition ${isActive ? 'chip-btn is-on ring-transparent' : 'bg-white/60 text-ink ring-beige hover:ring-forest'}`}><SearchIcon />Search</NavLink></li>
           </ul>
           <div className="flex items-center gap-1 lg:hidden">
-            <Link to="/search" className="grid h-11 w-11 place-items-center rounded-full text-forest hover:bg-sand" aria-label="Search"><SearchIcon /></Link>
-            <button type="button" className="grid h-11 w-11 place-items-center rounded-full text-forest hover:bg-sand" aria-expanded={open} aria-controls="mobile-menu"
+            <Link to="/search" className="grid h-11 w-11 place-items-center rounded-full text-forest hover:bg-white/80" aria-label="Search"><SearchIcon /></Link>
+            <button type="button" className="grid h-11 w-11 place-items-center rounded-full text-forest hover:bg-white/80" aria-expanded={open} aria-controls="mobile-menu"
               onClick={() => setOpenOn(open ? null : pathname)}>
               <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
               <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
@@ -106,18 +111,18 @@ export function Layout() {
           </div>
         </nav>
         {open && (
-          <div id="mobile-menu" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-beige/60 bg-cream lg:hidden">
-            <div className="container-dd grid gap-5 py-5 sm:grid-cols-3">
+          <div id="mobile-menu" className="menu animate-rise mx-auto mt-2 max-h-[calc(100dvh-6.5rem)] max-w-6xl overflow-y-auto lg:hidden">
+            <div className="grid gap-5 p-4 sm:grid-cols-3 sm:p-6">
               {NAV_GROUPS.map(g => (
                 <section key={g.id} aria-labelledby={`m-${g.id}`}>
                   <h2 id={`m-${g.id}`} className="eyebrow px-2">{g.label}</h2>
                   <ul className="mt-1">
-                    {g.items.map(i => <li key={i.to}><NavLink to={i.to} onClick={() => setOpenOn(null)} className={({ isActive }) => `flex min-h-12 items-center gap-3 rounded-2xl px-2 text-lg font-bold leading-tight ${isActive ? 'bg-forest text-cream' : 'text-ink hover:bg-sand'}`}><TopicIcon slug={i.icon} className="h-8 w-8 shrink-0" /><span>{i.label}</span>{i.isNew && <NewTag />}</NavLink></li>)}
+                    {g.items.map(i => <li key={i.to}><NavLink to={i.to} onClick={() => setOpenOn(null)} className={({ isActive }) => `flex min-h-12 items-center gap-3 rounded-2xl px-2 text-[17px] font-bold leading-tight ${isActive ? 'tile-green' : 'text-ink hover:bg-sand/70'}`}><TopicIcon slug={i.icon} className="h-8 w-8 shrink-0" /><span>{i.label}</span>{i.isNew && <NewTag />}</NavLink></li>)}
                   </ul>
                 </section>
               ))}
             </div>
-            <div className="container-dd flex flex-wrap items-center justify-between gap-3 border-t border-beige/60 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-6 border-t border-beige/60 py-4">
               <InstagramLink placement="menu" />
               <span className="flex gap-5"><Link to="/" onClick={() => setOpenOn(null)} className="link-arrow">Home</Link><Link to="/about" onClick={() => setOpenOn(null)} className="link-arrow">About</Link></span>
             </div>
@@ -125,24 +130,24 @@ export function Layout() {
         )}
       </header>
 
-      <main id="main" className="flex-1"><Outlet /></main>
+      <main id="main" ref={main} className="flex-1"><Outlet /></main>
 
-      <footer className="mt-20 bg-forest-dark text-cream sm:mt-24">
+      <footer className="deep mt-20 rounded-t-[2.25rem] sm:mt-24 sm:rounded-t-[3rem]">
         <div className="container-dd grid grid-cols-2 gap-x-6 gap-y-9 py-12 sm:py-14 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr]">
           <div className="col-span-full lg:col-span-1">
             <Wordmark light />
-            <p className="mt-2 font-serif text-2xl italic text-beige">{SITE.tagline}</p>
+            <p className="mt-2 lead text-lg text-gold-soft">{SITE.tagline}</p>
             <p className="mt-4 max-w-sm text-[15px] text-cream/75">Real money lessons for real student life, made for Malaysian university students.</p>
             <div className="mt-4"><InstagramLink placement="footer" light /></div>
           </div>
           {NAV_GROUPS.map(g => (
             <div key={g.id}>
-              <h2 className="text-sm font-bold uppercase tracking-[.14em] text-gold">{g.label}</h2>
+              <h2 className="eyebrow-light">{g.label}</h2>
               <ul className="mt-2">{g.items.map(i => <li key={i.to}><Link className="inline-flex min-h-11 items-center text-cream/85 hover:text-cream hover:underline" to={i.to}>{i.label}</Link></li>)}</ul>
             </div>
           ))}
           <div>
-            <h2 className="text-sm font-bold uppercase tracking-[.14em] text-gold">More</h2>
+            <h2 className="eyebrow-light">More</h2>
             <ul className="mt-2">
               <li><Link className="inline-flex min-h-11 items-center text-cream/85 hover:text-cream hover:underline" to="/about">About</Link></li>
               <li><Link className="inline-flex min-h-11 items-center text-cream/85 hover:text-cream hover:underline" to="/about#help">Where to get help</Link></li>

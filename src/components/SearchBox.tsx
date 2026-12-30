@@ -7,7 +7,7 @@ export function SearchBox({ id, label, placeholder, value, onChange }: { id: str
       <input id={id} type="search" enterKeyHint="search" autoComplete="off" className="field pl-12 pr-12 text-lg" placeholder={placeholder}
         value={value} onChange={e => onChange(e.target.value)} />
       {value && (
-        <button type="button" onClick={() => onChange('')} className="absolute right-1.5 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full text-taupe hover:bg-sand hover:text-ink" aria-label="Clear search">✕</button>
+        <button type="button" onClick={() => onChange('')} className="absolute right-1.5 top-1/2 icon-btn -translate-y-1/2" aria-label="Clear search">✕</button>
       )}
     </div>
   )

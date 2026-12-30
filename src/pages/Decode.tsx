@@ -32,7 +32,7 @@ export default function Decode() {
       <div className="container-dd">
         <div className="space-y-3">
           <SearchBox id="topic-search" label="Search topics" placeholder="Try “instalment”, “scam” or “EPF”" value={q} onChange={v => set('q', v)} />
-          <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Filter by category">
+          <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Filter by category">
             <button type="button" className="chip-btn shrink-0" aria-pressed={!cat} onClick={() => set('cat', '')}>All topics</button>
             {CATEGORIES.map(c => <button key={c} type="button" className="chip-btn shrink-0" aria-pressed={cat === c} onClick={() => set('cat', cat === c ? '' : c)}>{c}</button>)}
           </div>
@@ -43,7 +43,7 @@ export default function Decode() {
           <ul className="mt-4 grid gap-3 md:grid-cols-2">
             {results.map(t => (
               <li key={t.slug}>
-                <Link to={`/decode/${t.slug}`} className="card group flex h-full gap-4 p-5 transition hover:-translate-y-0.5 hover:ring-forest sm:p-6">
+                <Link to={`/decode/${t.slug}`} className="card card-link group flex h-full gap-4 p-5  sm:p-6">
                   <TopicIcon slug={t.slug} className="h-12 w-12 shrink-0 transition group-hover:scale-110 sm:h-14 sm:w-14" />
                   <span className="min-w-0">
                     <span className="chip">{t.category}</span>
@@ -66,7 +66,7 @@ export default function Decode() {
           </div>
         )}
 
-        <Link to="/glossary" className="card group mt-8 flex items-center gap-4 p-5 transition hover:ring-forest sm:p-6">
+        <Link to="/glossary" className="card card-link group mt-8 flex items-center gap-4 p-5  sm:p-6">
           <TopicIcon slug="glossary" className="h-14 w-14 shrink-0" />
           <span>
             <span className="block text-xl font-extrabold text-ink">Money Slang Decoder</span>

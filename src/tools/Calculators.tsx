@@ -23,14 +23,14 @@ function useCalcTracking(tool: string, touched: boolean, complete: boolean) {
 
 function Shell({ id, kicker, title, intro, children, onReset }: { id: string; kicker: string; title: string; intro: ReactNode; children: ReactNode; onReset: () => void }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-32">
+    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-44">
       <div className="card p-5 sm:p-10">
         <div className="flex items-start justify-between gap-3">
           <div className="max-w-2xl">
             <p className="eyebrow">{kicker}</p>
-            <h2 id={`${id}-h`} className="mt-1 text-[1.75rem] leading-tight sm:mt-2 sm:text-4xl">{title}</h2>
+            <h2 id={`${id}-h`} className="mt-1 text-[2.27rem] sm:mt-2 sm:text-5xl">{title}</h2>
           </div>
-          <button type="button" className="btn-ghost shrink-0 ring-2 ring-beige" onClick={onReset}>Reset</button>
+          <button type="button" className="btn-ghost shrink-0" onClick={onReset}>Reset</button>
         </div>
         <div className="mt-2 max-w-2xl text-taupe sm:mt-3">{intro}</div>
         <div className="mt-6 sm:mt-8">{children}</div>
@@ -93,7 +93,7 @@ export function BudgetCalculator() {
           {group('oth', 'Other spending', r.otherSpending)}
           {group('save', 'Saving')}
         </form>
-        <div className="space-y-4 lg:sticky lg:top-24 lg:self-start" aria-live="polite">
+        <div className="space-y-4 lg:sticky lg:top-44 lg:self-start" aria-live="polite">
           <StatGrid>
             <Stat label="Total income" value={rm(r.totalIncome)} />
             <Stat label="Total expenses" value={rm(r.totalExpenses)} />
@@ -101,11 +101,11 @@ export function BudgetCalculator() {
             <Stat label="Savings" value={rm(r.savings)} />
             <Stat label="Savings rate" value={pct(r.savingsPct)} tone="forest" />
           </StatGrid>
-          <div className="rounded-2xl bg-white/60 p-5 ring-1 ring-beige/60">
+          <div className="tile p-5">
             <p className="font-bold">Where your money goes</p>
             {r.totalExpenses + r.savings > 0 ? (
               <>
-                <div className="mt-3 flex h-5 overflow-hidden rounded-full bg-sand" role="img" aria-label={r.breakdown.filter(b => b.amount > 0).map(b => `${b.label} ${Math.round(b.share * 100)}%`).join(', ')}>
+                <div className="mt-3 flex h-5 track" role="img" aria-label={r.breakdown.filter(b => b.amount > 0).map(b => `${b.label} ${Math.round(b.share * 100)}%`).join(', ')}>
                   {r.breakdown.filter(b => b.amount > 0).map(b => <div key={b.key} style={{ width: `${b.share * 100}%`, background: COLORS[b.key] }} className="h-full transition-all duration-500" />)}
                 </div>
                 <ul className="mt-4 space-y-2 text-[15px]">
@@ -119,7 +119,7 @@ export function BudgetCalculator() {
               </>
             ) : <p className="mt-2 text-[15px] text-taupe">Add some expenses to see the breakdown.</p>}
           </div>
-          {status && <p className={`rounded-2xl p-4 font-semibold ${status.tone === 'clay' ? 'bg-clay/10 text-clay' : 'bg-forest/10 text-forest'}`}>{status.msg}</p>}
+          {status && <p className={`p-4 font-semibold ${status.tone === 'clay' ? 'tile-clay text-clay' : 'tile-green text-forest'}`}>{status.msg}</p>}
         </div>
       </div>
       {touched && <MobileSummary items={[['Remaining', rm(r.remaining), r.remaining < 0], ['Saving', pct(r.savingsPct), false]]} />}
@@ -166,22 +166,22 @@ export function InstalmentCalculator() {
           {ready && Math.abs(r.monthly * monthsN - r.totalRepayment) > 0.004 && <p className="text-sm text-taupe">{rm(r.totalRepayment)} doesn’t divide evenly by {monthsN}, so the monthly payment is rounded. One payment may differ by a few sen.</p>}
           {ready && (
             <>
-              <div className="rounded-2xl bg-white/60 p-5 ring-1 ring-beige/60">
+              <div className="tile p-5">
                 <p className="font-bold">The concert is one night. The payments are {monthsN} month{monthsN > 1 ? 's' : ''}.</p>
                 <div className="mt-3 flex flex-wrap gap-1.5" aria-hidden="true">
-                  {Array.from({ length: Math.min(monthsN, 24) }, (_, k) => <span key={k} className="grid h-9 min-w-9 place-items-center rounded-lg bg-forest px-1 text-[13px] font-bold text-cream">M{k + 1}</span>)}
+                  {Array.from({ length: Math.min(monthsN, 24) }, (_, k) => <span key={k} className="grid h-9 min-w-9 place-items-center rounded-lg deep px-1 text-[13px] font-bold text-cream">M{k + 1}</span>)}
                   {monthsN > 24 && <span className="self-center text-sm font-semibold text-taupe">+{monthsN - 24} more</span>}
                 </div>
               </div>
-              <div className="rounded-2xl bg-white/60 p-5 ring-1 ring-beige/60">
+              <div className="tile p-5">
                 <p className="font-bold">Buy now vs save first</p>
                 <div className="mt-3 grid gap-3 text-[15px] sm:grid-cols-2">
-                  <div className="min-w-0 rounded-xl bg-sand/70 p-3">
+                  <div className="min-w-0 tile-warm p-3">
                     <p className="font-extrabold text-ink">Buy now</p>
                     <p className="mt-1">Go now, pay {rm(r.monthly)} a month for {monthsN} month{monthsN > 1 ? 's' : ''}.</p>
                     <p className="mt-2 font-bold tabular-nums">Total {rm(r.totalRepayment)}</p>
                   </div>
-                  <div className="min-w-0 rounded-xl bg-forest/10 p-3">
+                  <div className="min-w-0 tile-green p-3">
                     <p className="font-extrabold text-forest">Save first</p>
                     <p className="mt-1">Save {rm(r.monthly)} a month and pay in full after about {sf.monthsToSave} month{sf.monthsToSave === 1 ? '' : 's'}.</p>
                     <p className="mt-2 font-bold tabular-nums">Total {rm(sf.totalSaveFirst)}</p>
@@ -228,7 +228,7 @@ export function EpfCalculator() {
             <input id="e-years" type="number" min={1} max={60} step={1} inputMode="numeric" className={`field ${yearsErr ? 'border-clay' : ''}`} value={v.years} aria-invalid={yearsErr} aria-describedby="e-years-msg" onChange={e => setV(p => ({ ...p, years: e.target.value }))} />
             <p id="e-years-msg" className={`mt-1 text-sm ${yearsErr ? 'font-semibold text-clay' : 'text-taupe'}`}>{yearsErr ? 'Enter a whole number from 1 to 60' : 'For example, 10 years'}</p>
           </div>
-          <div className="rounded-2xl bg-sand/70 p-4">
+          <div className="tile-warm p-4">
             <label className="flex min-h-11 cursor-pointer items-start gap-3 font-bold">
               <input type="checkbox" className="mt-1 h-6 w-6 shrink-0 accent-[#1C6E47]" checked={v.project} onChange={e => setV(p => ({ ...p, project: e.target.checked }))} />
               <span>Show an illustrative projection with a dividend rate I choose<span className="block text-sm font-normal text-taupe">Optional. Your own assumption for illustration, not a prediction.</span></span>
@@ -250,18 +250,18 @@ export function EpfCalculator() {
               <Stat label="Contributions + estimated growth" value={rm(r.projected)} note="Illustration only." />
             </>}
           </StatGrid>
-          {monthly * 12 > EPF_YEARLY_LIMIT && <p className="rounded-2xl bg-clay/10 p-4 text-[15px]"><strong className="text-clay">Above the yearly limit.</strong> KWSP’s terms cap voluntary contributions at {rm(EPF_YEARLY_LIMIT)} a year across i-Simpan, i-Topup and i-Saraan. This is {rm(monthly * 12)} a year. <a className="font-bold underline" href="https://www.kwsp.gov.my/en/others/terms-and-conditions" target="_blank" rel="noopener noreferrer">Check KWSP’s terms ↗</a></p>}
+          {monthly * 12 > EPF_YEARLY_LIMIT && <p className="tile-clay p-4 text-[15px]"><strong className="text-clay">Above the yearly limit.</strong> KWSP’s terms cap voluntary contributions at {rm(EPF_YEARLY_LIMIT)} a year across i-Simpan, i-Topup and i-Saraan. This is {rm(monthly * 12)} a year. <a className="font-bold underline" href="https://www.kwsp.gov.my/en/others/terms-and-conditions" target="_blank" rel="noopener noreferrer">Check KWSP’s terms ↗</a></p>}
           {monthly > 0 && yearsN >= 1 && !yearsErr && (
             <p className="text-[15px] text-taupe">{rm(monthly)} × 12 months × {yearsN} year{yearsN > 1 ? 's' : ''} = <strong className="text-ink">{rm(r.totalContributions)}</strong> contributed.</p>
           )}
           {r.yearly.length > 0 && (
-            <div className="rounded-2xl bg-white/60 p-5 ring-1 ring-beige/60">
+            <div className="tile p-5">
               <p className="font-bold">Year by year</p>
               <div className="mt-4 flex h-36 items-end gap-0.5 sm:h-40 sm:gap-1" role="img" aria-label={`Contributions grow to ${rm(r.totalContributions)} after ${r.yearly.length} years`}>
                 {r.yearly.map(y => (
                   <div key={y.year} className="relative flex h-full flex-1 items-end" title={`Year ${y.year}: ${rm(y.contributions)} contributed${y.projected !== null ? `, ${rm(y.projected)} illustrated` : ''}`}>
                     {y.projected !== null && <div className="absolute bottom-0 w-full rounded-t bg-gold/70" style={{ height: `${(y.projected / maxBar) * 100}%` }} />}
-                    <div className="relative w-full rounded-t bg-forest transition-all duration-500" style={{ height: `${(y.contributions / maxBar) * 100}%` }} />
+                    <div className="relative w-full rounded-none rounded-t fill" style={{ height: `${(y.contributions / maxBar) * 100}%` }} />
                   </div>
                 ))}
               </div>
@@ -269,7 +269,7 @@ export function EpfCalculator() {
               {useRate && <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"><span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-forest" />Contributions</span><span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-sm bg-gold/70" />Illustration with your assumed rate</span></p>}
             </div>
           )}
-          <details className="rounded-2xl bg-white/60 p-5 ring-1 ring-beige/60" open={useRate}>
+          <details className="tile p-5" open={useRate}>
             <summary className="cursor-pointer font-bold">Assumptions behind these numbers</summary>
             <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] text-taupe">
               <li>You contribute the same amount every month and never withdraw.</li>
@@ -320,7 +320,7 @@ export function SubscriptionCalculator() {
                 <input id={`s-price-${x.id}`} inputMode="decimal" className={`field px-3 ${!Number.isFinite(parseAmount(x.price)) ? 'border-clay' : ''}`} placeholder="0.00" value={x.price}
                   aria-invalid={!Number.isFinite(parseAmount(x.price))} onChange={e => update(x.id, { price: e.target.value })} />
               </div>
-              <button type="button" onClick={() => remove(x.id)} className="grid h-[52px] w-11 place-items-center rounded-2xl text-taupe ring-2 ring-beige hover:bg-sand hover:text-clay" aria-label={`Remove ${x.name || `row ${k + 1}`}`}>✕</button>
+              <button type="button" onClick={() => remove(x.id)} className="icon-btn h-[52px]" aria-label={`Remove ${x.name || `row ${k + 1}`}`}>✕</button>
             </div>
           ))}
           {err && <p className="text-sm font-semibold text-clay" role="alert">Prices must be numbers, like 14.90</p>}
@@ -338,13 +338,13 @@ export function SubscriptionCalculator() {
             <Stat wide label="Over 3 years" value={rm(r.threeYears)} />
           </StatGrid>
           {r.monthly > 0 && (
-            <div className="rounded-2xl bg-white/60 p-5 ring-1 ring-beige/60">
+            <div className="tile p-5">
               <p className="font-bold">How it piles up</p>
               <div className="mt-4 space-y-3">
                 {([[1, 'This month'], [6, 'After 6 months'], [12, 'After 1 year']] as const).map(([m, l]) => (
                   <div key={l}>
                     <div className="flex justify-between text-sm font-semibold"><span>{l}</span><span className="tabular-nums">{rm(r.monthly * m)}</span></div>
-                    <div className="mt-1 h-3 rounded-full bg-sand"><div className="h-full rounded-full bg-clay transition-all duration-500" style={{ width: `${(m / 12) * 100}%` }} /></div>
+                    <div className="mt-1 h-3 track"><div className="h-full fill-clay" style={{ width: `${(m / 12) * 100}%` }} /></div>
                   </div>
                 ))}
               </div>

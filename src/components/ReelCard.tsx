@@ -13,13 +13,12 @@ export function ReelCard({ reel }: { reel: Reel }) {
   const href = reel.url || instagramProfileUrl()
   return (
     <article className="card group flex flex-col overflow-hidden">
-      <div className="relative aspect-[4/5] overflow-hidden bg-forest p-5 text-cream">
-        <div className="absolute -right-10 -bottom-10 h-48 w-48 rounded-full bg-forest-dark/60 transition duration-500 group-hover:scale-110" />
-        <div className="absolute right-5 top-5 rounded-full bg-cream/15 px-3 py-1 text-[13px] font-bold uppercase tracking-wider">Reel</div>
-        <TopicIcon slug={reel.topic} className="relative h-16 w-16 rounded-2xl bg-cream p-2" />
-        <p className="relative mt-4 text-xl font-extrabold leading-tight">{reel.title}</p>
-        <p className="relative mt-2 font-serif text-lg italic text-beige">“{reel.hook}”</p>
-        <span className="absolute bottom-5 left-5 grid h-12 w-12 place-items-center rounded-full bg-cream text-forest" aria-hidden="true">
+      <div className="deep flex aspect-[4/5] flex-col items-start overflow-hidden p-5">
+        <div className="absolute right-5 top-5 rounded-full bg-white/15 px-3 py-1 text-[13px] font-bold ring-1 ring-white/25">Reel</div>
+        <TopicIcon slug={reel.topic} className="relative h-16 w-16 rounded-2xl bg-white/90 p-2" />
+        <p className="figure mt-4 text-[1.7rem]">{reel.title}</p>
+        <p className="relative mt-2 text-[15px] font-medium leading-snug text-cream/85">“{reel.hook}”</p>
+        <span className="btn-light mt-auto h-12 w-12 p-0" aria-hidden="true">
           <svg viewBox="0 0 24 24" className="ml-0.5 h-5 w-5" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
         </span>
       </div>

@@ -37,6 +37,9 @@ Key files:
 - `src/lib/calc.ts`, `src/lib/reality.ts`: calculator and Reality Check maths (pure functions, unit-tested)
 - `src/features/multiverse/`: **Money Multiverse** story and engine; see its README to edit the story
 - `src/features/mirror/`: **Money Mirror** questions and points (`questions.ts`), result text (`personalities.ts`), scoring (`engine.ts`), drawings (`art.tsx`) and share card (`card.ts`)
+- `src/index.css`: **the Liquid Glass design system**. Colours, fonts and glass settings are at the top (`@theme`, `:root`); shared pieces follow: `.card`, `.glass`, `.deep` (dark green), `.tile`, `.btn-primary`, `.option`, `.chip-btn`, `.field`, `.figure` (big numbers). Use these on new pages instead of one-off styles
+- `src/lib/glass.ts`: scroll reveals, pointer light and counting numbers. All switch off when a visitor prefers reduced motion
+- `src/components/InstalmentBreakdown.tsx`: the homepage RM100 × 6 visual
 - `src/lib/analytics.ts`: GA4 and Supabase event tracking
 - `supabase/schema.sql`: database tables, security rules and the stats function
 

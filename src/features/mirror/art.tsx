@@ -14,5 +14,3 @@ export function Emblem({ id, className = '' }: { id: PersonalityId; className?: 
 export function Mirror({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <div className={`mm-mirror ${className}`} aria-hidden="true"><div className="mm-mirror-glass">{children}</div></div>
 }
-
-export const Orbs = () => <div className="mm-orbs" aria-hidden="true"><i /><i /><i /><i /><i /></div>

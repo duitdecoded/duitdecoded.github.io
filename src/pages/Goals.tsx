@@ -35,18 +35,18 @@ function GoalCard({ g, today, update, edit, remove }: { g: Goal; today: string; 
             <p className="text-[15px] text-taupe">{rm(g.target)} by {nice(g.date)}</p>
           </div>
         </div>
-        <div className="mt-5 h-5 overflow-hidden rounded-full bg-sand" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(p.pct)} aria-label={`${g.name} progress`}>
-          <div className="h-full rounded-full bg-forest transition-all duration-700" style={{ width: `${p.pct}%` }} />
+        <div className="mt-5 h-5 track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(p.pct)} aria-label={`${g.name} progress`}>
+          <div className="h-full fill" style={{ width: `${p.pct}%` }} />
         </div>
         <p className="mt-2 flex flex-wrap justify-between gap-x-3 text-[15px]" aria-live="polite"><span><strong>{rm(g.saved)}</strong> saved ({Math.floor(p.pct)}%)</span><span className="text-taupe">{p.remaining > 0 ? `${rm(p.remaining)} to go` : 'All of it!'}</span></p>
 
-        {p.status === 'done' && <p className="mt-4 rounded-2xl bg-gold/30 p-4 font-bold">You got there. Before you spend it: do you still want it as much as when you started?</p>}
-        {p.status === 'late' && <p className="mt-4 rounded-2xl bg-sand p-4 text-[15px]">The date has arrived with {rm(p.remaining)} still to go. That happens. <button type="button" className="min-h-11 font-bold text-forest underline" onClick={edit}>Pick a new date</button></p>}
+        {p.status === 'done' && <p className="mt-4 tile-gold p-4 font-bold">You got there. Before you spend it: do you still want it as much as when you started?</p>}
+        {p.status === 'late' && <p className="mt-4 tile-warm p-4 text-[15px]">The date has arrived with {rm(p.remaining)} still to go. That happens. <button type="button" className="min-h-11 font-bold text-forest underline" onClick={edit}>Pick a new date</button></p>}
         {p.status === 'active' && (
           <>
             <div className="mt-4 grid grid-cols-2 gap-3 max-[359px]:grid-cols-1">
               {[['a month', p.monthly, plural(p.months, 'month')], ['a week', p.weekly, plural(p.weeks, 'week')]].map(([l, v, t]) => (
-                <div key={l as string} className="min-w-0 rounded-2xl bg-forest/10 p-4"><Fit max={1.75} className="font-extrabold text-forest">{rm(v as number)}</Fit><p className="text-[15px] font-semibold">{l}</p><p className="text-sm text-taupe">for {t}</p></div>
+                <div key={l as string} className="min-w-0 tile-green p-4"><Fit max={1.75} className="font-extrabold text-forest">{rm(v as number)}</Fit><p className="text-[15px] font-semibold">{l}</p><p className="text-sm text-taupe">for {t}</p></div>
               ))}
             </div>
             <div className="mt-5">
@@ -109,15 +109,15 @@ export default function Goals() {
     <>
       <PageHeader eyebrow="Plan" title="Goal Getter">Pick something you want. Get the amount to set aside each month and week, then watch the bar fill up.</PageHeader>
       <div className="container-dd grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-        <form id="goal-form" className="card min-w-0 scroll-mt-24 space-y-4 p-5 sm:p-7 lg:self-start" onSubmit={submit} noValidate aria-label="Goal details">
-          <h2 className="text-2xl">{d.id ? 'Edit goal' : 'New goal'}</h2>
+        <form id="goal-form" className="card min-w-0 scroll-mt-28 space-y-4 p-5 sm:p-7 lg:self-start" onSubmit={submit} noValidate aria-label="Goal details">
+          <h2 className="text-3xl">{d.id ? 'Edit goal' : 'New goal'}</h2>
           {!d.id && (
             <div>
               <p className="field-label">Start from an example</p>
               <div className="grid grid-cols-2 gap-2">
                 {EXAMPLES.map(x => (
                   <button key={x.icon} type="button" aria-pressed={d.icon === x.icon} onClick={() => setD({ id: null, icon: x.icon, name: x.name, target: String(x.target), saved: '', date: addMonths(today, x.months) })}
-                    className="flex min-h-14 items-center gap-2 rounded-2xl bg-white/60 p-2 text-left text-[15px] font-bold leading-tight ring-2 ring-beige transition hover:ring-forest aria-pressed:bg-forest/10 aria-pressed:ring-forest">
+                    className="option pick min-h-14 gap-2 p-2 text-[15px] leading-tight">
                     <TopicIcon slug={x.icon} className="h-9 w-9 shrink-0" />{x.name}
                   </button>
                 ))}
@@ -136,7 +136,7 @@ export default function Goals() {
             <input id="g-date" type="date" className="field min-w-0 appearance-none" min={addMonths(today, 0)} value={d.date} onChange={e => setD({ ...d, date: e.target.value })} aria-invalid={tried && Boolean(errs.date)} />
             {err('date')}
           </div>
-          {preview?.status === 'active' && <p className="rounded-2xl bg-forest/10 p-4" aria-live="polite">Set aside <strong className="text-forest">{rm(preview.monthly)} a month</strong>, or {rm(preview.weekly)} a week.</p>}
+          {preview?.status === 'active' && <p className="tile-green p-4" aria-live="polite">Set aside <strong className="text-forest">{rm(preview.monthly)} a month</strong>, or {rm(preview.weekly)} a week.</p>}
           <div className="flex flex-wrap gap-2">
             <button className="btn-primary flex-1">{d.id ? 'Save changes' : 'Add this goal'}</button>
             {d.id && <button type="button" className="btn-ghost" onClick={() => setD(blank())}>Cancel</button>}
@@ -144,8 +144,8 @@ export default function Goals() {
           {goals.length >= 20 && !d.id && <p className="text-sm text-taupe">Only the first 20 goals are kept.</p>}
         </form>
 
-        <section id="my-goals" aria-labelledby="my-goals-h" className="min-w-0 scroll-mt-24 space-y-4">
-          <h2 id="my-goals-h" className="text-3xl">My goals</h2>
+        <section id="my-goals" aria-labelledby="my-goals-h" className="min-w-0 scroll-mt-28 space-y-4">
+          <h2 id="my-goals-h" className="text-4xl">My goals</h2>
           {goals.length === 0 ? (
             <div className="card p-8 text-center"><TopicIcon slug="goals" className="mx-auto h-20 w-20" /><p className="mt-3 text-xl font-extrabold">Nothing here yet</p><p className="mt-1 text-taupe">Try an example, change the numbers, and it’ll show up here.</p></div>
           ) : (
@@ -154,7 +154,7 @@ export default function Goals() {
               edit={() => { setD({ id: g.id, icon: g.icon, name: g.name, target: String(g.target), saved: String(g.saved), date: g.date }); focusForm() }}
               remove={() => { setGoals(gs => gs.filter(x => x.id !== g.id)); if (d.id === g.id) setD(blank()) }} />)}</ul>
           )}
-          <DeviceNote what="Your goal list" saved={saved}>{goals.length > 0 && <ConfirmButton className="btn-ghost bg-paper" confirm="Tap again to delete all goals" onConfirm={() => setGoals([])}>Delete all my goals</ConfirmButton>}</DeviceNote>
+          <DeviceNote what="Your goal list" saved={saved}>{goals.length > 0 && <ConfirmButton className="btn-ghost" confirm="Tap again to delete all goals" onConfirm={() => setGoals([])}>Delete all my goals</ConfirmButton>}</DeviceNote>
           <Disclaimer>This is a planner, not an account: it doesn’t hold or move any money. Amounts are rounded up to the next sen and don’t include interest or price changes. New to saving? Read <Link className="font-bold underline" to="/decode/emergency-funds">Emergency funds</Link> first.</Disclaimer>
         </section>
       </div>

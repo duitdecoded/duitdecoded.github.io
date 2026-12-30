@@ -48,7 +48,7 @@ function Breakdown({ slices, left }: { slices: Slice[]; left: number }) {
         {all.map(s => (
           <li key={s.key}>
             <button type="button" aria-pressed={on === s.key} onClick={() => setOn(on === s.key ? null : s.key)} onMouseEnter={() => setOn(s.key)} onMouseLeave={() => setOn(null)}
-              className={`flex min-h-11 w-full items-center gap-2 rounded-xl px-2 text-left text-[15px] ${on === s.key ? 'bg-sand' : ''}`}>
+              className={`flex min-h-11 w-full items-center gap-2 rounded-xl px-2 text-left text-[15px] ${on === s.key ? 'bg-white shadow-sm' : ''}`}>
               <span className="h-3 w-3 shrink-0 rounded-full" style={{ background: s.color }} aria-hidden="true" />
               <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{s.label}</span>
               <span className="text-right font-semibold tabular-nums">{rm(s.value)} <span className="font-normal text-taupe">{share(s.value)}%</span></span>
@@ -116,9 +116,9 @@ export default function Dashboard() {
 
       <div className="container-dd">
         <div className="mb-4 flex flex-wrap items-center gap-2">
-          <button type="button" className="grid h-11 w-11 place-items-center rounded-full bg-sand text-xl font-bold hover:ring-2 hover:ring-forest" aria-label="Previous month" onClick={() => setKey(shiftMonth(key, -1))}>‹</button>
-          <h2 className="min-w-44 text-center text-2xl" aria-live="polite">{monthLabel(key)}</h2>
-          <button type="button" className="grid h-11 w-11 place-items-center rounded-full bg-sand text-xl font-bold hover:ring-2 hover:ring-forest" aria-label="Next month" onClick={() => setKey(shiftMonth(key, 1))}>›</button>
+          <button type="button" className="icon-btn tile rounded-full text-xl" aria-label="Previous month" onClick={() => setKey(shiftMonth(key, -1))}>‹</button>
+          <h2 className="min-w-44 text-center text-3xl" aria-live="polite">{monthLabel(key)}</h2>
+          <button type="button" className="icon-btn tile rounded-full text-xl" aria-label="Next month" onClick={() => setKey(shiftMonth(key, 1))}>›</button>
           {!data.months[key] && prev && <button type="button" className="chip-btn" onClick={() => edit({ ...prev, saved: '' })}>Copy last month’s numbers</button>}
         </div>
 
@@ -141,10 +141,10 @@ export default function Dashboard() {
                     const bad = !Number.isFinite(parseAmount(l.amount))
                     return (
                       <li key={l.id}>
-                        <div className="grid grid-cols-[minmax(0,1fr)_2.75rem] items-center gap-2 rounded-2xl max-sm:bg-sand/50 max-sm:p-2 sm:grid-cols-[minmax(0,1fr)_9rem_2.75rem]">
+                        <div className="grid grid-cols-[minmax(0,1fr)_2.75rem] items-center gap-2 rounded-2xl max-sm:bg-white/55 max-sm:p-2 sm:grid-cols-[minmax(0,1fr)_7.5rem_2.75rem]">
                           <input className="field px-3 max-sm:col-span-2 max-sm:border-transparent max-sm:bg-transparent max-sm:py-1.5 max-sm:font-bold" maxLength={40} placeholder="Name" aria-label={`${KINDS[kind].title}: name`} value={l.label} onChange={e => editLine(l.id, { label: e.target.value })} />
                           <input className={`field px-3 ${bad ? 'border-clay' : ''}`} inputMode="decimal" maxLength={14} placeholder="RM 0" aria-label={`${l.label || 'Expense'}: amount in ringgit`} aria-invalid={bad} value={l.amount} onChange={e => editLine(l.id, { amount: e.target.value })} />
-                          <button type="button" className="grid h-11 w-11 place-items-center rounded-full text-taupe hover:bg-sand hover:text-clay" aria-label={`Remove ${l.label || 'expense'}`} onClick={() => edit(c => ({ lines: c.lines.filter(x => x.id !== l.id) }))}>✕</button>
+                          <button type="button" className="icon-btn" aria-label={`Remove ${l.label || 'expense'}`} onClick={() => edit(c => ({ lines: c.lines.filter(x => x.id !== l.id) }))}>✕</button>
                         </div>
                         {bad && <p className="mt-1 text-sm font-semibold text-clay" role="alert">Enter a number, like 150 or 12.50</p>}
                       </li>
@@ -162,8 +162,8 @@ export default function Dashboard() {
             </fieldset>
           </form>
 
-          <section className="space-y-4 lg:sticky lg:top-24 lg:self-start" aria-label="Your month at a glance">
-            <div className={`rounded-3xl p-6 text-cream ${s.left < 0 ? 'bg-clay' : 'bg-forest'}`} aria-live="polite">
+          <section className="space-y-4 lg:sticky lg:top-28 lg:self-start" aria-label="Your month at a glance">
+            <div className={`rounded-3xl p-6 text-cream ${s.left < 0 ? 'bg-clay' : 'deep'}`} aria-live="polite">
               <p className="font-bold text-cream/85">{s.left < 0 ? 'Planned above your income by' : 'Remaining balance'}</p>
               <Fit max={3.25} className="font-extrabold">{rm(Math.abs(s.left))}</Fit>
               <p className="mt-1 text-[15px] text-cream/85">{!started ? 'Start with your allowance and the rest updates as you type.' : s.left < 0 ? 'Which one could move, shrink or wait until next month?' : s.left === 0 ? 'Every ringgit has a job this month.' : 'After expenses and savings.'}</p>
@@ -189,7 +189,7 @@ export default function Dashboard() {
               <h3 className="text-xl">This month’s savings</h3>
               {s.targetPct === null ? <p className="mt-2 text-[15px] text-taupe">Add a target to track your progress. Saving for something specific? Try <Link className="font-bold text-forest underline" to="/goals">Goal Getter</Link>.</p> : (
                 <>
-                  <div className="mt-3 h-4 overflow-hidden rounded-full bg-sand" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(s.targetPct)} aria-label="Monthly savings progress"><div className="h-full rounded-full bg-[#D9A441] transition-all duration-500" style={{ width: `${s.targetPct}%` }} /></div>
+                  <div className="mt-3 h-4 track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(s.targetPct)} aria-label="Monthly savings progress"><div className="h-full fill-gold" style={{ width: `${s.targetPct}%` }} /></div>
                   <p className="mt-2 text-[15px]"><strong>{rm(s.saved)}</strong> of {rm(s.target)}. {s.saved >= s.target ? 'Target reached!' : `${rm(s.target - s.saved)} to go.`}</p>
                 </>
               )}
@@ -207,7 +207,7 @@ export default function Dashboard() {
             )}
 
             <DeviceNote what="What you type here" saved={saved}>
-              <ConfirmButton className="btn-ghost bg-paper" confirm="Tap again to delete everything" onConfirm={() => setData({ months: {} })}>Delete my dashboard data</ConfirmButton>
+              <ConfirmButton className="btn-ghost" confirm="Tap again to delete everything" onConfirm={() => setData({ months: {} })}>Delete my dashboard data</ConfirmButton>
             </DeviceNote>
             <Disclaimer>For learning and planning only, based on the numbers you enter. Not financial advice. Please don’t type account numbers, passwords or OTPs anywhere on this site.</Disclaimer>
           </section>
@@ -215,7 +215,7 @@ export default function Dashboard() {
         {started && <MobileSummary items={[['Left', rm(s.left), s.left < 0], ['Saved', rm(s.saved), false]]} />}
         <nav aria-label="Next steps" className="mt-10 grid gap-3 sm:grid-cols-3">
           {[['/reality-check', 'Thinking of buying something?', 'Run a Money Reality Check'], ['/goals', 'Saving for something?', 'Plan it in Goal Getter'], ['/challenges', 'Want to shake things up?', 'Try the RM50 Challenge']].map(([to, a, b]) =>
-            <Link key={to} to={to} className="card p-5 transition hover:ring-forest"><span className="block text-taupe">{a}</span><span className="block font-extrabold text-forest">{b} →</span></Link>)}
+            <Link key={to} to={to} className="card card-link p-5 "><span className="block text-taupe">{a}</span><span className="block font-extrabold text-forest">{b} →</span></Link>)}
         </nav>
       </div>
     </>

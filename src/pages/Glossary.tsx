@@ -31,7 +31,7 @@ export default function Glossary() {
       <div className="container-dd">
         <div className="space-y-3">
           <SearchBox id="glossary-search" label="Search money terms" placeholder="Search APR, inflation, OTP…" value={q} onChange={v => set('q', v)} />
-          <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Filter terms">
+          <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Filter terms">
             <button type="button" className="chip-btn shrink-0" aria-pressed={!group} onClick={() => set('group', '')}>All</button>
             {TERM_GROUPS.map(g => <button key={g} type="button" className="chip-btn shrink-0" aria-pressed={group === g} onClick={() => set('group', group === g ? '' : g)}>{g}</button>)}
           </div>
@@ -43,14 +43,14 @@ export default function Glossary() {
             {terms.map(t => {
               const topic = topicBySlug(t.topic)
               return (
-                <div key={t.id} id={t.id} className="card scroll-mt-24 p-5 sm:p-6">
+                <div key={t.id} id={t.id} className="card scroll-mt-28 p-5 sm:p-6">
                   <dt>
-                    <span className="block text-2xl font-extrabold text-forest">{t.term}</span>
+                    <span className="figure block text-4xl text-forest">{t.term}</span>
                     {t.aka && <span className="block text-[15px] font-semibold text-taupe">{t.aka}</span>}
                   </dt>
                   <dd className="mt-2">
                     <p>{t.meaning}</p>
-                    <p className="mt-3 rounded-2xl bg-sand/70 px-4 py-3 text-[15px]"><span className="font-bold text-clay">Student example: </span>{t.example}</p>
+                    <p className="mt-3 tile-warm px-4 py-3 text-[15px]"><span className="font-bold text-clay">Student example: </span>{t.example}</p>
                     {(topic || t.source) && (
                       <p className="mt-2 flex flex-wrap gap-x-4">
                         {topic && <Link to={`/decode/${topic.slug}`} className="link-arrow">Read: {topic.title} →</Link>}

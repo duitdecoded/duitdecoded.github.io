@@ -78,19 +78,19 @@ export default function Quiz() {
     return (
       <div className="container-dd pt-14 sm:pt-20">
         <div className="card overflow-hidden">
-          <div className="bg-forest px-6 py-12 text-center text-cream sm:px-12">
-            <p className="text-sm font-bold uppercase tracking-[.14em] text-gold">Your Money IQ</p>
-            <p className="mt-4 text-7xl font-extrabold sm:text-8xl" aria-live="polite">{score}<span className="text-cream/60">/{QUIZ.length}</span></p>
-            <h1 className="mt-4 text-4xl text-cream">{v.title}</h1>
+          <div className="deep px-6 py-12 text-center text-cream sm:px-12">
+            <p className="eyebrow-light">Your Money IQ</p>
+            <p className="mt-4 figure text-8xl sm:text-9xl" aria-live="polite">{score}<span className="text-cream/60">/{QUIZ.length}</span></p>
+            <h1 className="mt-4 text-5xl text-cream">{v.title}</h1>
             <p className="mx-auto mt-3 max-w-lg text-lg text-cream/80">{v.msg}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <button className="btn bg-cream text-forest hover:bg-gold" onClick={share}>Share my result</button>
-              <button className="btn ring-2 ring-cream text-cream hover:bg-forest-dark" onClick={start}>Restart quiz</button>
+              <button className="btn-light" onClick={share}>Share my result</button>
+              <button className="btn-line" onClick={start}>Restart quiz</button>
             </div>
             {shareMsg && <p className="mt-3 text-sm text-cream/80" role="status">{shareMsg}</p>}
           </div>
           <div className="border-b border-beige/60 p-6 text-left sm:p-10">
-            <h2 className="text-2xl">Your score by topic</h2>
+            <h2 className="text-3xl">Your score by topic</h2>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {[...new Set(QUIZ.map(x => x.category))].map(c => {
                 const qs = QUIZ.map((x, k) => [x, k] as const).filter(([x]) => x.category === c)
@@ -98,7 +98,7 @@ export default function Quiz() {
                 return (
                   <li key={c}>
                     <div className="flex justify-between text-[15px] font-semibold"><span>{c}</span><span className="tabular-nums">{right}/{qs.length}</span></div>
-                    <div className="mt-1 h-2.5 rounded-full bg-sand"><div className={`h-full rounded-full ${right === qs.length ? 'bg-forest' : right === 0 ? 'bg-clay' : 'bg-gold'}`} style={{ width: `${(right / qs.length) * 100}%` }} /></div>
+                    <div className="mt-1 h-2.5 track"><div className={`h-full ${right === qs.length ? 'fill' : right === 0 ? 'fill-clay' : 'fill-gold'}`} style={{ width: `${(right / qs.length) * 100}%` }} /></div>
                   </li>
                 )
               })}
@@ -106,15 +106,15 @@ export default function Quiz() {
           </div>
           {missedTopics.length > 0 && (
             <div className="p-6 sm:p-10">
-              <h2 className="text-2xl">Worth a quick read</h2>
+              <h2 className="text-3xl">Worth a quick read</h2>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                {missedTopics.map(t => <li key={t.slug}><Link to={`/decode/${t.slug}`} className="block rounded-2xl bg-sand/70 p-4 font-bold text-forest hover:bg-sand">{t.title} →</Link></li>)}
+                {missedTopics.map(t => <li key={t.slug}><Link to={`/decode/${t.slug}`} className="block tile-warm p-4 font-bold text-forest card-link">{t.title} →</Link></li>)}
               </ul>
             </div>
           )}
         </div>
         <nav aria-label="Put it into practice" className="mt-6 grid gap-3 sm:grid-cols-3">
-          {[['/multiverse', 'See it play out', 'Money Multiverse'], ['/challenges', 'Try it for real', 'Challenges'], ['/dashboard', 'Use your own numbers', 'My Money Dashboard']].map(([to, a, b]) => <Link key={to} to={to} className="card p-5 transition hover:ring-forest"><span className="block text-taupe">{a}</span><span className="block font-extrabold text-forest">{b} →</span></Link>)}
+          {[['/multiverse', 'See it play out', 'Money Multiverse'], ['/challenges', 'Try it for real', 'Challenges'], ['/dashboard', 'Use your own numbers', 'My Money Dashboard']].map(([to, a, b]) => <Link key={to} to={to} className="card card-link p-5 "><span className="block text-taupe">{a}</span><span className="block font-extrabold text-forest">{b} →</span></Link>)}
         </nav>
         <section className="mx-auto mt-10 max-w-3xl" aria-label="Feedback"><Feedback page="quiz" /></section>
       </div>
@@ -128,23 +128,23 @@ export default function Quiz() {
       <div className="flex items-center justify-between text-sm font-bold text-taupe">
         <span>Question {s.index + 1} of {QUIZ.length}</span><span className="chip">{q.category}</span>
       </div>
-      <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-sand" role="progressbar" aria-valuemin={0} aria-valuemax={QUIZ.length} aria-valuenow={s.index + (picked !== null ? 1 : 0)} aria-label="Quiz progress">
-        <div className="h-full rounded-full bg-forest transition-all duration-500" style={{ width: `${((s.index + (picked !== null ? 1 : 0)) / QUIZ.length) * 100}%` }} />
+      <div className="mt-3 h-2.5 track" role="progressbar" aria-valuemin={0} aria-valuemax={QUIZ.length} aria-valuenow={s.index + (picked !== null ? 1 : 0)} aria-label="Quiz progress">
+        <div className="h-full fill" style={{ width: `${((s.index + (picked !== null ? 1 : 0)) / QUIZ.length) * 100}%` }} />
       </div>
 
-      <div key={q.id} className="card mt-6 p-6 sm:p-10 animate-rise">
-        <h1 className="text-2xl leading-snug sm:text-3xl">{q.question}</h1>
+      <div key={q.id} className="card mt-6 p-5 sm:p-10 slide-next">
+        <h1 className="text-3xl sm:text-4xl">{q.question}</h1>
         <fieldset className="mt-6">
           <legend className="sr-only">Choose an answer</legend>
           <div className="grid gap-3">
             {q.options.map((o, k) => {
               const isAns = k === q.answer, isPick = k === picked
-              const style = picked === null ? 'bg-white/70 ring-beige hover:ring-forest hover:bg-sand/60'
-                : isAns ? 'bg-forest text-cream ring-forest' : isPick ? 'bg-clay/10 text-clay ring-clay' : 'bg-white/40 text-taupe ring-beige opacity-70'
+              const style = picked === null ? ''
+                : isAns ? 'is-right' : isPick ? 'is-wrong' : 'is-dim text-taupe'
               return (
                 <button key={k} type="button" disabled={picked !== null} onClick={() => choose(k)} aria-pressed={isPick}
-                  className={`flex items-center gap-4 rounded-2xl px-5 py-4 text-left text-lg font-semibold ring-2 transition disabled:cursor-default ${style}`}>
-                  <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-extrabold ${picked !== null && isAns ? 'bg-cream text-forest' : 'bg-sand text-taupe'}`} aria-hidden="true">{picked !== null && isAns ? '✓' : picked !== null && isPick ? '✕' : String.fromCharCode(65 + k)}</span>
+                  className={`option sm:text-lg ${style}`}>
+                  <span className={`badge ${picked !== null && isAns ? 'badge-on' : picked !== null && isPick ? 'badge-clay' : ''}`} aria-hidden="true">{picked !== null && isAns ? '✓' : picked !== null && isPick ? '✕' : String.fromCharCode(65 + k)}</span>
                   {o}
                 </button>
               )
@@ -153,7 +153,7 @@ export default function Quiz() {
         </fieldset>
 
         {picked !== null && (
-          <div className={`mt-6 rounded-2xl p-5 animate-rise ${correct ? 'bg-forest/10' : 'bg-clay/10'}`} role="status">
+          <div className={`mt-6 p-5 animate-rise ${correct ? 'tile-green' : 'tile-clay'}`} role="status">
             <p className={`text-xl font-extrabold ${correct ? 'text-forest' : 'text-clay'}`}>{correct ? 'Correct! 🎉' : 'Not quite.'}</p>
             {!correct && <p className="mt-1 font-semibold">The answer is: {q.options[q.answer]}</p>}
             <p className="mt-2 text-[17px]">{q.explanation}</p>

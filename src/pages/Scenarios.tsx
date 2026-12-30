@@ -12,7 +12,7 @@ import { scrollBehavior } from '../lib/motion'
 interface Progress { picks: Record<string, number>; at: number }
 
 const Avatar = ({ name }: { name: string }) => (
-  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-forest text-lg font-extrabold text-cream ring-4 ring-cream" aria-hidden="true">{name.slice(0, 1)}</span>
+  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white/15 text-lg font-extrabold text-cream ring-1 ring-white/50" aria-hidden="true">{name.slice(0, 1)}</span>
 )
 
 export default function Scenarios() {
@@ -49,7 +49,7 @@ export default function Scenarios() {
         Six short stories. Step into someone’s shoes, make a choice, and see what happens next.
       </PageHeader>
 
-      <div ref={top} className="container-dd max-w-3xl scroll-mt-24">
+      <div ref={top} className="container-dd max-w-3xl scroll-mt-28">
         {/* Progress */}
         <nav aria-label="Scenarios" className="flex items-center gap-2">
           <ol className="flex flex-1 gap-1.5">
@@ -70,10 +70,10 @@ export default function Scenarios() {
         </nav>
 
         {sc ? (
-          <article key={sc.id} className="card mt-3 overflow-hidden animate-rise">
+          <article key={sc.id} className="card mt-3 overflow-hidden slide-next">
             {/* Story */}
-            <div className="bg-forest px-5 pb-6 pt-5 text-cream sm:px-8">
-              <p className="text-sm font-bold uppercase tracking-[.14em] text-gold">Scenario {at + 1} · {sc.title}</p>
+            <div className="deep px-5 pb-6 pt-5 text-cream sm:px-8">
+              <p className="eyebrow-light">Scenario {at + 1} · {sc.title}</p>
               <div className="mt-4 flex items-center gap-3">
                 <Avatar name={sc.who} />
                 <div>
@@ -81,10 +81,10 @@ export default function Scenarios() {
                   <p className="text-[15px] text-cream/75">{sc.scene}</p>
                 </div>
               </div>
-              <p className="mt-4 max-w-[30rem] rounded-2xl rounded-tl-md bg-cream px-4 py-3 font-semibold text-ink shadow">{sc.bubble}</p>
+              <p className="mt-4 max-w-[30rem] rounded-2xl rounded-tl-md bg-white/95 px-4 py-3 font-semibold text-ink shadow">{sc.bubble}</p>
             </div>
             <div className="p-5 sm:p-8">
-              <p className="font-serif text-[1.35rem] leading-snug text-ink sm:text-2xl">{sc.setup}</p>
+              <p className="lead text-lg sm:text-xl">{sc.setup}</p>
 
               <fieldset className="mt-6">
                 <legend className="text-lg font-extrabold">What do you do?</legend>
@@ -92,17 +92,17 @@ export default function Scenarios() {
                   {sc.options.map((o, k) => {
                     const isPick = pick === k
                     const revealed = pick !== undefined
-                    const style = !revealed ? 'bg-white/70 ring-beige hover:-translate-y-0.5 hover:ring-forest'
-                      : o.best ? 'bg-forest/10 ring-forest' : isPick ? 'bg-clay/10 ring-clay' : 'bg-white/50 ring-beige'
+                    const style = !revealed ? ''
+                      : o.best ? 'is-right' : isPick ? 'is-wrong' : 'is-dim'
                     return (
                       <button key={k} type="button" disabled={revealed} aria-pressed={isPick} onClick={() => choose(sc.id, k)}
-                        className={`flex gap-3 rounded-2xl p-4 text-left ring-2 transition disabled:cursor-default sm:p-5 ${style}`}>
-                        <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-extrabold ${revealed && o.best ? 'bg-forest text-cream' : revealed && isPick ? 'bg-clay text-cream' : 'bg-sand text-taupe'}`} aria-hidden="true">{String.fromCharCode(65 + k)}</span>
+                        className={`option ${revealed ? 'items-start' : ''} ${style}`}>
+                        <span className={`badge ${revealed && o.best ? 'badge-on' : revealed && isPick ? 'badge-clay' : ''}`} aria-hidden="true">{String.fromCharCode(65 + k)}</span>
                         <span className="min-w-0">
                           <span className="block font-bold">{o.label}</span>
                           {revealed && (
                             <span className="mt-2 block text-[15px] animate-rise">
-                              <span className={`mb-1 block text-[13px] font-extrabold uppercase tracking-wider ${o.best ? 'text-forest' : isPick ? 'text-clay' : 'text-taupe'}`}>
+                              <span className={`mb-1 block text-sm font-bold ${o.best ? 'text-forest' : isPick ? 'text-clay' : 'text-taupe'}`}>
                                 {isPick && o.best ? 'Your choice · the more informed move' : isPick ? 'Your choice · what happens' : o.best ? 'The more informed move' : 'What would happen'}
                               </span>
                               {o.outcome}
@@ -118,10 +118,10 @@ export default function Scenarios() {
               {pick !== undefined && (
                 <div className="mt-6 space-y-4 animate-rise" role="status">
                   {bestOpt && !sc.options[pick].best && (
-                    <p className="rounded-2xl bg-sand/70 p-4 text-[15px]"><strong className="text-forest">Why option {String.fromCharCode(65 + sc.options.indexOf(bestOpt))} is the more informed choice: </strong>{bestOpt.outcome}</p>
+                    <p className="tile-warm p-4 text-[15px]"><strong className="text-forest">Why option {String.fromCharCode(65 + sc.options.indexOf(bestOpt))} is the more informed choice: </strong>{bestOpt.outcome}</p>
                   )}
-                  <div className="rounded-2xl bg-forest-dark px-5 py-4 text-cream">
-                    <p className="text-sm font-bold uppercase tracking-[.14em] text-gold">Decoded</p>
+                  <div className="deep rounded-2xl px-5 py-4 text-cream">
+                    <p className="eyebrow-light">Decoded</p>
                     <p className="mt-1 text-lg">{sc.takeaway}</p>
                     {topic && <Link to={`/decode/${topic.slug}`} className="mt-1 inline-flex min-h-11 items-center font-bold text-cream underline underline-offset-4">Read: {topic.title} →</Link>}
                   </div>
@@ -130,7 +130,7 @@ export default function Scenarios() {
 
               <div className="mt-6 flex items-center justify-between gap-3">
                 <button type="button" className="btn-ghost" onClick={() => go(at - 1)} disabled={at === 0}>← Back</button>
-                <button type="button" className={pick !== undefined ? 'btn-primary' : 'btn-ghost ring-2 ring-beige'} onClick={() => go(at + 1)}>
+                <button type="button" className={pick !== undefined ? 'btn-primary' : 'btn-ghost'} onClick={() => go(at + 1)}>
                   {at === SCENARIOS.length - 1 ? 'See my results' : pick !== undefined ? 'Next story →' : 'Skip →'}
                 </button>
               </div>
@@ -138,9 +138,9 @@ export default function Scenarios() {
           </article>
         ) : (
           <div className="card mt-3 overflow-hidden text-center animate-rise">
-            <div className="bg-forest px-6 py-10 text-cream">
-              <p className="text-sm font-bold uppercase tracking-[.14em] text-gold">Your results</p>
-              <p className="mt-3 text-6xl font-extrabold">{best}<span className="text-cream/60">/{SCENARIOS.length}</span></p>
+            <div className="deep px-6 py-10 text-cream">
+              <p className="eyebrow-light">Your results</p>
+              <p className="mt-3 figure text-7xl">{best}<span className="text-cream/60">/{SCENARIOS.length}</span></p>
               <p className="mt-2 text-xl font-bold">more informed moves</p>
               <p className="mx-auto mt-3 max-w-md text-cream/80">{done < SCENARIOS.length ? `You answered ${done} of ${SCENARIOS.length}. Go back to finish the rest.` : best >= 5 ? 'You read situations like a pro. Share these stories with a friend who needs them.' : 'Every story is a chance to practise. The “Decoded” notes are the part worth remembering.'}</p>
             </div>

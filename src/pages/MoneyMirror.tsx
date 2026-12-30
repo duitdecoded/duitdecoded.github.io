@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Emblem, Mirror, Orbs } from '../features/mirror/art'
+import { Emblem, Mirror } from '../features/mirror/art'
 import { CARD_H, CARD_W, cardAlt, cardFileName, drawCard, mirrorUrl } from '../features/mirror/card'
 import { POINTS_PER_ANSWER, TOTAL_POINTS, noticed, resultOf } from '../features/mirror/engine'
 import { ORDER, PERSONALITIES } from '../features/mirror/personalities'
@@ -20,7 +20,7 @@ function Intro({ start }: { start: () => void }) {
         <p className="font-bold text-forest">The Money Mirror</p>
         <h1 className="mt-3 text-[3.4rem] sm:text-7xl lg:text-[5.6rem]">What does your money say about you?</h1>
         <p className="mt-4 max-w-lg text-lg font-medium sm:text-xl">Your spending habits might reveal more than you think.</p>
-        <button type="button" onClick={start} className="mm-btn mm-btn-main mt-7 w-full uppercase tracking-wide sm:w-auto">Discover my money personality</button>
+        <button type="button" onClick={start} className="btn-primary mt-7 w-full uppercase tracking-wide sm:w-auto">Discover my money personality</button>
         <ul className="mt-7 grid gap-x-6 gap-y-2 text-[15px] font-medium sm:grid-cols-2">
           {['Takes approximately 3 minutes.', 'No bank account connection required.', 'No financial information is shared publicly.', 'Results are educational and for entertainment.'].map(t => (
             <li key={t} className="flex gap-2.5"><svg viewBox="0 0 20 20" className="mt-0.5 h-5 w-5 shrink-0" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#1c6e47" /><path d="M6 10.4l2.7 2.7L14 7.6" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>{t}</li>
@@ -44,22 +44,22 @@ function Quiz({ step, back, answers, choose, goBack, goNext, quit }: {
         <Mirror className="w-11 shrink-0 sm:w-14"><div className="mm-reflection text-xl font-extrabold text-forest sm:text-2xl" style={{ filter: `blur(${((1 - done / TOTAL) * 7).toFixed(1)}px)` }}>?</div></Mirror>
         <div className="min-w-0 flex-1">
           <p className="flex flex-wrap justify-between gap-x-3 text-[15px] font-bold"><span className="text-forest">Question {step + 1} of {TOTAL}</span><span className="hidden text-taupe sm:inline">{q.tag}</span></p>
-          <div className="mm-track mt-2" role="progressbar" aria-label="Questions answered" aria-valuemin={0} aria-valuemax={TOTAL} aria-valuenow={done}><div className="mm-fill" style={{ width: `${(done / TOTAL) * 100}%` }} /></div>
+          <div className="track mt-2" role="progressbar" aria-label="Questions answered" aria-valuemin={0} aria-valuemax={TOTAL} aria-valuenow={done}><div className="fill" style={{ width: `${(done / TOTAL) * 100}%` }} /></div>
         </div>
       </div>
-      <div key={q.id} className={back ? 'mm-prev' : 'mm-next'}>
+      <div key={q.id} className={back ? 'slide-prev' : 'slide-next'}>
         <h1 id="mm-q" tabIndex={-1} className="mt-7 text-[2.1rem] focus:outline-none sm:text-5xl">{q.text}</h1>
         <ul className="mt-6 grid gap-3">
           {q.options.map((o, i) => (
-            <li key={o.label}><button type="button" className="mm-option" aria-pressed={answers[step] === i} onClick={() => choose(i)}>
-              <span className="mm-letter" aria-hidden="true">{answers[step] === i ? '✓' : 'ABCD'[i]}</span>{o.label}
+            <li key={o.label}><button type="button" className={`option mm-option min-h-17 ${answers[step] === i ? 'is-on' : ''}`} aria-pressed={answers[step] === i} onClick={() => choose(i)}>
+              <span className="badge" aria-hidden="true">{answers[step] === i ? '✓' : 'ABCD'[i]}</span>{o.label}
             </button></li>
           ))}
         </ul>
       </div>
       <div className="mt-6 flex flex-wrap items-center justify-between gap-2">
-        <button type="button" className="mm-btn mm-btn-glass" onClick={step ? goBack : quit}>← Back</button>
-        <button type="button" className="mm-btn mm-btn-main" disabled={answers[step] === undefined} onClick={goNext}>{step + 1 === TOTAL ? 'See my reflection' : 'Next →'}</button>
+        <button type="button" className="btn-secondary" onClick={step ? goBack : quit}>← Back</button>
+        <button type="button" className="btn-primary" disabled={answers[step] === undefined} onClick={goNext}>{step + 1 === TOTAL ? 'See my reflection' : 'Next →'}</button>
       </div>
       <p className="mt-4 text-balance text-center text-sm font-medium text-taupe">No right answers. Pick what you’d really do.</p>
     </section>
@@ -99,17 +99,17 @@ function ShareCard({ id, retake }: { id: PersonalityId; retake: () => void }) {
   return (
     <section className="glass grid items-center gap-7 p-5 sm:p-9 md:grid-cols-[minmax(0,20rem)_1fr] md:gap-10" aria-labelledby="mm-share">
       <div className="mx-auto w-full max-w-xs">
-        {card ? <img src={card.url} width={CARD_W} height={CARD_H} alt={cardAlt(id)} className="mm-clear h-auto w-full rounded-3xl shadow-[0_24px_50px_-24px_rgb(15_59_40/.55)]" />
-          : <div className="glass-inner grid place-items-center p-6 text-center font-semibold" style={{ aspectRatio: `${CARD_W} / ${CARD_H}` }} role="status">{failed ? 'Your browser couldn’t draw the card. A screenshot of your result works too.' : 'Making your card…'}</div>}
+        {card ? <img src={card.url} width={CARD_W} height={CARD_H} alt={cardAlt(id)} className="anim-clear h-auto w-full rounded-3xl shadow-[0_24px_50px_-24px_rgb(15_59_40/.55)]" />
+          : <div className="tile grid place-items-center p-6 text-center font-semibold" style={{ aspectRatio: `${CARD_W} / ${CARD_H}` }} role="status">{failed ? 'Your browser couldn’t draw the card. A screenshot of your result works too.' : 'Making your card…'}</div>}
       </div>
       <div>
         <h2 id="mm-share" className="text-5xl sm:text-6xl">Show your reflection</h2>
         <p className="mt-3 max-w-md font-medium">The card shows your personality and nothing else. Your answers and points stay on this page.</p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          {card && <a href={card.url} download={card.file.name} className="mm-btn mm-btn-main" onClick={() => setNote('Your image is downloading.')}>Download image</a>}
-          {canShare ? <button type="button" className="mm-btn mm-btn-glass" onClick={share}>{canImage ? 'Share image' : 'Share link'}</button>
-            : <button type="button" className="mm-btn mm-btn-glass" onClick={copy}>Copy text and link</button>}
-          <button type="button" className="mm-btn mm-btn-glass" onClick={retake}>Retake</button>
+          {card && <a href={card.url} download={card.file.name} className="btn-primary" onClick={() => setNote('Your image is downloading.')}>Download image</a>}
+          {canShare ? <button type="button" className="btn-secondary" onClick={share}>{canImage ? 'Share image' : 'Share link'}</button>
+            : <button type="button" className="btn-secondary" onClick={copy}>Copy text and link</button>}
+          <button type="button" className="btn-secondary" onClick={retake}>Retake</button>
         </div>
         <p className="mt-3 min-h-6 text-[15px] font-semibold text-forest" role="status">{note}</p>
         <p className="text-sm text-taupe">On a phone, you can also press and hold the picture to save it.</p>
@@ -136,14 +136,14 @@ function Results({ answers, retake }: { answers: number[]; retake: () => void })
   return (
     <div className="space-y-5 sm:space-y-6">
       <section className="glass grid items-center gap-7 p-6 sm:p-10 lg:grid-cols-[17rem_1fr] lg:gap-12 lg:p-12" aria-labelledby="mm-result">
-        <Mirror className="mx-auto w-44 sm:w-56 lg:w-full"><div className="mm-reflection mm-clear pt-[8%]"><Emblem id={r.primary} className="w-[66%]" /></div></Mirror>
+        <Mirror className="mx-auto w-44 sm:w-56 lg:w-full"><div className="mm-reflection anim-clear pt-[8%]"><Emblem id={r.primary} className="w-[66%]" /></div></Mirror>
         <div className="animate-rise" style={{ animationDelay: '.1s' }}>
           <p className="font-bold text-forest">Your money personality</p>
           <h1 id="mm-result" tabIndex={-1} className="mt-2 text-[3.6rem] focus:outline-none sm:text-7xl lg:text-8xl">{p.name}</h1>
           <p className="mt-3 text-lg font-semibold text-forest-dark sm:text-xl">{p.short}</p>
           <p className="mt-3 max-w-2xl font-medium">{p.intro}</p>
           {r.close.length > 0 && (
-            <p className="glass-inner mt-5 max-w-2xl p-4 font-medium"><strong className="text-forest-dark">You’re a bit of a mix.</strong> {r.tie ? `Your answers scored the same for more than one personality. ` : 'Your scores were very close. '}You also have habits from {others}. It’s normal to have a combination of money habits.</p>
+            <p className="tile mt-5 max-w-2xl p-4 font-medium"><strong className="text-forest-dark">You’re a bit of a mix.</strong> {r.tie ? `Your answers scored the same for more than one personality. ` : 'Your scores were very close. '}You also have habits from {others}. It’s normal to have a combination of money habits.</p>
           )}
         </div>
       </section>
@@ -151,7 +151,7 @@ function Results({ answers, retake }: { answers: number[]; retake: () => void })
       <div className="grid gap-5 sm:gap-6 lg:grid-cols-2">
         <section className="glass p-6 sm:p-8" aria-labelledby="mm-noticed">
           <h2 id="mm-noticed" className="text-4xl">What the mirror noticed</h2>
-          <ul className="mt-5 space-y-3">{noticed(answers, r.primary).map(n => <li key={n} className="glass-inner p-4 font-medium">{n}</li>)}</ul>
+          <ul className="mt-5 space-y-3">{noticed(answers, r.primary).map(n => <li key={n} className="tile p-4 font-medium">{n}</li>)}</ul>
         </section>
         <section className="glass p-6 sm:p-8" aria-labelledby="mm-mix">
           <h2 id="mm-mix" className="text-4xl">Your mix</h2>
@@ -159,7 +159,7 @@ function Results({ answers, retake }: { answers: number[]; retake: () => void })
             {ranked.map(id => (
               <div key={id}>
                 <div className="flex justify-between gap-3 font-bold"><dt>{PERSONALITIES[id].name}</dt><dd className="tabular-nums">{r.scores[id]} of {TOTAL_POINTS}</dd></div>
-                <dd className="mm-track mt-1.5" aria-hidden="true"><div className="mm-fill mm-grow" style={{ width: `${(r.scores[id] / TOTAL_POINTS) * 100}%`, opacity: id === r.primary ? 1 : 0.55 }} /></dd>
+                <dd className="track mt-1.5" aria-hidden="true"><div className="fill anim-grow" style={{ width: `${(r.scores[id] / TOTAL_POINTS) * 100}%`, opacity: id === r.primary ? 1 : 0.55 }} /></dd>
               </div>
             ))}
           </dl>
@@ -178,19 +178,19 @@ function Results({ answers, retake }: { answers: number[]; retake: () => void })
 
       <section className="glass p-6 sm:p-10" aria-labelledby="mm-try">
         <h2 id="mm-try" className="text-4xl sm:text-5xl">Try this next month</h2>
-        <ul className="mt-5 grid gap-3 md:grid-cols-3">{p.suggestions.map(t => <li key={t} className="glass-inner p-5 font-medium">{t}</li>)}</ul>
+        <ul className="mt-5 grid gap-3 md:grid-cols-3">{p.suggestions.map(t => <li key={t} className="tile p-5 font-medium">{t}</li>)}</ul>
       </section>
 
-      <section className="glass-dark grid gap-8 p-6 sm:p-10 lg:grid-cols-[1.5fr_1fr] lg:items-center" aria-labelledby="mm-goal">
+      <section className="deep rounded-[2rem] grid gap-8 p-6 sm:p-10 lg:grid-cols-[1.5fr_1fr] lg:items-center" aria-labelledby="mm-goal">
         <div>
-          <p className="font-bold text-gold">One goal for 2027</p>
+          <p className="font-bold text-gold-soft">One goal for 2027</p>
           <h2 id="mm-goal" className="mt-2 text-4xl sm:text-6xl">{p.goal.title}</h2>
           <p className="mt-3 max-w-xl font-medium">{p.goal.text}</p>
         </div>
         <div className="rounded-3xl bg-white/10 p-6 ring-1 ring-white/25">
           <h3>Your next step</h3>
           <p className="mt-1 font-medium">{p.next.text}</p>
-          <Link to={p.next.to} className="mm-btn mt-5 w-full bg-cream text-forest-dark hover:bg-gold">{p.next.label}</Link>
+          <Link to={p.next.to} className="btn-light mt-5 w-full">{p.next.label}</Link>
         </div>
       </section>
 
@@ -238,15 +238,14 @@ export default function MoneyMirror() {
   const restart = (to: 'intro' | 'quiz') => { clearTimeout(timer.current); started.current = true; setAnswers([]); setStep(0); setBack(false); setStage(to) }
 
   return (
-    <div className="mm -mb-20 pb-24 pt-6 sm:-mb-24 sm:pb-28 sm:pt-12">
-      <Orbs />
-      <div ref={top} className="container-dd scroll-mt-20">
+    <div className="pt-6 sm:pt-10">
+      <div ref={top} className="container-dd scroll-mt-24">
         {stage === 'intro' && <Intro start={() => restart('quiz')} />}
         {stage === 'quiz' && <Quiz step={step} back={back} answers={answers} choose={choose} goBack={goBack} goNext={advance} quit={() => restart('intro')} />}
         {stage === 'reveal' && (
           <section className="glass mx-auto grid max-w-3xl place-items-center gap-6 px-6 py-14 text-center" role="status">
-            <Mirror className="w-40"><div className="mm-reflection mm-clear text-7xl font-extrabold text-forest">?</div></Mirror>
-            <p className="mm-display text-5xl">Wiping the mirror…</p>
+            <Mirror className="w-40"><div className="mm-reflection anim-clear figure text-8xl text-forest">?</div></Mirror>
+            <p className="figure text-5xl">Wiping the mirror…</p>
           </section>
         )}
         {stage === 'result' && <Results answers={answers} retake={() => restart('quiz')} />}
