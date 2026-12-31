@@ -22,7 +22,7 @@ export default function Privacy() {
         </S>
         <S h="What we do collect (anonymously)">
           <ul className="list-disc space-y-1 pl-6">
-            <li>Basic usage events: pages and topics viewed, quiz started or completed (with the score), calculator used, scenario choices, poll votes and Instagram link clicks.</li>
+            <li>Basic usage events: pages and topics viewed, quiz started or completed (with the score), calculator or tool used, scenario choices, poll votes and Instagram link clicks.</li>
             <li>Your answers to the optional feedback form: yes/no answers, rating, suggested topic and an optional comment.</li>
             <li>A random ID stored in your browser, so we can count unique visitors without knowing who you are.</li>
             <li>Whether you arrived from Instagram, so we can measure the campaign.</li>
@@ -38,6 +38,7 @@ export default function Privacy() {
           <p><strong>Money Tools and Money Reality Check (not saved):</strong> the numbers you type are calculated on your device and kept only while the page is open. They are not saved, not sent to us and not sent to analytics.</p>
           <p><strong>My Money Dashboard, Goal Getter and Challenges (saved in this browser):</strong> your income, expenses, savings, goals, spending log and badges are kept in your browser’s local storage so they’re there when you come back. They are never sent to us or to analytics. They aren’t encrypted, so anyone who can use this browser could see them. We can’t recover them if you clear your browser or change device.</p>
           <p><strong>Money Mirror (not saved):</strong> your answers are scored in your browser and disappear when you leave or refresh the page. Your answers and your result are never sent to us. The share card is made on your device, shows only your personality, and goes nowhere unless you download or share it yourself.</p>
+          <p><strong>Scam Shield (not saved):</strong> messages, links, screenshots and checkup answers are checked inside your browser and disappear when you clear them, refresh or leave. They are never sent to us, to analytics or to any other company, and they never appear in the page address. We never open the links you check. For screenshots, your browser first downloads a free text reader (Tesseract, about 6 MB) from this website, then reads the picture on your device. Links to official websites and Google’s Safe Browsing page only open if you tap them, and anything you type there follows their own privacy policies.</p>
           <p><strong>Money Multiverse (saved in this browser):</strong> the choices you made for our fictional student and the endings you found.</p>
           <p>For all of these, only an anonymous “tool used” event is recorded, with no names, amounts or goals.</p>
           <p><strong>Quiz and story progress</strong> (which answers you picked) is saved in your browser so you can continue later. It is never linked to your name. Quiz scores and story choices are also counted anonymously, as listed above.</p>

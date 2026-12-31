@@ -48,7 +48,7 @@ export default function About() {
       </section>
       <section className="container-dd mt-12" aria-labelledby="how-h">
         <h2 id="how-h" className="text-4xl sm:text-5xl">What you can do here</h2>
-        <div className="mt-5 grid gap-4 md:grid-cols-3">
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {NAV_GROUPS.map(g => <div key={g.id} className="card p-6"><h3 className="text-2xl text-forest">{g.label}</h3><ul className="mt-2">{g.items.map(i => <li key={i.to}><Link className="link-arrow" to={i.to}>{i.label} →</Link></li>)}</ul></div>)}
         </div>
       </section>
@@ -67,6 +67,7 @@ export default function About() {
           <p className="mt-2 text-taupe">We can’t give personal advice. These organisations can help, and they’re independent of us.</p>
           <ul className="mt-4 space-y-4">
             {HELP.map(([h, t, url]) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer" className="link-arrow">{h} ↗</a><p className="text-[15px]">{t}</p></li>)}
+            <li><Link to="/scam-shield/help" className="link-arrow">Our step-by-step scam guide →</Link><p className="text-[15px]">What to do first if you paid, clicked or shared something.</p></li>
             <li><p className="font-bold">Your university’s counselling service</p><p className="text-[15px]">Money stress is a good enough reason to talk to someone.</p></li>
           </ul>
         </div>

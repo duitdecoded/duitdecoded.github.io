@@ -62,6 +62,7 @@ function ScamGame({ p, set }: { p: Progress; set: Set }) {
         )
       })}
       {answered === SCAM_CASES.length && <p className="rounded-2xl deep p-4 text-cream" role="status"><strong className="text-gold-soft">{right} of {SCAM_CASES.length}.</strong> Think you’ve been scammed in real life? Contact your bank and call the National Scam Response Centre on 997 as soon as you can. <a className="font-bold underline" href="https://www.malaysia.gov.my/en/topics/hotline-nsrc-997" target="_blank" rel="noopener noreferrer">Official info ↗</a></p>}
+      {answered === SCAM_CASES.length && <Link to="/scam-shield" className="link-arrow">Got a real message? Check it with Scam Shield →</Link>}
     </div>
   )
 }

@@ -114,6 +114,15 @@ To measure Instagram referrals reliably, add `?utm_source=instagram` to the link
 
 Adding a page? Add it to `src/data/seo.ts` and `public/sitemap.xml`. `npm test` fails if either is missing.
 
+## Scam Shield (`/scam-shield`)
+
+- **Message rules:** `src/features/shield/message.ts`. Written rules in English and Malay, not AI. Add a rule, then add an example to `tests/shield.test.ts`.
+- **Link rules and the list of real brand addresses:** `src/features/shield/link.ts`
+- **Alerts:** `src/features/shield/alerts.ts` (steps for adding one are at the top of the file)
+- **Hotlines and emergency steps:** `src/features/shield/sources.ts`. Re-check these often and update `shieldCheckedOn` in `src/config.ts`.
+- **Screenshot reader:** Tesseract, served from this site. `scripts/copy-ocr.mjs` copies it into `public/ocr` before every build.
+- **Privacy:** nothing a visitor checks is saved or sent. No API keys and no paid services are used.
+
 ## Deploy
 
 **GitHub Pages (current live site)**

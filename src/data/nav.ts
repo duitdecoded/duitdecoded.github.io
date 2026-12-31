@@ -1,5 +1,5 @@
 /** Site navigation. Also used by the homepage, search, scripts/pages-routes.mjs and tests. */
-export interface NavItem { to: string; label: string; blurb: string; icon: string; isNew?: boolean; keywords: string }
+export interface NavItem { to: string; label: string; blurb: string; icon: string; isNew?: boolean; /** highlight only on this exact page */ end?: boolean; keywords: string }
 export interface NavGroup { id: string; label: string; items: NavItem[] }
 
 export const NAV_GROUPS: NavGroup[] = [
@@ -19,6 +19,15 @@ export const NAV_GROUPS: NavGroup[] = [
     { to: '/challenges', label: 'Challenges', blurb: 'Weekly challenges, scam spotting and badges', icon: 'challenges', isNew: true, keywords: 'badges no spend rm50' },
     { to: '/quiz', label: 'Money IQ', blurb: '19 questions, each with the “why”', icon: 'quiz', keywords: 'quiz test questions financial literacy' },
     { to: '/scenarios', label: 'What Would You Do?', blurb: 'Six quick student dilemmas', icon: 'scenarios', keywords: 'stories choices' },
+  ] },
+  { id: 'protect', label: 'Protect', items: [
+    { to: '/scam-shield', label: 'Scam Shield', blurb: 'Pause. Check. Protect.', icon: 'scam-shield', isNew: true, end: true, keywords: 'scam fraud penipuan phishing protect safety cyber security suspicious' },
+    { to: '/scam-shield/message', label: 'Check a Message', blurb: 'Paste a suspicious SMS, chat or email', icon: 'shield-message', keywords: 'sms whatsapp telegram email otp tac suspicious scanner' },
+    { to: '/scam-shield/screenshot', label: 'Check a Screenshot', blurb: 'Read on your device, never uploaded', icon: 'shield-screenshot', keywords: 'image photo ocr upload picture' },
+    { to: '/scam-shield/link', label: 'Check a Link', blurb: 'See who really owns a web address', icon: 'shield-link', keywords: 'url website phishing fake short bit.ly' },
+    { to: '/scam-shield/help', label: 'I’ve Been Scammed', blurb: 'Who to call and what to do first', icon: 'shield-help', keywords: 'scammed emergency help 997 nsrc bank hotline hacked transferred money otp shared' },
+    { to: '/scam-shield/alerts', label: 'Malaysian Scam Alerts', blurb: 'Official warnings in plain words', icon: 'shield-alerts', keywords: 'news mycert pdrm bnm warning latest bantuan deepfake qr mule' },
+    { to: '/scam-shield/checkup', label: 'Cyber Hygiene Check', blurb: 'Eight questions and your own checklist', icon: 'shield-checkup', keywords: 'password two factor 2fa privacy digital safety quiz' },
   ] },
 ]
 

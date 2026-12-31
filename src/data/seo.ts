@@ -33,6 +33,34 @@ export const SEO: Record<string, Seo> = {
     title: 'What Would You Do? Student Money Stories | Duit Decoded',
     description: 'Step into real-life student money situations, from concert tickets to suspicious job offers. Make a choice, see what happens and learn the smarter move.',
   },
+  '/scam-shield': {
+    title: 'Scam Shield: Check for Scams in Malaysia | Duit Decoded',
+    description: 'Not sure if it’s a scam? Check a suspicious message, screenshot or link for free, see official Malaysian scam alerts and find out who to call.',
+  },
+  '/scam-shield/message': {
+    title: 'Scam Message Checker (SMS, WhatsApp) | Duit Decoded',
+    description: 'Paste a suspicious SMS, WhatsApp, Telegram or email and see the warning signs in seconds. Works in English and Malay, privately on your own device.',
+  },
+  '/scam-shield/screenshot': {
+    title: 'Check a Scam Screenshot Privately | Duit Decoded',
+    description: 'Check a screenshot of a chat, email, advert or job offer for scam warning signs. The text is read inside your browser and the picture is never uploaded.',
+  },
+  '/scam-shield/link': {
+    title: 'Suspicious Link Checker for Malaysia | Duit Decoded',
+    description: 'Paste a suspicious link to see who really owns it. Spots fake bank and government addresses, misspellings and short links, without opening them.',
+  },
+  '/scam-shield/help': {
+    title: 'I’ve Been Scammed in Malaysia: What Now? | Duit Decoded',
+    description: 'Transferred money, shared an OTP or clicked a bad link? Clear steps, bank scam hotlines and the 997 National Scam Response Centre in one place.',
+  },
+  '/scam-shield/alerts': {
+    title: 'Latest Malaysian Scam Alerts Explained | Duit Decoded',
+    description: 'Scam alerts from MyCERT, PDRM, Bank Negara Malaysia and the Securities Commission in plain words, with dates, what to do and official links.',
+  },
+  '/scam-shield/checkup': {
+    title: 'Cyber Hygiene Check for Students | Duit Decoded',
+    description: 'Eight quick questions on passwords, app permissions, links and payments. Get your digital safety profile and a simple checklist. Nothing is saved.',
+  },
   '/reality-check': {
     title: 'Money Reality Check: Can You Afford It? | Duit Decoded',
     description: 'Thinking of buying a phone or concert ticket? See what is left of your monthly allowance, what instalments really cost and whether saving first fits better.',

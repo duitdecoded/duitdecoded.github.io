@@ -4,6 +4,20 @@ import type { TopicSlug } from '../data/topics'
 export function TopicIcon({ slug, className = 'h-14 w-14' }: { slug: TopicSlug | string; className?: string }) {
   const g = '#1C6E47', d = '#0F3B28', c = '#F6F0E2', gold = '#DDB066', clay = '#A9572F', b = '#D4C4A3'
   const art: Record<string, React.ReactNode> = {
+    'scam-shield': <>
+      <path d="M32 6l22 8v16c0 14-9 23-22 28C19 53 10 44 10 30V14z" fill={g} stroke={gold} strokeWidth="3" strokeLinejoin="round" /><path d="M22 31l7 7 14-15" fill="none" stroke={c} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" /></>,
+    'shield-message': <>
+      <path d="M8 12h48v32H28L16 55V44H8z" fill={g} /><path d="M17 23h30M17 32h18" stroke={c} strokeWidth="4" strokeLinecap="round" /><circle cx="50" cy="46" r="9" fill={clay} /><path d="M50 41v5" stroke={c} strokeWidth="3" strokeLinecap="round" /><circle cx="50" cy="50" r="1.7" fill={c} /></>,
+    'shield-screenshot': <>
+      <rect x="16" y="6" width="32" height="52" rx="7" fill={d} /><rect x="20" y="13" width="24" height="36" rx="3" fill={c} /><path d="M25 21h14M25 28h9" stroke={b} strokeWidth="3.5" strokeLinecap="round" /><path d="M10 38h44" stroke={gold} strokeWidth="4" strokeLinecap="round" /></>,
+    'shield-link': <>
+      <path d="M28 36l8-8M24 28l-7 7a9 9 0 0 0 13 13l6-6M40 36l7-7a9 9 0 0 0-13-13l-6 6" fill="none" stroke={g} strokeWidth="5.5" strokeLinecap="round" /><circle cx="50" cy="50" r="8" fill={gold} /><path d="M47 50h6" stroke={d} strokeWidth="3" strokeLinecap="round" /></>,
+    'shield-help': <>
+      <circle cx="32" cy="32" r="24" fill={c} stroke={d} strokeWidth="3" /><path d="M23 19c-4 3-2 11 5 18s15 9 18 5l-6-7-5 2c-3-2-5-4-7-7l2-5z" fill={clay} /></>,
+    'shield-alerts': <>
+      <path d="M16 44c4-4 4-9 4-15a12 12 0 0 1 24 0c0 6 0 11 4 15z" fill={gold} /><path d="M26 49a6 6 0 0 0 12 0z" fill={d} /><path d="M10 26c0-6 3-11 7-14M54 26c0-6-3-11-7-14" fill="none" stroke={g} strokeWidth="4" strokeLinecap="round" /></>,
+    'shield-checkup': <>
+      <rect x="13" y="12" width="38" height="46" rx="7" fill={g} /><rect x="23" y="7" width="18" height="10" rx="4" fill={gold} /><path d="M20 28l3 3 5-6M20 43l3 3 5-6" fill="none" stroke={c} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" /><path d="M34 29h10M34 44h10" stroke={c} strokeWidth="3.5" strokeLinecap="round" /></>,
     'epf-i-simpan': <>
       <rect x="14" y="22" width="36" height="34" rx="9" fill={c} stroke={d} strokeWidth="3" />
       <rect x="18" y="16" width="28" height="8" rx="4" fill={d} />
