@@ -183,3 +183,22 @@ test('message: "your bank details" is not a sender naming a bank, but posing as 
     assert.ok(ids(s).includes('bank'), `${s}: ${ids(s)}`)
   assert.equal(checkMessage('CONGRATULATIONS! You have won RM500! Claim your reward NOW. Click here and verify your bank details.').level, 'high')
 })
+
+test('message: warning signs survive line breaks from a screenshot', () => {
+  const wrap = (t: string, n: number) => { let w = 0; return t.split(' ').map(x => { w += x.length + 1; if (w > n) { w = x.length + 1; return `\n${x}` } return x }).join(' ').replace(/ \n/g, '\n') }
+  const rank = { none: 0, verify: 1, suspicious: 2, high: 3 }
+  for (const x of EXAMPLES) for (const n of [18, 24, 32, 45]) {
+    const one = checkMessage(x.text), many = checkMessage(wrap(x.text, n))
+    assert.ok(rank[many.level] >= rank[one.level], `${x.id} at ${n}: ${one.level} became ${many.level}`)
+  }
+  assert.equal(checkMessage('You\nhave won RM500! verify your\nbank details').level, 'high')
+  assert.ok(ids('Reply with the\nTAC now').includes('otp'))
+  for (const t of ['Weh jom makan mamak malam ni,\npukul 9 ok tak?', 'Your OTP is 482913.\nDo not share this code\nwith anyone.', 'Ma dah sampai rumah.\nNanti call ya'])
+    assert.ok(rank[checkMessage(t).level] <= rank[checkMessage(t.replace(/\n/g, ' ')).level], t)
+})
+
+test('message: a real code SMS wrapped over two lines is not called a scam', () => {
+  for (const t of ['Your OTP is 482913. Do not\nshare your OTP with anyone.', 'Your OTP is 482913. Never\ngive your TAC to anyone', 'Jangan\nberikan kod TAC anda kepada sesiapa'])
+    assert.ok(!['high', 'suspicious'].includes(checkMessage(t).level), `${t}: ${ids(t)}`)
+  assert.equal(checkMessage('Do not tell others\nSend me your OTP now').level, 'high')
+})

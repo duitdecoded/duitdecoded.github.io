@@ -73,11 +73,16 @@ export function messageProblem(text: string): string {
 
 export function checkMessage(raw: string): MessageResult {
   const text = raw.normalize('NFKC').replace(/[\u200B-\u200F\u2060\uFEFF\u00AD]/g, '').replace(/[ \t]+/g, ' ')
-  const asked = text.split(/(?<=[.!?\n])\s*/).filter(s => !WARNING.test(s)).join('\n')
+  // Text read from a screenshot breaks lines mid-sentence, so rules also see it with single line breaks joined
+  const flat = text.replace(/[ \t]*\r?\n[ \t]*(?=\S)/g, (br, at: number) => (text[at - 1] === '\n' || /\n.*\n/s.test(br) ? br : ' '))
+  const asked = (t: string) => t.split(/(?<=[.!?\n])\s*/).filter(s => !WARNING.test(s)).join('\n')
+  // A genuine "do not / share your OTP" split over two lines must stay a warning, not become a request
+  const split = WARNING.test(flat) && !text.split('\n').some(l => WARNING.test(l))
   const signs: Sign[] = []
   for (const r of RULES) {
-    const m = (r.id === 'otp' || r.id === 'secret' ? asked : text).match(r.test)
-    if (m && (!r.and || r.and.test(text))) signs.push({ id: r.id, weight: r.weight, title: r.title, why: r.why, found: clip(mask(m[0])) })
+    const own = r.id === 'otp' || r.id === 'secret'
+    const m = (own ? asked(split ? flat : text) : text).match(r.test) ?? (own ? asked(flat) : flat).match(r.test)
+    if (m && (!r.and || r.and.test(flat))) signs.push({ id: r.id, weight: r.weight, title: r.title, why: r.why, found: clip(mask(m[0])) })
   }
   const has = (id: string) => signs.some(s => s.id === id)
   const drop = (id: string) => { const i = signs.findIndex(s => s.id === id); if (i >= 0) signs.splice(i, 1) }
@@ -95,7 +100,7 @@ export function checkMessage(raw: string): MessageResult {
   const letters = text.match(/\p{L}/gu) ?? []
   const other = letters.filter(c => !/\p{Script=Latin}/u.test(c)).length
   if (letters.length && other / letters.length > 0.3) notes.push('Our rules only understand English and Malay. Much of this message is in another script, so we may have missed warning signs.')
-  if (new RegExp(`${CODE}[^.!?\\n]{0,25}\\d{4,8}|\\b\\d{4,8}\\b[^.!?\\n]{0,30}${CODE}`, 'i').test(text)) notes.push('This message seems to contain a one-time code. Never pass it to anyone, even someone who says they’re from your bank. If you didn’t ask for it, contact your bank.')
+  if (new RegExp(`${CODE}[^.!?\\n]{0,25}\\d{4,8}|\\b\\d{4,8}\\b[^.!?\\n]{0,30}${CODE}`, 'i').test(flat)) notes.push('This message seems to contain a one-time code. Never pass it to anyone, even someone who says they’re from your bank. If you didn’t ask for it, contact your bank.')
 
   let level = levelFor(signs)
   if (level === 'none' && notes.length) level = 'verify'
