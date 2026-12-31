@@ -18,7 +18,7 @@ const SITUATIONS = [
   { say: '“My allowance is gone by week three.”', to: '/dashboard', go: 'See where it goes', icon: 'dashboard' },
   { say: '“Should I buy this?”', to: '/reality-check', go: 'Run a Reality Check', icon: 'reality-check' },
   { say: '“I’m saving for something big.”', to: '/goals', go: 'Plan the goal', icon: 'goals' },
-  { say: '“This message looks a bit off…”', to: '/challenges#spot-the-scam', go: 'Practise spotting scams', icon: 'internship-scams' },
+  { say: '“This message looks a bit off…”', to: '/scam-shield', go: 'Check it with Scam Shield', icon: 'scam-shield' },
   { say: '“What does BNPL even mean?”', to: '/glossary?q=BNPL', go: 'Decode the word', icon: 'glossary' },
   { say: '“I’m bored. Entertain me.”', to: '/multiverse', go: 'Play Money Multiverse', icon: 'multiverse' },
 ]
@@ -66,6 +66,19 @@ export default function Home() {
           <div className="min-w-0 flex-1"><SearchBox id="home-search" label="Search Duit Decoded" placeholder="Or search" value={q} onChange={setQ} /></div>
           <button className="btn-primary">Search</button>
         </form>
+      </section>
+
+      {/* Scam Shield */}
+      <section className="container-dd mt-10 sm:mt-14" aria-labelledby="ss-h">
+        <div className="deep grid items-center gap-6 rounded-[2rem] p-6 sm:p-10 md:grid-cols-[auto_1fr_auto] md:gap-9">
+          <TopicIcon slug="scam-shield" className="h-20 w-20 md:h-32 md:w-32" />
+          <div>
+            <h2 id="ss-h" className="text-5xl sm:text-7xl">Scam Shield</h2>
+            <p className="mt-1 lead text-xl text-gold-soft">Pause. Check. Protect.</p>
+            <p className="mt-2 max-w-md text-lg text-cream/80">Check a message, screenshot or link before you click, pay or share.</p>
+          </div>
+          <div className="grid gap-2.5 md:w-60"><Link to="/scam-shield" className="btn-light">Check something now</Link><Link to="/scam-shield/help" className="btn-line">I’ve been scammed</Link></div>
+        </div>
       </section>
 
       {/* Money Mirror */}

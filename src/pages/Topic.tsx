@@ -56,6 +56,9 @@ function ShortBody({ t }: { t: ShortGuide }) {
   )
 }
 
+/** Guides that link to Scam Shield */
+const SCAM_TOPICS: string[] = ['internship-scams', 'marketplace-rights', 'e-wallets', 'scholarships-and-aid', 'renting-first-room', 'concert-instalments']
+
 export default function Topic() {
   const { slug } = useParams()
   const t = topicBySlug(slug)
@@ -139,6 +142,7 @@ export default function Topic() {
             <p className="mt-2 text-[15px] text-taupe">{t.tool.blurb}</p>
             <Link to={t.tool.to} className="btn-primary mt-4 w-full">Open the tool</Link>
           </div>
+          {SCAM_TOPICS.includes(t.slug) && <Link to="/scam-shield" className="card card-link flex items-center gap-4 p-5"><TopicIcon slug="scam-shield" className="h-12 w-12 shrink-0" /><span><span className="block text-sm font-semibold text-taupe">Got a suspicious message?</span><span className="font-bold text-forest">Check it with Scam Shield →</span></span></Link>}
           {challenge && <Link to={`/challenges#${challenge.id}`} className="card card-link flex items-center gap-4 p-5 "><TopicIcon slug={challenge.id} className="h-12 w-12 shrink-0" /><span><span className="block text-sm font-semibold text-taupe">Try the challenge</span><span className="font-bold text-forest">{challenge.title} →</span></span></Link>}
           <div className="card p-6">
             <p className="eyebrow">Test yourself</p>

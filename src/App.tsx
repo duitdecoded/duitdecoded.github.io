@@ -18,6 +18,13 @@ const Challenges = lazy(() => import('./pages/Challenges'))
 const Multiverse = lazy(() => import('./pages/Multiverse'))
 const MoneyMirror = lazy(() => import('./pages/MoneyMirror'))
 const Search = lazy(() => import('./pages/Search'))
+const ShieldHome = lazy(() => import('./pages/shield/ShieldHome'))
+const ShieldMessage = lazy(() => import('./pages/shield/Message'))
+const ShieldScreenshot = lazy(() => import('./pages/shield/Screenshot'))
+const ShieldLinkCheck = lazy(() => import('./pages/shield/LinkCheck'))
+const ShieldHelp = lazy(() => import('./pages/shield/Help'))
+const ShieldAlerts = lazy(() => import('./pages/shield/Alerts'))
+const ShieldCheckup = lazy(() => import('./pages/shield/Checkup'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 const Loading = () => (
@@ -45,6 +52,13 @@ export default function App() {
         <Route path="challenges" element={<Suspense fallback={<Loading />}><Challenges /></Suspense>} />
         <Route path="multiverse" element={<Suspense fallback={<Loading />}><Multiverse /></Suspense>} />
         <Route path="money-mirror" element={<Suspense fallback={<Loading />}><MoneyMirror /></Suspense>} />
+        <Route path="scam-shield" element={<Suspense fallback={<Loading />}><ShieldHome /></Suspense>} />
+        <Route path="scam-shield/message" element={<Suspense fallback={<Loading />}><ShieldMessage /></Suspense>} />
+        <Route path="scam-shield/screenshot" element={<Suspense fallback={<Loading />}><ShieldScreenshot /></Suspense>} />
+        <Route path="scam-shield/link" element={<Suspense fallback={<Loading />}><ShieldLinkCheck /></Suspense>} />
+        <Route path="scam-shield/help" element={<Suspense fallback={<Loading />}><ShieldHelp /></Suspense>} />
+        <Route path="scam-shield/alerts" element={<Suspense fallback={<Loading />}><ShieldAlerts /></Suspense>} />
+        <Route path="scam-shield/checkup" element={<Suspense fallback={<Loading />}><ShieldCheckup /></Suspense>} />
         <Route path="search" element={<Suspense fallback={<Loading />}><Search /></Suspense>} />
         <Route path="*" element={<Suspense fallback={<Loading />}><NotFound /></Suspense>} />
       </Route>

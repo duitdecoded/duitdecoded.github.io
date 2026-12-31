@@ -57,9 +57,9 @@ function Group({ g, pathname }: { g: NavGroup; pathname: string }) {
         {g.label}<svg width="12" height="12" viewBox="0 0 12 12" className={`transition ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M2 4l4 4 4-4" /></svg>
       </button>
       {open && (
-        <ul id={`menu-${g.id}`} className="menu animate-rise absolute left-0 top-14 w-96 p-2">
+        <ul id={`menu-${g.id}`} className={`menu animate-rise absolute top-14 max-h-[calc(100dvh-6rem)] w-96 overflow-y-auto p-2 ${g.id === 'protect' ? 'right-0' : 'left-0'}`}>
           {g.items.map(i => (
-            <li key={i.to}><NavLink to={i.to} onClick={() => setOpenOn(null)} className={({ isActive }) => `flex items-center gap-3 rounded-2xl p-3 transition hover:bg-sand/70 ${isActive ? 'tile-green' : ''}`}>
+            <li key={i.to}><NavLink to={i.to} end={i.end} onClick={() => setOpenOn(null)} className={({ isActive }) => `flex items-center gap-3 rounded-2xl p-3 transition hover:bg-sand/70 ${isActive || location.pathname.replace(/\/+$/, '') === i.to ? 'tile-green' : ''}`}>
               <TopicIcon slug={i.icon} className="h-10 w-10 shrink-0" />
               <span className="min-w-0"><span className="flex items-center gap-2 font-bold leading-tight">{i.label}{i.isNew && <NewTag />}</span><span className="mt-0.5 block text-sm leading-snug text-taupe">{i.blurb}</span></span>
             </NavLink></li>
@@ -112,12 +112,12 @@ export function Layout() {
         </nav>
         {open && (
           <div id="mobile-menu" className="menu animate-rise mx-auto mt-2 max-h-[calc(100dvh-6.5rem)] max-w-6xl overflow-y-auto lg:hidden">
-            <div className="grid gap-5 p-4 sm:grid-cols-3 sm:p-6">
+            <div className="grid gap-5 p-4 sm:grid-cols-2 sm:p-6">
               {NAV_GROUPS.map(g => (
                 <section key={g.id} aria-labelledby={`m-${g.id}`}>
                   <h2 id={`m-${g.id}`} className="eyebrow px-2">{g.label}</h2>
                   <ul className="mt-1">
-                    {g.items.map(i => <li key={i.to}><NavLink to={i.to} onClick={() => setOpenOn(null)} className={({ isActive }) => `flex min-h-12 items-center gap-3 rounded-2xl px-2 text-[17px] font-bold leading-tight ${isActive ? 'tile-green' : 'text-ink hover:bg-sand/70'}`}><TopicIcon slug={i.icon} className="h-8 w-8 shrink-0" /><span>{i.label}</span>{i.isNew && <NewTag />}</NavLink></li>)}
+                    {g.items.map(i => <li key={i.to}><NavLink to={i.to} end={i.end} onClick={() => setOpenOn(null)} className={({ isActive }) => `flex min-h-12 items-center gap-3 rounded-2xl px-2 text-[17px] font-bold leading-tight ${isActive || location.pathname.replace(/\/+$/, '') === i.to ? 'tile-green' : 'text-ink hover:bg-sand/70'}`}><TopicIcon slug={i.icon} className="h-8 w-8 shrink-0" /><span>{i.label}</span>{i.isNew && <NewTag />}</NavLink></li>)}
                   </ul>
                 </section>
               ))}
@@ -133,7 +133,7 @@ export function Layout() {
       <main id="main" ref={main} className="flex-1"><Outlet /></main>
 
       <footer className="deep mt-20 rounded-t-[2.25rem] sm:mt-24 sm:rounded-t-[3rem]">
-        <div className="container-dd grid grid-cols-2 gap-x-6 gap-y-9 py-12 sm:py-14 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr]">
+        <div className="container-dd grid grid-cols-2 gap-x-6 gap-y-9 py-12 sm:py-14 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr_1fr]">
           <div className="col-span-full lg:col-span-1">
             <Wordmark light />
             <p className="mt-2 lead text-lg text-gold-soft">{SITE.tagline}</p>
@@ -143,16 +143,16 @@ export function Layout() {
           {NAV_GROUPS.map(g => (
             <div key={g.id}>
               <h2 className="eyebrow-light">{g.label}</h2>
-              <ul className="mt-2">{g.items.map(i => <li key={i.to}><Link className="inline-flex min-h-11 items-center text-cream/85 hover:text-cream hover:underline" to={i.to}>{i.label}</Link></li>)}</ul>
+              <ul className="mt-2">{g.items.map(i => <li key={i.to}><Link className="inline-flex min-h-11 items-center py-1.5 leading-snug text-cream/85 hover:text-cream hover:underline" to={i.to}>{i.label}</Link></li>)}</ul>
             </div>
           ))}
           <div>
             <h2 className="eyebrow-light">More</h2>
             <ul className="mt-2">
-              <li><Link className="inline-flex min-h-11 items-center text-cream/85 hover:text-cream hover:underline" to="/about">About</Link></li>
-              <li><Link className="inline-flex min-h-11 items-center text-cream/85 hover:text-cream hover:underline" to="/about#help">Where to get help</Link></li>
-              <li><Link className="inline-flex min-h-11 items-center text-cream/85 hover:text-cream hover:underline" to="/privacy">Privacy notice</Link></li>
-              <li><Link className="inline-flex min-h-11 items-center text-cream/85 hover:text-cream hover:underline" to="/about#disclaimer">Educational disclaimer</Link></li>
+              <li><Link className="inline-flex min-h-11 items-center py-1.5 leading-snug text-cream/85 hover:text-cream hover:underline" to="/about">About</Link></li>
+              <li><Link className="inline-flex min-h-11 items-center py-1.5 leading-snug text-cream/85 hover:text-cream hover:underline" to="/about#help">Where to get help</Link></li>
+              <li><Link className="inline-flex min-h-11 items-center py-1.5 leading-snug text-cream/85 hover:text-cream hover:underline" to="/privacy">Privacy notice</Link></li>
+              <li><Link className="inline-flex min-h-11 items-center py-1.5 leading-snug text-cream/85 hover:text-cream hover:underline" to="/about#disclaimer">Educational disclaimer</Link></li>
             </ul>
           </div>
         </div>
