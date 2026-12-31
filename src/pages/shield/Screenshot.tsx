@@ -25,6 +25,7 @@ export default function Screenshot() {
   const [busy, setBusy] = useState<{ stage: Stage; percent: number } | null>(null)
   const [error, setError] = useState('')
   const [text, setText] = useState<string | null>(null)
+  const [edited, setEdited] = useState(false)
   const [result, setResult] = useState<Result | null>(null)
   const [over, setOver] = useState(false)
   const stop = useRef<AbortController | null>(null), input = useRef<HTMLInputElement>(null)
@@ -32,12 +33,13 @@ export default function Screenshot() {
   useEffect(() => () => stop.current?.abort(), [])
   useEffect(() => () => { if (file) URL.revokeObjectURL(file.url) }, [file])
 
-  const analyse = (t: string) => {
+  const analyse = (t: string, unsure = false) => {
+    setEdited(false)
     const p = messageProblem(t)
     if (p) { setResult(null); setError(p); return }
-    try { setResult(checkMessage(t)); setError('') } catch { setResult(null); setError('Something went wrong and this text was not checked. Please try again.') }
+    try { setResult(checkMessage(t, unsure)); setError('') } catch { setResult(null); setError('Something went wrong and this text was not checked. Please try again.') }
   }
-  const reset = () => { stop.current?.abort(); setFile(null); setBusy(null); setError(''); setText(null); setResult(null); if (input.current) input.current.value = '' }
+  const reset = () => { stop.current?.abort(); setFile(null); setBusy(null); setError(''); setText(null); setEdited(false); setResult(null); if (input.current) input.current.value = '' }
   const choose = async (f?: File) => {
     if (!f) return
     reset()
@@ -47,9 +49,9 @@ export default function Screenshot() {
     setFile({ name: f.name, url: URL.createObjectURL(f) }); setBusy({ stage: 'opening', percent: 0 })
     trackOnce('shield-screenshot', 'calculator_interaction', { tool: 'scam-shield-screenshot' })
     try {
-      const t = await readImage(f, (stage, percent) => { if (!ctl.signal.aborted) setBusy({ stage, percent }) }, ctl.signal)
+      const { text: t, unsure } = await readImage(f, (stage, percent) => { if (!ctl.signal.aborted) setBusy({ stage, percent }) }, ctl.signal)
       if (ctl.signal.aborted) return
-      setText(t); analyse(t)
+      setText(t); analyse(t, unsure)
     } catch (e) {
       if (ctl.signal.aborted) return
       const kind = e instanceof OcrError ? e.kind : 'image'
@@ -85,13 +87,14 @@ export default function Screenshot() {
               <div className="track mt-3 h-2.5" aria-hidden="true"><div className="fill h-full" style={{ width: `${Math.max(4, busy.percent)}%` }} /></div>
             </div>
           )}
-          {error && <div role="alert" className="tile-clay mt-4 p-4"><p className="font-semibold">{error}</p></div>}
+          {error && <div role="alert" className="tile-clay mt-4 p-4"><p className="font-semibold">{error}</p>{file && text === null && <p className="mt-1 text-[15px]">This picture was <strong>not checked</strong>. That doesn’t mean it’s safe.</p>}</div>}
           {text !== null && (
             <div className="mt-5">
               <label htmlFor="ocr" className="field-label">Text we read from the picture</label>
-              <textarea id="ocr" className="field min-h-40 resize-y text-[15px]" value={text} spellCheck={false} autoComplete="off" onChange={e => setText(e.target.value)} />
-              <p className="mt-1.5 text-sm text-taupe">It can misread letters, especially in links. Fix any mistakes, then check again.</p>
-              <button type="button" className="btn-secondary mt-3" onClick={() => analyse(text)}>Check the corrected text</button>
+              <textarea id="ocr" className="field min-h-40 resize-y text-[15px]" value={text} spellCheck={false} autoComplete="off" onChange={e => { setText(e.target.value); setEdited(true) }} />
+              <p className="mt-1.5 text-sm text-taupe">Our result is based on this text. Compare it with your screenshot, especially links, and fix any mistakes.</p>
+              {edited && result && <p className="mt-2 text-sm font-semibold text-clay" role="status">You changed the text. Check it again to update the result.</p>}
+              <button type="button" className={`${edited ? 'btn-primary' : 'btn-secondary'} mt-3`} onClick={() => analyse(text)}>Check the corrected text</button>
             </div>
           )}
           <div className="mt-5 space-y-3 border-t border-beige/60 pt-4">
@@ -103,7 +106,7 @@ export default function Screenshot() {
           {result ? <MessageResult r={result} /> : (
             <>
               <h2 className="text-3xl">How it works</h2>
-              <ol className="mt-3 space-y-3">{['Take a screenshot and crop out private details.', 'Your browser reads the words. Nothing is uploaded.', 'We check those words with the same rules as the message checker.'].map((t, i) => <li key={t} className="flex gap-3"><span className="badge h-8 w-8" aria-hidden="true">{i + 1}</span><span className="pt-1">{t}</span></li>)}</ol>
+              <ol className="mt-3 space-y-3">{['Take a screenshot and crop out private details.', 'Your browser reads the words. Nothing is uploaded.', 'We check the whole message, the same way as the message checker.'].map((t, i) => <li key={t} className="flex gap-3"><span className="badge h-8 w-8" aria-hidden="true">{i + 1}</span><span className="pt-1">{t}</span></li>)}</ol>
               <p className="mt-5 border-t border-beige/60 pt-4 text-sm text-taupe">It reads English and Malay text. It can’t tell whether a photo, logo or receipt is real.</p>
             </>
           )}

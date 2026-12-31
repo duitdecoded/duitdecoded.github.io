@@ -32,3 +32,4 @@ dist-ssr
 
 # Text reader files, copied from node_modules by scripts/copy-ocr.mjs
 public/ocr
+.pictures

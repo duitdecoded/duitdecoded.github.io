@@ -76,7 +76,7 @@ export default function ShieldHome() {
           <Link to="/scam-shield/checkup" className="btn-primary shrink-0">Take the hygiene check</Link>
         </div>
         <p className="mt-10 text-center figure text-4xl text-forest sm:text-6xl">Your money is worth protecting.</p>
-        <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-taupe">Scam Shield checks with written rules, not AI. No tool can guarantee that something is safe or fake. <Link to="/privacy" className="font-bold underline">What happens to your data</Link></p>
+        <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-taupe">Scam Shield checks with written rules and a small word model on your device, not an online AI service. No tool can guarantee that something is safe or fake. <Link to="/privacy" className="font-bold underline">What happens to your data</Link></p>
       </section>
     </>
   )

@@ -2,10 +2,10 @@
 export type Level = 'high' | 'suspicious' | 'verify' | 'none'
 
 export const LEVELS: Record<Level, { label: string; say: string; tile: string; badge: string; mark: string }> = {
-  high: { label: 'High risk indicators', say: 'This has strong signs of a scam. Don’t click, pay or reply.', tile: 'tile-clay', badge: 'badge-clay', mark: '!' },
+  high: { label: 'High risk', say: 'This has strong signs of a scam. Don’t click, pay or reply.', tile: 'tile-clay', badge: 'badge-clay', mark: '!' },
   suspicious: { label: 'Suspicious', say: 'Several things look off. Stop and check another way first.', tile: 'tile-gold', badge: 'badge-gold', mark: '!' },
   verify: { label: 'Needs verification', say: 'We can’t tell from this alone. Check it through an official channel.', tile: 'tile-warm', badge: 'badge-gold', mark: '?' },
-  none: { label: 'No obvious warning signs detected', say: 'That does not mean it’s safe. It only means our rules didn’t match anything.', tile: 'tile-green', badge: 'badge-on', mark: '–' },
+  none: { label: 'No obvious warning signs', say: 'That does not mean it’s safe. It only means we didn’t find anything. Check who sent it.', tile: 'tile-green', badge: 'badge-on', mark: '–' },
 }
 
 export interface Sign {

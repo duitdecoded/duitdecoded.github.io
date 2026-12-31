@@ -90,7 +90,7 @@ export function Sources({ ids, title = 'Official help' }: { ids: SourceId[]; tit
 }
 
 export const Limits = ({ children }: { children?: ReactNode }) => (
-  <p className="border-t border-beige/60 pt-4 text-sm text-taupe">{children} This is an automatic check using written rules, not AI and not an official investigation. It can miss scams and can flag real messages. <strong>No tool can guarantee that something is safe or fake.</strong></p>
+  <p className="border-t border-beige/60 pt-4 text-sm text-taupe">{children} This is an automatic check, not an official investigation. It uses written rules and a small word model on your device, not an online AI service. It can miss scams and can flag real messages. <strong>No tool can guarantee that something is safe or fake.</strong></p>
 )
 
 export const Lock = ({ children }: { children: ReactNode }) => (

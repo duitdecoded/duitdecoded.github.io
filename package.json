@@ -11,6 +11,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "node --import ./tests/resolve-ts.mjs --test tests/",
+    "train:shield": "node --import ./tests/resolve-ts.mjs scripts/train-wording.mjs",
+    "test:pictures": "node --import ./tests/resolve-ts.mjs tests/shield/pictures/draw.mjs \"$PWD\" \"$PWD/.pictures\" && node tests/shield/pictures/read.mjs \"$PWD/dist\" \"$PWD/.pictures\" \"$PWD/.pictures/results.json\" 4 && node --import ./tests/resolve-ts.mjs tests/shield/pictures/mark.mjs \"$PWD\" \"$PWD/.pictures/results.json\" all",
     "build:pages": "npm run build && node --import ./tests/resolve-ts.mjs scripts/pages-routes.mjs",
     "deploy:pages": "sh scripts/deploy-pages.sh"
   },

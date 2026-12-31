@@ -116,7 +116,10 @@ Adding a page? Add it to `src/data/seo.ts` and `public/sitemap.xml`. `npm test` 
 
 ## Scam Shield (`/scam-shield`)
 
-- **Message rules:** `src/features/shield/message.ts`. Written rules in English and Malay, not AI. Add a rule, then add an example to `tests/shield.test.ts`.
+- **Message check:** `src/features/shield/message.ts` puts the layers together: single warning signs (same file), whole-message stories and pressure (`stories.ts`), wording (`wording.ts`), links (`link.ts`), then the risk result (`levels.ts`).
+- **Wording model:** a small word list learned from `tests/shield/cases.ts` and `everyday.ts`. It runs in the browser: no AI service, no key. After adding examples, run `npm run train:shield`. `npm run train:shield -- --check` marks it on messages it hasn't seen.
+- **Found a scam it missed?** Add it (with names, numbers and links changed) to `WORK` in `tests/shield/cases.ts`, run `npm run train:shield`, then `npm test`. Never add to or train on `CHECK`: it's the exam that shows how well unseen scams are caught.
+- **Picture tests:** `tests/shield/README.md`
 - **Link rules and the list of real brand addresses:** `src/features/shield/link.ts`
 - **Alerts:** `src/features/shield/alerts.ts` (steps for adding one are at the top of the file)
 - **Hotlines and emergency steps:** `src/features/shield/sources.ts`. Re-check these often and update `shieldCheckedOn` in `src/config.ts`.

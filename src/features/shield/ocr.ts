@@ -1,3 +1,5 @@
+import { enoughWords, joinLines } from './screenshot'
+
 /**
  * Reads the text in a screenshot, inside the visitor's browser.
  * The picture never leaves the device: only the reading software is downloaded (from this site, see scripts/copy-ocr.mjs).
@@ -16,14 +18,15 @@ export function fileProblem(f: { type: string; size: number; name: string }): st
 export type Stage = 'opening' | 'loading' | 'reading'
 export class OcrError extends Error { kind: 'image' | 'download' | 'empty' | 'timeout' | 'cancelled'; constructor(kind: OcrError['kind']) { super(kind); this.kind = kind } }
 
-/** Shrinks huge pictures, enlarges small ones, and turns dark-mode screenshots into dark-on-light text. */
+/** Shrinks huge pictures, enlarges small ones until chat text is big enough to read, and turns dark-mode screenshots into dark-on-light text. */
 async function prepare(file: File): Promise<HTMLCanvasElement> {
   let bmp: ImageBitmap
   try { bmp = await createImageBitmap(file) } catch { throw new OcrError('image') }
-  const scale = Math.min(bmp.width < 900 ? 2 : 1, Math.sqrt(6_000_000 / (bmp.width * bmp.height)))
+  const scale = Math.min(bmp.width < 900 ? Math.min(3, Math.max(2, 1100 / bmp.width)) : 1, Math.sqrt(6_000_000 / (bmp.width * bmp.height)))
   const c = document.createElement('canvas')
   c.width = Math.max(1, Math.round(bmp.width * scale)); c.height = Math.max(1, Math.round(bmp.height * scale))
   const x = c.getContext('2d', { willReadFrequently: true })!
+  x.imageSmoothingQuality = 'high'
   x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height)
   x.drawImage(bmp, 0, 0, c.width, c.height); bmp.close()
   const d = x.getImageData(0, 0, c.width, c.height), p = d.data
@@ -48,7 +51,26 @@ async function warm(url: string, onBytes: (n: number) => void, signal: AbortSign
 /** Unzipped size of the three downloads, for the progress bar only. */
 const EXPECTED = 3_900_000 + 2_950_000 + 1_180_000
 
-export async function readImage(file: File, onStage: (s: Stage, percent: number) => void, signal: AbortSignal): Promise<string> {
+interface Word { text: string; confidence: number; bbox: { y0: number; y1: number } }
+interface Page { blocks: { paragraphs: { lines: { words: Word[] }[] }[] }[] | null }
+/** What was read. `unsure` means a good part of it was hard to read, so the result must not be called clear. */
+export interface Read { text: string; unsure: boolean }
+
+/** Keeps the words the reader was reasonably sure of, drops the small clock in each bubble, and puts sentences back together. */
+export function toText(page: Page): Read & { quality: number } {
+  const paragraphs = (page.blocks ?? []).flatMap(b => b.paragraphs).map(p => p.lines.map(l => {
+    const w = l.words.filter(x => x.confidence >= 30 && !(x.confidence < 60 && !/[\p{L}\d]{2}/u.test(x.text)))
+    const tall = Math.max(0, ...w.map(x => x.bbox.y1 - x.bbox.y0)), last = w.at(-1)
+    if (last && w.length > 1 && /^\d{1,2}[:.]?\d{2}$/.test(last.text) && last.bbox.y1 - last.bbox.y0 < tall * 0.75) w.pop()
+    return w
+  }).filter(w => w.length))
+  const words = paragraphs.flat(2).filter(w => /\p{L}{2}|\d{2}/u.test(w.text))
+  const weak = words.filter(w => w.confidence < 65).length / (words.length || 1)
+  const text = joinLines(paragraphs.flat().map(l => l.map(w => w.text).join(' ')))
+  return { text, unsure: weak > 0.2, quality: words.reduce((n, w) => n + Math.max(0, w.confidence - 40), 0) }
+}
+
+export async function readImage(file: File, onStage: (s: Stage, percent: number) => void, signal: AbortSignal): Promise<Read> {
   onStage('opening', 0)
   const picture = await prepare(file)
   onStage('loading', 0)
@@ -79,9 +101,16 @@ export async function readImage(file: File, onStage: (s: Stage, percent: number)
   try {
     const worker = await Promise.race([start, halted])
     last = Date.now(); onStage('reading', 0)
-    const { data } = await Promise.race([worker.recognize(picture), halted])
-    const text = data.text.replace(/\n{3,}/g, '\n\n').trim()
-    if (text.replace(/\s/g, '').length < 8 || data.confidence < 25) throw new OcrError('empty')
-    return text
+    const { PSM } = await import('tesseract.js')
+    // One column of text in different sizes is how chats, emails and posters are laid out
+    const read = async (mode: typeof PSM.SINGLE_COLUMN | typeof PSM.SPARSE_TEXT) => {
+      await worker.setParameters({ tessedit_pageseg_mode: mode })
+      return toText((await worker.recognize(picture, {}, { text: false, blocks: true })).data as Page)
+    }
+    let best = await Promise.race([read(PSM.SINGLE_COLUMN), halted])
+    // Hard to read, or hardly anything there: look again for text scattered around the picture and keep the better one
+    if (best.unsure || !enoughWords(best.text)) { const again = await Promise.race([read(PSM.SPARSE_TEXT), halted]); if (again.quality > best.quality) best = again }
+    if (!enoughWords(best.text)) throw new OcrError('empty')
+    return { text: best.text, unsure: best.unsure }
   } finally { stop(); bin(); picture.width = picture.height = 0 }
 }

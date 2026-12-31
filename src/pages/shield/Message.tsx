@@ -39,7 +39,7 @@ export default function Message() {
               <h2 className="text-3xl">Nothing to check yet? Try one.</h2>
               <p className="mt-1 text-[15px] text-taupe">Made-up messages based on scams students see.</p>
               <ul className="mt-4 flex flex-wrap gap-2">{EXAMPLES.map(x => <li key={x.id}><button type="button" className="chip-btn" onClick={() => check(x.text)}>{x.name}</button></li>)}</ul>
-              <p className="mt-6 border-t border-beige/60 pt-4 text-sm text-taupe">We look for warning signs in English and Malay, like code requests, threats, fees and odd links. It’s a set of written rules, not AI, so it can’t understand everything.</p>
+              <p className="mt-6 border-t border-beige/60 pt-4 text-sm text-taupe">We read the whole message in English, Malay or a mix: who it says it’s from, what it wants and how it pushes you. It runs on your device and can’t understand everything.</p>
             </>
           )}
         </div>
