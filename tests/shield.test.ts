@@ -175,3 +175,11 @@ test('screenshot: only sensible picture files are accepted', () => {
   assert.equal(fileProblem({ type: 'image/png', size: 5000, name: 'a.png' }), '')
   for (const f of [{ type: 'application/pdf', size: 9, name: 'a.pdf' }, { type: 'image/heic', size: 9, name: 'a.heic' }, { type: '', size: 9, name: 'a.HEIC' }, { type: 'image/svg+xml', size: 9, name: 'a.svg' }, { type: 'image/png', size: 0, name: 'a.png' }, { type: 'image/png', size: 16 * 1024 * 1024, name: 'a.png' }]) assert.ok(fileProblem(f), f.name)
 })
+
+test('message: "your bank details" is not a sender naming a bank, but posing as your bank is', () => {
+  for (const s of ['CONGRATULATIONS! You have won RM500! Claim your reward NOW. Click here and verify your bank details.', 'Please update your bank account number here', 'Sila sahkan butiran akaun bank anda di pautan ini', 'Click to confirm your bank card'])
+    assert.ok(!ids(s).includes('bank'), `${s}: ${ids(s)}`)
+  for (const s of ['This is your bank. Reply with the TAC to cancel the transfer.', 'Message from your bank: click to verify', 'Kami dari bank anda. Sila sahkan akaun', 'Maybank: verify your bank details here'])
+    assert.ok(ids(s).includes('bank'), `${s}: ${ids(s)}`)
+  assert.equal(checkMessage('CONGRATULATIONS! You have won RM500! Claim your reward NOW. Click here and verify your bank details.').level, 'high')
+})
