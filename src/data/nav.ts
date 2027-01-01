@@ -9,6 +9,7 @@ export const NAV_GROUPS: NavGroup[] = [
   ] },
   { id: 'plan', label: 'Plan', items: [
     { to: '/dashboard', label: 'My Money Dashboard', blurb: 'Your whole month on one page', icon: 'dashboard', isNew: true, keywords: 'budget income expenses allowance savings track month balance' },
+    { to: '/forecast', label: 'Money Forecast', blurb: 'Will my money last?', icon: 'forecast', isNew: true, keywords: 'predict projection last run out next allowance payday upcoming payments what if spending pattern log' },
     { to: '/goals', label: 'Goal Getter', blurb: 'How much to set aside, and by when', icon: 'goals', isNew: true, keywords: 'saving goal target laptop concert holiday emergency fund weekly monthly' },
     { to: '/reality-check', label: 'Money Reality Check', blurb: 'Before you spend, decode the decision', icon: 'reality-check', keywords: 'afford buy purchase phone instalment bnpl allowance' },
     { to: '/tools', label: 'Money Tools', blurb: 'Budget, instalment, EPF and subscription calculators', icon: 'tools', keywords: 'calculator calculators maths budget' },

@@ -10,7 +10,7 @@ export function usePageTitle(title: string) {
   useEffect(() => { applySeo(pathname, `${title} | ${SITE.name}`) }, [pathname, title])
 }
 
-export function PageHeader({ eyebrow, title, children }: { eyebrow?: string; title: ReactNode; children?: ReactNode }) {
+export function PageHeader({ eyebrow, title, children }: { eyebrow?: ReactNode; title: ReactNode; children?: ReactNode }) {
   return (
     <section className="container-dd pt-10 pb-6 sm:pt-16 sm:pb-8">
       {eyebrow && <p className="eyebrow animate-rise">{eyebrow}</p>}

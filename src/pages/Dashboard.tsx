@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { amount, cleanDashboard, emptyMonth, monthKey, monthLabel, shiftMonth, summarise, trimSpending, type Dashboard as Data, type Line, type LineKind, type Month } from '../lib/money'
-import { DEVICE_KEYS, useDeviceState } from '../lib/storage'
+import { amount, emptyMonth, isBlank, monthLabel, shiftMonth, summarise, trimSpending, type Dashboard as Data, type Line, type LineKind, type LineType, type Month } from '../lib/money'
+import { EMPTY_SETTINGS } from '../lib/forecast'
+import { copyMonth, isCommitment, isScheduled } from '../lib/spending'
+import { useMonths, useSettings, useToday } from '../lib/useMoney'
+import { ForecastTeaser, LogPurchase } from '../components/forecast/parts'
 import { parseAmount, pct, rm, rm0 } from '../lib/format'
 import { trackOnce } from '../lib/analytics'
 import { ConfirmButton, DeviceNote, Disclaimer, Fit, MobileSummary, MoneyField, PageHeader, Stat, StatGrid, usePageTitle } from '../components/ui'
@@ -13,7 +16,7 @@ const KINDS: Record<LineKind, { title: string; hint: string }> = {
   variable: { title: 'Variable expenses', hint: 'Goes up and down with your choices' },
 }
 const COLOR = { fixed: '#1F7D4E', saved: '#D9A441', variable: '#9C4A28' }
-const isEmpty = (d: Data) => Object.keys(d.months).length === 0
+const TYPES: [LineType, string][] = [['subscription', 'Subscription'], ['bnpl', 'BNPL'], ['instalment', 'Other instalment']]
 
 interface Slice { key: string; label: string; value: number; color: string }
 
@@ -81,10 +84,38 @@ function History({ data, current, open }: { data: Data; current: string; open: (
   )
 }
 
+/** When a bill is paid and what kind it is. Optional, and only Money Forecast uses it. */
+function PaymentDay({ line, edit }: { line: Line; edit: (patch: Partial<Line>) => void }) {
+  const [open, setOpen] = useState(false)
+  const [text, setText] = useState(line.due ?? '')
+  const bad = text !== '' && !/^([1-9]|[12]\d|3[01])$/.test(text), name = line.label || 'Expense'
+  return (
+    <div className="px-2">
+      <button type="button" className="min-h-11 cursor-pointer text-sm font-bold text-forest hover:underline sm:min-h-8" aria-expanded={open} aria-label={`${name}: ${line.due ? `paid on day ${line.due}` : 'add a payment day'}`} onClick={() => setOpen(!open)}>{line.due ? `Paid on day ${line.due}` : '+ Payment day'}</button>
+      {open && (
+        <div className="space-y-3 pb-3 pt-1">
+          <div>
+            <label htmlFor={`d-due-${line.id}`} className="field-label">{line.once ? 'Day it was paid, 1 to 31' : 'Day of the month it’s paid, 1 to 31'}</label>
+            <input id={`d-due-${line.id}`} className={`field max-w-32 ${bad ? 'border-clay' : ''}`} inputMode="numeric" maxLength={2} placeholder="e.g. 5" aria-invalid={bad} value={text} onChange={e => { const v = e.target.value; setText(v); if (v === '' || /^([1-9]|[12]\d|3[01])$/.test(v)) edit({ due: v }) }} />
+            {bad ? <p className="mt-1 text-sm font-semibold text-clay" role="alert">Enter a day from 1 to 31</p> : <p className="mt-1 text-sm text-taupe">Optional, for <Link to="/forecast" className="font-bold text-forest underline">Money Forecast</Link>.</p>}
+          </div>
+          {isCommitment(line) && <div className="flex flex-wrap gap-2" role="group" aria-label={`${name}: kind of payment`}>{TYPES.map(([k, l]) => <button key={k} type="button" className="chip-btn" aria-pressed={line.type === k} onClick={() => edit({ type: line.type === k ? 'ask' : k })}>{l}</button>)}</div>}
+        </div>
+      )}
+    </div>
+  )
+}
+
 export default function Dashboard() {
   usePageTitle('My Money Dashboard')
-  const [data, setData, saved] = useDeviceState(DEVICE_KEYS.dashboard, cleanDashboard, isEmpty)
-  const [key, setKey] = useState(() => monthKey(new Date()))
+  const { data, setData, change, saved } = useMonths()
+  const [, setSettings] = useSettings()
+  const now = useToday().slice(0, 7)
+  // Follows the calendar until someone picks another month.
+  const [picked, setPicked] = useState<string | null>(null)
+  const key = picked ?? now
+  const setKey = (k: string) => setPicked(k === now ? null : k)
+  const [logging, setLogging] = useState(false)
   const [byItem, setByItem] = useState(false)
   const [trim, setTrim] = useState(10)
   const m = data.months[key] ?? emptyMonth()
@@ -93,11 +124,9 @@ export default function Dashboard() {
   const started = s.income > 0 || s.expenses > 0 || s.saved > 0
   useEffect(() => { if (started) trackOnce('calc-int:dashboard', 'calculator_interaction', { tool: 'dashboard' }) }, [started])
 
-  const edit = (patch: Partial<Month> | ((m: Month) => Partial<Month>)) => setData(d => {
-    const cur = d.months[key] ?? emptyMonth()
-    return { months: { ...d.months, [key]: { ...cur, ...(typeof patch === 'function' ? patch(cur) : patch) } } }
-  })
+  const edit = (patch: Partial<Month> | ((m: Month) => Partial<Month>)) => change(key, cur => ({ ...cur, ...(typeof patch === 'function' ? patch(cur) : patch) }))
   const editLine = (id: string, patch: Partial<Line>) => edit(c => ({ lines: c.lines.map(l => (l.id === id ? { ...l, ...patch } : l)) }))
+  const removeLine = (id: string) => edit(c => ({ lines: c.lines.filter(l => l.id !== id), ...(c.log ? { log: c.log.filter(e => e.line !== id) } : {}) }))
   const addLine = (kind: LineKind) => edit(c => ({ lines: [...c.lines, { id: `x${Date.now().toString(36)}`, kind, label: '', amount: '' }] }))
   const cut = trimSpending(s.variable, trim)
 
@@ -119,8 +148,10 @@ export default function Dashboard() {
           <button type="button" className="icon-btn tile rounded-full text-xl" aria-label="Previous month" onClick={() => setKey(shiftMonth(key, -1))}>‹</button>
           <h2 className="min-w-44 text-center text-3xl" aria-live="polite">{monthLabel(key)}</h2>
           <button type="button" className="icon-btn tile rounded-full text-xl" aria-label="Next month" onClick={() => setKey(shiftMonth(key, 1))}>›</button>
-          {!data.months[key] && prev && <button type="button" className="chip-btn" onClick={() => edit({ ...prev, saved: '' })}>Copy last month’s numbers</button>}
+          {isBlank(data.months[key]) && prev && <button type="button" className="chip-btn" onClick={() => edit({ ...copyMonth(prev), basis: 'plan' })}>Copy last month’s numbers</button>}
         </div>
+
+        {key === now && <ForecastTeaser />}
 
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-8">
           <form className="space-y-5" onSubmit={e => e.preventDefault()} aria-label={`Your money in ${monthLabel(key)}`}>
@@ -144,14 +175,19 @@ export default function Dashboard() {
                         <div className="grid grid-cols-[minmax(0,1fr)_2.75rem] items-center gap-2 rounded-2xl max-sm:bg-white/55 max-sm:p-2 sm:grid-cols-[minmax(0,1fr)_7.5rem_2.75rem]">
                           <input className="field px-3 max-sm:col-span-2 max-sm:border-transparent max-sm:bg-transparent max-sm:py-1.5 max-sm:font-bold" maxLength={40} placeholder="Name" aria-label={`${KINDS[kind].title}: name`} value={l.label} onChange={e => editLine(l.id, { label: e.target.value })} />
                           <input className={`field px-3 ${bad ? 'border-clay' : ''}`} inputMode="decimal" maxLength={14} placeholder="RM 0" aria-label={`${l.label || 'Expense'}: amount in ringgit`} aria-invalid={bad} value={l.amount} onChange={e => editLine(l.id, { amount: e.target.value })} />
-                          <button type="button" className="icon-btn" aria-label={`Remove ${l.label || 'expense'}`} onClick={() => edit(c => ({ lines: c.lines.filter(x => x.id !== l.id) }))}>✕</button>
+                          <button type="button" className="icon-btn" aria-label={`Remove ${l.label || 'expense'}`} onClick={() => removeLine(l.id)}>✕</button>
                         </div>
                         {bad && <p className="mt-1 text-sm font-semibold text-clay" role="alert">Enter a number, like 150 or 12.50</p>}
+                        {isScheduled(l) && <PaymentDay key={key} line={l} edit={patch => editLine(l.id, patch)} />}
                       </li>
                     )
                   })}
                 </ul>
-                {m.lines.length < 40 && <button type="button" className="btn-ghost mt-3 ring-2 ring-beige" onClick={() => addLine(kind)}>+ Add an expense</button>}
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {m.lines.length < 40 && <button type="button" className="btn-ghost" onClick={() => addLine(kind)}>+ Add an expense</button>}
+                  {kind === 'variable' && key === now && <button type="button" className="btn-ghost" aria-expanded={logging} onClick={() => setLogging(!logging)}>{logging ? 'Close' : 'Log a purchase'}</button>}
+                </div>
+                {kind === 'variable' && logging && key === now && <div className="mt-4 border-t border-beige/60 pt-4"><LogPurchase /></div>}
               </fieldset>
             ))}
             <fieldset className="card min-w-0 space-y-4 p-5 sm:p-7">
@@ -207,7 +243,7 @@ export default function Dashboard() {
             )}
 
             <DeviceNote what="What you type here" saved={saved}>
-              <ConfirmButton className="btn-ghost" confirm="Tap again to delete everything" onConfirm={() => setData({ months: {} })}>Delete my dashboard data</ConfirmButton>
+              <ConfirmButton className="btn-ghost" confirm="Tap again to delete everything" onConfirm={() => { setData({ months: {} }); setSettings(EMPTY_SETTINGS) }}>Delete my dashboard and forecast</ConfirmButton>
             </DeviceNote>
             <Disclaimer>For learning and planning only, based on the numbers you enter. Not financial advice. Please don’t type account numbers, passwords or OTPs anywhere on this site.</Disclaimer>
           </section>

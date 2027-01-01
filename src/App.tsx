@@ -13,6 +13,7 @@ const Privacy = lazy(() => import('./pages/Privacy'))
 const RealityCheck = lazy(() => import('./pages/RealityCheck'))
 const Glossary = lazy(() => import('./pages/Glossary'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
+const Forecast = lazy(() => import('./pages/Forecast'))
 const Goals = lazy(() => import('./pages/Goals'))
 const Challenges = lazy(() => import('./pages/Challenges'))
 const Multiverse = lazy(() => import('./pages/Multiverse'))
@@ -48,6 +49,7 @@ export default function App() {
         <Route path="reality-check" element={<Suspense fallback={<Loading />}><RealityCheck /></Suspense>} />
         <Route path="glossary" element={<Suspense fallback={<Loading />}><Glossary /></Suspense>} />
         <Route path="dashboard" element={<Suspense fallback={<Loading />}><Dashboard /></Suspense>} />
+        <Route path="forecast" element={<Suspense fallback={<Loading />}><Forecast /></Suspense>} />
         <Route path="goals" element={<Suspense fallback={<Loading />}><Goals /></Suspense>} />
         <Route path="challenges" element={<Suspense fallback={<Loading />}><Challenges /></Suspense>} />
         <Route path="multiverse" element={<Suspense fallback={<Loading />}><Multiverse /></Suspense>} />

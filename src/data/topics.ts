@@ -1,5 +1,6 @@
 import { SITE } from '../config'
 import type { Article } from './articles/types'
+import { READING, type Reading } from './reading'
 
 export type TopicSlug =
   | 'epf-i-simpan' | 'budi95-petrol' | 'credit-cards' | 'buy-now-pay-later'
@@ -29,10 +30,9 @@ interface TopicBase {
   /** Date the content and sources were last reviewed. Defaults to SITE.sourcesCheckedOn. */
   updated?: string
 }
-/** A short guide, with all its text in this file. */
+/** A short guide. Its explanation is in reading.ts and the rest is in this file. */
 export interface ShortGuide extends TopicBase {
   load?: undefined
-  explanation: string[]
   example: { title: string; lines: string[]; note: string }
   remember: string[]
   mistakes: string[]
@@ -70,12 +70,6 @@ export const TOPICS: Topic[] = [
     short: 'Can you save for retirement before your first salary?',
     category: 'Saving',
     intro: 'Retirement sounds like a problem for 60-year-old you. But a small habit started on an allowance can quietly work for future you, even before you have a job.',
-    explanation: [
-      'EPF (KWSP) is Malaysia’s retirement savings fund. Usually, money goes in through your salary: you and your employer both contribute every month.',
-      'i-Simpan lets eligible members make voluntary contributions on their own, so you can add money without a salary. i-Simpan is available to eligible Malaysian citizens and permanent residents who are registered EPF members and below 75 years old. Contributions are subject to EPF terms and conditions.',
-      'Two things to understand before you start. First, EPF savings are meant for retirement, so withdrawals follow EPF’s rules: you can’t take the money out whenever you like. Second, EPF declares a dividend each year and the rate changes. By law, Simpanan Konvensional has a minimum of 2.5% a year and Simpanan Shariah has no minimum. Anything above that is never promised.',
-      'KWSP’s terms cap voluntary contributions at RM100,000 a year in total. Most students will never get near that, but it’s good to know the rule exists.',
-    ],
     example: {
       title: 'The RM20 habit',
       lines: ['Monthly allowance: RM500', 'Voluntary i-Simpan contribution: RM20', 'Kept for the month: RM480', 'After 12 months: RM20 × 12 = RM240', 'After 10 years: RM20 × 120 = RM2,400'],
@@ -102,11 +96,6 @@ export const TOPICS: Topic[] = [
     short: 'What does RM20 of petrol actually get you?',
     category: 'Spending',
     intro: 'If you’re the only friend with a car, you already know the feeling: everyone needs a lift, and somehow the petrol is always on you.',
-    explanation: [
-      'BUDI95 is the government’s targeted RON95 subsidy. According to the Ministry of Finance, eligible Malaysians aged 16 and above with a MyKad and a valid driving licence can buy RON95 at RM1.99 per litre, up to a monthly quota.',
-      'The Ministry of Finance announced that the monthly quota went back to 300 litres from 1 September 2026. The quota is a ceiling, not free petrol. Once you go over it, you pay the unsubsidised price, which is set weekly and changes.',
-      'Eligibility is determined automatically. Check your status online through the official BUDI MADANI portal.',
-    ],
     example: {
       title: 'Same RM20, different petrol',
       lines: ['At RM1.99/L (BUDI95): RM20 ≈ 10.05 litres', 'At RM3.37/L (unsubsidised, 17–23 Dec 2026): RM20 ≈ 5.93 litres'],
@@ -133,11 +122,6 @@ export const TOPICS: Topic[] = [
     short: 'Your first credit card is not free money.',
     category: 'Credit',
     intro: 'A shiny card, a credit limit bigger than your allowance, and suddenly everything feels affordable. That’s exactly the trap.',
-    explanation: [
-      'A credit card lets you borrow money from the card issuer and pay it back later. If you pay the full statement balance by the due date, you generally avoid finance charges on purchases. If you only pay part of it, the rest can be charged interest according to your card’s terms.',
-      'In 2011, Bank Negara Malaysia set a minimum annual income of RM24,000 for new credit card holders. People earning RM36,000 a year or less may hold cards from at most two issuers, with a limit of up to two times their monthly income from each issuer. Many full-time students won’t meet these income requirements.',
-      'Each card comes with a product disclosure sheet. It lists the fees, charges and interest that apply. Read it before you sign up.',
-    ],
     example: {
       title: 'The minimum payment illusion',
       lines: ['You spend RM800 on your card this month.', 'The statement shows a small “minimum payment”.', 'Paying only the minimum keeps the account in good standing…', '…but the unpaid balance stays, and can be charged interest under your card’s terms.'],
@@ -163,11 +147,6 @@ export const TOPICS: Topic[] = [
     short: 'Small instalments, big commitments.',
     category: 'Credit',
     intro: 'Three easy payments sounds harmless. Then there’s a second plan, then a third, and next month’s allowance is spoken for before it arrives.',
-    explanation: [
-      'Buy Now, Pay Later (BNPL) splits a purchase into instalments. It is still a form of credit: you are committing future money to something you’re buying today.',
-      'Malaysia’s Consumer Credit Act 2025 brings BNPL providers under the oversight of a Consumer Credit Commission. According to official statements and legal summaries, providers have to assess a borrower’s creditworthiness before approving a facility. The exact rules are in the Act itself.',
-      'Terms are not identical across providers. Some may charge late fees or other charges. Always check the total repayment amount and the conditions before you commit.',
-    ],
     example: {
       title: 'Three “small” plans',
       lines: ['Plan A: a pair of shoes in instalments', 'Plan B: earphones in instalments', 'Plan C: a concert ticket in instalments', 'Each looks small alone. Together they become one big monthly commitment.'],
@@ -193,11 +172,6 @@ export const TOPICS: Topic[] = [
     short: 'The concert is 3 hours. The instalments are 6 months.',
     category: 'Spending',
     intro: 'Your favourite artist is finally coming to Malaysia. The ticket is RM600, and you’re a student. Then you see it: “RM100 a month.” Suddenly it feels possible.',
-    explanation: [
-      'Instalments make a big price feel smaller by spreading it over time. But the total doesn’t disappear. RM100 × 6 months is still RM600, and fees, if the provider charges any, add to that.',
-      'Future income isn’t guaranteed. Over six months you might have unexpected expenses, less part-time work or other commitments.',
-      'Instalments aren’t automatically bad. The question is whether you can comfortably afford the full cost alongside everything else you already pay for.',
-    ],
     example: {
       title: 'RM600 ticket, split six ways',
       lines: ['Ticket price: RM600', 'Instalment: RM100 × 6 months', 'Total: RM600 (plus any fees the provider charges)', 'Concert: about one night. Payments: six months.'],
@@ -222,11 +196,6 @@ export const TOPICS: Topic[] = [
     short: 'When the offer is too good to be true.',
     category: 'Scams',
     intro: 'RM2,500 a month, work from home, no experience needed, accepted immediately… and all you have to do is pay a RM150 “registration fee” first. Sound familiar?',
-    explanation: [
-      'Some fake job and internship offers are designed to get money or personal details from you. A common pattern is asking you to pay a registration, processing or placement fee before you’re hired.',
-      'Other red flags: unrealistic promises like very high allowances or guaranteed acceptance with no proper interview, and recruiters you can’t verify, for example no official company email, unclear company details or contact only through unusual chat channels.',
-      'If you’ve already transferred money to a scammer, the government advises calling the National Scam Response Centre at 997 as soon as possible. You can also check a bank account, phone number or company name on PDRM’s Semak Mule portal before paying anyone you don’t know.',
-    ],
     example: {
       title: 'The RM150 “registration fee”',
       lines: ['Offer: RM2,500 monthly allowance, work from home', 'Requirement: no experience, immediate acceptance', 'The catch: “Pay RM150 to secure your placement.”', 'Better move: verify the company through its official website first.'],
@@ -253,10 +222,6 @@ export const TOPICS: Topic[] = [
     short: 'Small monthly payments that quietly add up.',
     category: 'Spending',
     intro: 'Music, video, cloud storage, that app you used once during finals week. Each one feels small, until you add them all together.',
-    explanation: [
-      'Subscriptions are recurring payments: they charge you every month or year until you cancel. Free trials often turn into paid subscriptions automatically if you don’t cancel before the trial ends.',
-      'Because each charge is small and automatic, it’s easy to stop noticing them. The fix is simple: list every subscription, check what you actually use, and cancel the rest.',
-    ],
     example: {
       title: 'The forgotten trial',
       lines: ['You start a free trial for a study app.', 'Exams end. You stop using it.', 'The trial quietly turns into a paid plan.', 'Months later, you’re still paying for something you don’t open.'],
@@ -282,11 +247,6 @@ export const TOPICS: Topic[] = [
     short: 'Money for when life happens.',
     category: 'Saving',
     intro: 'Your laptop dies the week before submission. Your phone screen cracks. A family emergency means a last-minute trip home. Life doesn’t check your bank balance first.',
-    explanation: [
-      'An emergency fund is money you set aside only for unexpected, important expenses. It’s different from savings for a goal like a concert or a new phone.',
-      'For students, the first target doesn’t need to be big. Even a small buffer means one surprise expense doesn’t turn into borrowing or BNPL.',
-      'Keep it somewhere you can reach quickly but won’t be tempted to spend, for example a separate savings account.',
-    ],
     example: {
       title: 'Start small, stay consistent',
       lines: ['Set aside a fixed small amount whenever your allowance or pay arrives.', 'Pick a first target, for example one month of your essential expenses.', 'Only use it for genuine emergencies, then rebuild it.'],
@@ -312,11 +272,6 @@ export const TOPICS: Topic[] = [
     short: 'When keeping up with friends costs more than you planned.',
     category: 'Lifestyle',
     intro: 'Mamak at midnight, a birthday dinner, a weekend trip, matching concert tickets. None of it feels expensive on its own, until you check your balance in week three.',
-    explanation: [
-      'Social spending is money you spend to join in: eating out, outings, gifts, trips and events with friends. It’s a normal and important part of student life. The problem starts when it happens without a plan, or when you feel you can’t say no.',
-      'Pressure can be loud (“Come lah, everyone’s going!”) or quiet, like scrolling past photos and feeling left out. Either way, it can push you to spend money meant for food, transport or savings, or to use BNPL or instalments for things you hadn’t planned to buy.',
-      'You don’t have to choose between your friends and your budget. Setting a social spending limit, suggesting cheaper plans and being honest early usually works better than quietly overspending and stressing later.',
-    ],
     example: {
       title: 'One weekend, three invites',
       lines: [
@@ -495,10 +450,12 @@ export const RELATED: Record<TopicSlug, TopicSlug[]> = {
 /** Topic categories, in display order, for the Decode Your Money filters. */
 export const CATEGORIES = ['Saving', 'Spending', 'Credit', 'Scams', 'Lifestyle', 'Work & Income', 'Financial Basics'] as const
 
+const frontText = (r: Reading) => [...r.simple, ...r.cards.flatMap(c => c.slice(1)), ...(r.steps?.items.flat() ?? [])]
+
 /** Everything about a topic that the search boxes look through. */
 export const topicText = (t: Topic) =>
-  [t.category, t.intro, ...(t.load ? [t.keywords] : [...t.explanation, ...t.remember, ...t.mistakes])].join(' ')
+  [t.category, t.intro, ...frontText(READING[t.slug]), ...(t.load ? [t.keywords] : [...t.remember, ...t.mistakes])].join(' ')
 
 export const topicBySlug = (slug: string | undefined) => TOPICS.find(t => t.slug === slug)
 
-export const GENERAL_DISCLAIMER = `${SITE.name} is an educational campaign, not a financial advisory service. Content is general information for learning only and is not personal financial, legal or investment advice. Examples are illustrative. Rules, rates and prices can change, so always check official sources before making decisions.`
+export const GENERAL_DISCLAIMER = `${SITE.name} is an educational campaign, not a financial advisory service. Content is general information for learning only and is not personal financial, investment, tax or legal advice. Calculator results are estimates, examples are illustrative, and what really happens may differ. Rules, rates and prices can change, so always check official sources before making decisions.`

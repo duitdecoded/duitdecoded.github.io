@@ -6,6 +6,7 @@ import { CATEGORIES, RELATED, TOPICS } from '../src/data/topics.ts'
 import { articleText } from '../src/data/articles/types.ts'
 import { R } from '../src/data/articles/refs.ts'
 import { GLOSSARY } from '../src/data/glossary.ts'
+import { READING } from '../src/data/reading.ts'
 import { REELS } from '../src/data/reels.ts'
 
 test('quiz: at least 15 unique, well-formed questions covering every category', () => {
@@ -38,7 +39,7 @@ test('topics: every topic has sources with https links and all required sections
     assert.ok((CATEGORIES as readonly string[]).includes(t.category), t.slug)
     if (t.load) continue
     assert.ok(t.sources.length > 0 && t.sources.every(s => s.url.startsWith('https://')), t.slug)
-    assert.ok(t.explanation.length && t.remember.length && t.mistakes.length && t.example.lines.length, t.slug)
+    assert.ok(READING[t.slug].simple.length && t.remember.length && t.mistakes.length && t.example.lines.length, t.slug)
   }
 })
 

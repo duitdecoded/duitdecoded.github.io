@@ -69,6 +69,10 @@ export const SEO: Record<string, Seo> = {
     title: 'My Money Dashboard for Students | Duit Decoded',
     description: 'A free monthly money dashboard for students in Malaysia. Track allowance, part-time pay, expenses and savings privately in your own browser, with no account.',
   },
+  '/forecast': {
+    title: 'Money Forecast: Will My Allowance Last? | Duit Decoded',
+    description: 'See if your money may last until your next allowance or payday. A free estimate for students in Malaysia, worked out privately in your own browser.',
+  },
   '/goals': {
     title: 'Goal Getter: Student Savings Goal Planner | Duit Decoded',
     description: 'Saving for a laptop, concert ticket, trip or emergency fund? Set a target and date, and see how much to put aside each month and week.',

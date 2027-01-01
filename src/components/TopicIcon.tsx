@@ -94,6 +94,10 @@ export function TopicIcon({ slug, className = 'h-14 w-14' }: { slug: TopicSlug |
       <rect x="9" y="12" width="46" height="40" rx="9" fill={c} stroke={d} strokeWidth="3" />
       <path d="M26 24a10 10 0 1 0 10 10H26z" fill={g} /><path d="M30 20a10 10 0 0 1 10 10H30z" fill={gold} />
       <path d="M44 38h5M44 44h5" stroke={clay} strokeWidth="3" strokeLinecap="round" /></>,
+    forecast: <>
+      <rect x="9" y="12" width="46" height="40" rx="9" fill={c} stroke={d} strokeWidth="3" />
+      <path d="M16 25l8 5 8-3" fill="none" stroke={g} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /><path d="M37 30l4 4M45 38l3 4" stroke={gold} strokeWidth="4" strokeLinecap="round" />
+      <circle cx="32" cy="27" r="4.5" fill={d} /><path d="M16 45h32" stroke={clay} strokeWidth="2.5" strokeLinecap="round" /></>,
     goals: <>
       <path d="M8 54l16-26 9 13 7-10 16 23z" fill={g} /><path d="M24 28l5 8-5 3-4-4z" fill={c} />
       <path d="M40 31V10" stroke={d} strokeWidth="3.5" strokeLinecap="round" /><path d="M41 11l14 5-14 6z" fill={gold} /></>,

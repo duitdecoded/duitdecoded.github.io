@@ -7,12 +7,13 @@
 | Page | Route | Highlights |
 |---|---|---|
 | Home | `/` | Hero, "What's going on with your money?" shortcuts, site search, Reality Check, topics, games, calculators, Reels, poll |
-| Decode Your Money | `/decode`, `/decode/:slug` | 9 topic guides with search and category filters (`?q=`, `?cat=`). Each has an example, tips, mistakes, official sources, a last-updated date, related topics and feedback |
+| Decode Your Money | `/decode`, `/decode/:slug` | 20 guides with search (`?q=`) and categories (`?cat=`). Each guide has four parts: Learn, See it, Use it, Check. Progress is **saved only in the visitor's browser** |
 | Money Tools | `/tools` (`#budget`, `#instalment`, `#epf`, `#subscriptions`) | 4 live calculators. **Inputs are never saved or sent** |
 | Money IQ | `/quiz` | 19 questions one at a time, instant feedback, saved progress, score by topic, share, restart |
 | What Would You Do? | `/scenarios` | 6 story-style scenarios × 3 choices, consequences, the more informed choice and why, a takeaway |
 | Money Reality Check | `/reality-check` | Before-you-buy check: four example students, what's left, total cost, monthly payment, month-by-month cash flow, buy now vs save first, trade-offs. Runs in the browser; nothing saved or sent |
 | My Money Dashboard | `/dashboard` | Monthly income, expenses, savings, breakdown chart, six-month history, what-if slider. **Saved only in the visitor's browser** |
+| Money Forecast | `/forecast` | Estimates if money lasts until the next income, from the dashboard's numbers. Plain arithmetic in `src/lib/forecast.ts`, what-if, purchase log. **Saved only in the visitor's browser** |
 | Goal Getter | `/goals` | Savings goals with monthly and weekly amounts and progress. **Saved only in the visitor's browser** |
 | Challenges | `/challenges` (`#rm50`, `#spot-the-scam`, …) | Five challenges, a weekly challenge and badges. Saved only in the browser |
 | Money Multiverse | `/multiverse` | Branching month-long story, five endings, rewind to any decision |

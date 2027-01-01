@@ -48,9 +48,12 @@ export function finishDate(remaining: number, perMonth: number, today: string): 
   return months > 1200 ? null : { months, date: addMonths(today, months) }
 }
 
+/** The most goals the list keeps. Goal Getter stops adding at this number. */
+export const MAX_GOALS = 20
+
 export function cleanGoals(raw: unknown): Goal[] {
   if (!Array.isArray(raw)) return []
   const num = (x: unknown) => (typeof x === 'number' && Number.isFinite(x) && x >= 0 ? round2(Math.min(x, 1e9)) : 0)
-  return raw.filter(g => g && typeof g.id === 'string' && typeof g.date === 'string' && isDate(g.date) && num(g.target) > 0).slice(0, 20)
+  return raw.filter(g => g && typeof g.id === 'string' && typeof g.date === 'string' && isDate(g.date) && num(g.target) > 0).slice(0, MAX_GOALS)
     .map(g => ({ id: g.id, name: String(g.name ?? '').slice(0, 40) || 'My goal', icon: String(g.icon ?? 'goal').slice(0, 24), target: num(g.target), saved: num(g.saved), date: g.date }))
 }
