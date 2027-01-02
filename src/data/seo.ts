@@ -7,7 +7,8 @@ import { STATIC_ROUTES } from './nav'
  * Aim for titles up to about 60 characters and descriptions up to about 160.
  * New page? Add it here AND in public/sitemap.xml (`npm test` tells you if one is missing).
  */
-export const SITE_URL = 'https://duitdecoded.github.io'
+/** The live address. public/CNAME, index.html, robots.txt and sitemap.xml must use the same one (`npm test` checks). */
+export const SITE_URL = 'https://duitdecoded.my'
 export const OG_IMAGE = `${SITE_URL}/og-image.png`
 
 export interface Seo { title: string; description: string }

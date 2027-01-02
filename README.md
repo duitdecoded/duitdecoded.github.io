@@ -131,7 +131,9 @@ Adding a page? Add it to `src/data/seo.ts` and `public/sitemap.xml`. `npm test` 
 
 **GitHub Pages (current live site)**
 
-Live address: **https://duitdecoded.github.io/** (repository `duitdecoded/duitdecoded.github.io`)
+Live address: **https://duitdecoded.my/** (repository `duitdecoded/duitdecoded.github.io`)
+
+**Custom domain:** `public/CNAME` holds the domain and is uploaded with every publish. Don't delete it: GitHub Pages would drop the domain. GitHub sends visitors from the old `duitdecoded.github.io` address to the new one. The domain is registered with Exabytes, and its DNS records point to GitHub Pages.
 
 To publish your latest changes:
 

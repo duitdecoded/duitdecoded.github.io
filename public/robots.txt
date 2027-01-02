@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://duitdecoded.github.io/sitemap.xml
+Sitemap: https://duitdecoded.my/sitemap.xml

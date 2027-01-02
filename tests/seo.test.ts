@@ -31,3 +31,13 @@ test('seo: addresses work with or without the ending slash; unknown pages are no
   assert.equal(seoFor('/'), SEO['/'])
   assert.equal(seoFor('/no-such-page'), undefined)
 })
+
+test('seo: every file that names the live address uses the same one', () => {
+  assert.equal(readFileSync('public/CNAME', 'utf8').trim(), new URL(SITE_URL).host)
+  const html = readFileSync('index.html', 'utf8')
+  assert.ok(html.includes(`property="og:url" content="${SITE_URL}/"`))
+  for (const tag of ['property="og:image"', 'name="twitter:image"']) assert.ok(html.includes(`${tag} content="${SITE_URL}/og-image.png"`), tag)
+  for (const file of ['index.html', 'public/robots.txt', 'public/sitemap.xml', 'src/data/seo.ts']) {
+    assert.ok(!readFileSync(file, 'utf8').includes('duitdecoded.github.io'), `${file} still has the old address`)
+  }
+})
