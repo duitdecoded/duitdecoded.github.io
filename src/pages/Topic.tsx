@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { SITE } from '../config'
+import { ApaRef } from '../components/ApaRef'
 import { Fold } from '../components/Learn'
 import { LessonPart, type Guide } from '../components/LessonParts'
 import { TapToUnderstand } from '../components/Rich'
@@ -28,7 +29,7 @@ async function load(t: Info): Promise<Guide> {
 }
 
 /** Guides that link to Scam Shield */
-const SCAM_TOPICS: string[] = ['internship-scams', 'investment-scams', 'money-mules', 'marketplace-rights', 'e-wallets', 'scholarships-and-aid', 'renting-first-room', 'concert-instalments']
+const SCAM_TOPICS: string[] = ['internship-scams', 'investment-scams', 'money-mules', 'marketplace-rights', 'e-wallets', 'scholarships-and-aid', 'renting-first-room', 'concert-instalments', 'identity-theft', 'duitnow-explained', 'personal-loans-moneylenders']
 
 export default function Topic() {
   const { slug } = useParams()
@@ -121,6 +122,14 @@ function GuidePage({ t }: { t: Info }) {
 function Sources({ t, a }: Guide) {
   const list = t.load ? (a?.refs ?? []).map(x => ({ name: x.title, org: x.org, url: x.url })) : t.sources.map(s => ({ name: s.label, org: `${s.publisher}${s.note ? `. ${s.note}` : ''}`, url: s.url }))
   const date = t.updated ?? SITE.sourcesCheckedOn
+  if (a?.refs[0].apa) return (
+    <section className="mt-10 measure border-t border-beige pt-6" aria-labelledby="references">
+      <h2 id="references" className="scroll-mt-28 text-3xl sm:text-4xl">References</h2>
+      <p className="mt-2 text-sm text-taupe">Opened and read on {date}. Rules and rates change, so always confirm the latest details at the source.</p>
+      <ul className="mt-4 space-y-3 text-[15px]">{a.refs.map(x => <li key={x.url} className="pl-7 -indent-7"><ApaRef r={x} link /></li>)}</ul>
+      <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-taupe"><LastUpdated date={date} /> General information, not personal financial advice.</div>
+    </section>
+  )
   return (
     <div className="mt-10 measure border-t border-beige">
       <Fold title={`Sources (${list.length})`}>

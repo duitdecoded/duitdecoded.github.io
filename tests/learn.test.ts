@@ -71,6 +71,7 @@ test('calculators open on the same answers as the guides', () => {
     ['first-payslip', '≈ RM2,384'], ['socso-and-eis', 'RM1,600'], ['pcb-income-tax', 'RM0.00'], ['freelancing-malaysia', 'RM0'], ['foreign-exchange', 'RM36.00'],
     ['ccris-and-ctos', '3 of 12'], ['paying-off-debt', '11 months'], ['first-car-costs', 'RM969'], ['car-loans-hire-purchase', '≈ 5.5%'], ['inflation-explained', 'RM60.95'], ['compound-interest', 'RM69,405'], ['investing-and-risk', '+43%'],
     ['diversification', '20%'], ['asb-asm-fixed-deposit', 'RM32.00'], ['where-to-keep-savings', 'RM700'], ['monthly-budget', 'RM100'], ['discounts-and-sales', 'RM39'], ['lending-and-guarantors', 'RM9,000'], ['first-job-offer', 'RM200'],
+    ['debit-vs-credit-cards', 'RM45.00'], ['personal-loans-moneylenders', 'RM1,374'], ['banking-fees', 'RM86'], ['splitting-bills', 'RM15.00'], ['cost-per-use', 'RM2.08'], ['student-travel-budget', 'RM990'], ['reits-explained', 'RM35'], ['investment-fees', 'RM10,160'], ['bonds-and-sukuk', 'RM973'], ['robo-advisors', '12.0%'], ['part-time-jobs', 'RM110.00'], ['freelance-invoices', 'RM120'], ['salary-negotiation', 'RM7,566'], ['student-business', '30'], ['pidm-explained', 'RM50,000'], ['hospital-bills', 'RM1,800'],
   ]
   for (const [slug, answer] of big) assert.equal(at(slug).big[0], answer, slug)
   assert.deepEqual(at('budi95-petrol').parts.map(p => p.text), ['10.05 L', '5.93 L'])
@@ -80,6 +81,11 @@ test('calculators open on the same answers as the guides', () => {
   assert.equal(at('credit-cards').big[0], 'RM6.00') // 800 − 200 = 600, × 12% ÷ 12
   assert.equal(at('credit-cards', { paid: 100 }).big[0], 'RM0.00')
   assert.equal(at('emergency-funds').big[0], '30 weeks')
+  // Other answers that the guides print
+  assert.deepEqual([[3, 3], [3, 10], [4, 3], [5, 10]].map(([rate, years]) => at('bonds-and-sukuk', { rate, years }).big[0]), ['RM1,028', 'RM1,085', 'RM1,000', 'RM923'])
+  assert.deepEqual([0.5, 1].map(fee => at('investment-fees', { fee }).big[0]), ['RM2,894', 'RM5,538'])
+  assert.equal(at('hospital-bills').parts[0].text, 'RM60')
+  assert.equal(at('personal-loans-moneylenders', { loan: 2000, years: 1 }).big[0], 'RM110')
   // PTPTN's own published sum: RM19,432 over 10 years is RM178.13 a month
   assert.deepEqual([at('ptptn-repayment', { owe: 19432 }).big[0], at('ptptn-repayment', { owe: 19432 }).parts[1].text], ['RM178.13', 'RM1,943'])
   // The three people in the tax guide

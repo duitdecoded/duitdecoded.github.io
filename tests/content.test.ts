@@ -5,6 +5,7 @@ import { SCENARIOS } from '../src/data/scenarios.ts'
 import { CATEGORIES, RELATED, TOPICS } from '../src/data/topics.ts'
 import { articleText } from '../src/data/articles/types.ts'
 import { R } from '../src/data/articles/refs.ts'
+import { SOURCE_IDS } from '../src/data/articles/sources.ts'
 import { GLOSSARY } from '../src/data/glossary.ts'
 import { READING } from '../src/data/reading.ts'
 import { REELS } from '../src/data/reels.ts'
@@ -30,10 +31,10 @@ test('scenarios: at least 6, each with exactly 3 options and one best answer', (
 })
 
 test('topics: every topic has sources with https links and all required sections', () => {
-  assert.equal(TOPICS.length, 37)
-  assert.equal(new Set(TOPICS.map(t => t.slug)).size, 37)
-  assert.equal(new Set(TOPICS.map(t => t.title)).size, 37)
-  assert.equal(TOPICS.filter(t => t.load).length, 28)
+  assert.equal(TOPICS.length, 57)
+  assert.equal(new Set(TOPICS.map(t => t.slug)).size, 57)
+  assert.equal(new Set(TOPICS.map(t => t.title)).size, 57)
+  assert.equal(TOPICS.filter(t => t.load).length, 48)
   assert.ok(TOPICS.some(t => t.slug === 'social-spending'))
   for (const t of TOPICS) {
     assert.ok((CATEGORIES as readonly string[]).includes(t.category), t.slug)
@@ -95,14 +96,29 @@ test('scam game has both kinds of message, and practice links use a reserved dom
 })
 
 test('long articles: complete, the right length, and every citation matches a reference', async () => {
-  const usedRefs = new Set<string>()
+  const usedRefs = new Set<string>(), usedApa = new Set<string>()
   for (const t of TOPICS) {
     if (!t.load) continue
-    const a = (await t.load()).default, text = articleText(a).join('\n'), body = text.replace(/\[\d+\]|\*\*/g, ' ')
+    const a = (await t.load()).default, text = articleText(a).join('\n'), body = text.replace(/\[\d+\]|\[@[\w;-]+\]|\*\*/g, ' ')
     const words = body.split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length
     assert.ok(words >= 800 && words <= 1200, `${t.slug}: ${words} words`)
     for (const part of [a.intro, a.why, a.sections, a.examples, a.mistakes, a.tips, a.takeaways, a.faqs]) assert.ok(part.length, t.slug)
     assert.ok(a.refs.length >= 3, `${t.slug}: at least three references`)
+    assert.equal(new Set(a.refs.map(r => r.url)).size, a.refs.length, `${t.slug}: no repeated reference`)
+    assert.ok(a.refs.every(r => r.org && r.title && r.url.startsWith('https://')), t.slug)
+    assert.doesNotMatch(text, /—/, `${t.slug}: no long dashes`)
+    if (a.refs[0].apa) {
+      // APA guides: [@key] in the text, and an alphabetical list. Both ways must match, in the article itself.
+      const keys = (x: string) => [...x.matchAll(/\[@([\w;-]+)\]/g)].flatMap(m => m[1].split(';')), ids = a.refs.map(r => r.apa!.id)
+      assert.deepEqual([...new Set(keys(text))].sort(), [...ids].sort(), `${t.slug}: citations and references match`)
+      for (const id of keys(JSON.stringify(READING[t.slug]))) assert.ok(ids.includes(id), `${t.slug}: the summary cites ${id}`)
+      for (const r of a.refs) usedApa.add(r.apa!.id)
+      const names = a.refs.map(r => `${r.apa!.by || r.title} ${r.apa!.year}`.toLowerCase())
+      assert.deepEqual(names.map(n => n.split(' ')[0]), names.map(n => n.split(' ')[0]).sort((x, y) => x.localeCompare(y)), `${t.slug}: references in alphabetical order`)
+      assert.equal(new Set(a.refs.map(r => `${r.apa!.cite} ${r.apa!.year}`)).size, a.refs.length, `${t.slug}: two sources never look the same in the text`)
+      assert.doesNotMatch(text, /\[\d+\]/, t.slug)
+      continue
+    }
     const cited = [...new Set([...text.matchAll(/\[(\d+)\]/g)].map(m => Number(m[1])))]
     assert.deepEqual([...cited].sort((x, y) => x - y), a.refs.map((_, i) => i + 1), `${t.slug}: citations and references match`)
     assert.deepEqual(cited, a.refs.map((_, i) => i + 1), `${t.slug}: references are numbered in reading order`)
@@ -110,11 +126,13 @@ test('long articles: complete, the right length, and every citation matches a re
     for (const r of a.refs) { assert.ok(r.org && r.title && r.url.startsWith('https://'), t.slug); usedRefs.add(r.url) }
     assert.doesNotMatch(text, /—/, `${t.slug}: no long dashes`)
   }
+  for (const id of SOURCE_IDS) assert.ok(usedApa.has(id), `unused source: ${id}`)
   for (const r of Object.values(R)) assert.ok(usedRefs.has(r.url), `unused reference: ${r.title}`)
 })
 test('search finds every long article by its everyday words', () => {
   const words: Record<string, string> = { 'ccris-and-ctos': 'ctos', 'paying-off-debt': 'debt', 'ptptn-repayment': 'ptptn repayment', 'first-car-costs': 'road tax', 'car-loans-hire-purchase': 'hire purchase', 'inflation-explained': 'prices', 'compound-interest': 'compound', 'investing-and-risk': 'investing',
     diversification: 'diversification', 'asb-asm-fixed-deposit': 'asb', 'where-to-keep-savings': 'pidm', 'monthly-budget': 'living expenses', 'discounts-and-sales': 'discount', 'lending-and-guarantors': 'guarantor', 'investment-scams': 'ponzi', 'money-mules': 'mule', 'first-job-offer': 'job offer',
-    'first-payslip': 'payslip', 'socso-and-eis': 'perkeso', 'pcb-income-tax': 'income tax', 'scholarships-and-aid': 'ptptn', 'renting-first-room': 'deposit rent', 'insurance-and-takaful': 'takaful', 'e-wallets': 'duitnow', 'foreign-exchange': 'money changer', 'side-hustle-pricing': 'side hustle', 'freelancing-malaysia': 'freelance ssm', 'marketplace-rights': 'refund shopee' }
+    'first-payslip': 'payslip', 'socso-and-eis': 'perkeso', 'pcb-income-tax': 'income tax', 'scholarships-and-aid': 'ptptn', 'renting-first-room': 'deposit rent', 'insurance-and-takaful': 'takaful', 'e-wallets': 'duitnow', 'foreign-exchange': 'money changer', 'side-hustle-pricing': 'side hustle', 'freelancing-malaysia': 'freelance ssm', 'marketplace-rights': 'refund shopee',
+    'debit-vs-credit-cards': 'debit card', 'duitnow-explained': 'duitnow wrong', 'personal-loans-moneylenders': 'ah long', 'banking-fees': 'atm fee', 'splitting-bills': 'split bill', 'cost-per-use': 'worth it', 'refunds-and-returns': 'no refund', 'student-travel-budget': 'travel', 'reits-explained': 'reit', 'investment-fees': 'sales charge', 'bonds-and-sukuk': 'sukuk', 'robo-advisors': 'robo', 'part-time-jobs': 'part time', 'freelance-invoices': 'invoice', 'salary-negotiation': 'expected salary', 'student-business': 'small business', 'pidm-explained': 'pidm', 'hospital-bills': 'hospital', 'identity-theft': 'identity', 'financial-paperwork': 'documents' }
   for (const [slug, q] of Object.entries(words)) assert.ok(search(q).slice(0, 5).some(r => r.to === `/decode/${slug}`), `${q} -> ${slug}`)
 })

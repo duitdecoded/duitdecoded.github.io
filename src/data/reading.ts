@@ -1,4 +1,5 @@
 import type { TopicSlug } from './topics'
+import { MORE_READING } from './reading-more'
 
 /**
  * The quick, friendly front of every guide: what someone reads before the detail.
@@ -741,4 +742,5 @@ export const READING: Record<TopicSlug, Reading> = {
     stepsFrom: 'Compare two offers fairly',
   },
   // end of guides added January 2027
+  ...MORE_READING,
 }

@@ -1,9 +1,29 @@
 /**
  * Long, researched library articles. Each one lives in its own file and only downloads when it is opened.
- * Write [1] or [2][3] after a claim to link it to that number in `refs`. **bold** also works.
+ * Older guides write [1] or [2][3] after a claim to link it to that number in `refs`. **bold** also works.
+ * Newer guides use APA 7: write [@key] or [@key;other] after a claim, with `refs: apa('key', 'other')` from sources.ts.
  * `npm test` checks that every citation has a reference and every reference is used.
  */
-export interface Ref { org: string; title: string; url: string }
+export interface Ref { org: string; title: string; url: string; apa?: Apa }
+/** What an APA 7 reference needs on top of the title and link. */
+export interface Apa {
+  /** The name used in the text: [@id]. */
+  id: string
+  /** Author as written in the reference list. Empty for laws, which start with their title. */
+  by: string
+  /** Author as written in the text, such as "Kim et al.". */
+  cite: string
+  /** "2026" or "n.d.". Two works by the same author in one year get a and b. */
+  year: string
+  /** Month and day, such as "July 2". */
+  day?: string
+  /** Website, newspaper or journal, when it isn't the author. */
+  site?: string
+  /** After the journal's name, such as "(495), 265–280". */
+  pages?: string
+  /** page: the title is in italics. article: the newspaper or journal is. law: title only. */
+  kind: 'page' | 'article' | 'law'
+}
 export interface Section {
   h: string
   /** Paragraphs shown before the list or table. */

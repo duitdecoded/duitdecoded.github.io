@@ -256,6 +256,86 @@ export const SEO: Record<string, Seo> = {
     description: 'Notice period, probation, leave, overtime and bonds: how to read a first job contract in Malaysia, compare two offers and ask the right questions.',
   },
   // end of guides added January 2027
+  '/decode/debit-vs-credit-cards': {
+    title: 'Debit vs Credit Card: The Real Difference | Duit Decoded',
+    description: 'Same plastic, different money. What happens when you tap, what debit and credit cards cost in Malaysia, and which to use when. With an interest calculator.',
+  },
+  '/decode/duitnow-explained': {
+    title: 'DuitNow Explained: IDs, QR and Wrong Transfers | Duit Decoded',
+    description: 'How DuitNow IDs, QR codes and instant transfers work in Malaysia, the limits and fees, what to do after a wrong transfer, and the “scan to receive” scam.',
+  },
+  '/decode/personal-loans-moneylenders': {
+    title: 'Personal Loans and Moneylenders in Malaysia | Duit Decoded',
+    description: 'Flat or effective rate? See the real cost of a personal loan with a calculator, and how to tell a licensed moneylender from an Ah Long in Malaysia.',
+  },
+  '/decode/banking-fees': {
+    title: 'Bank Fees in Malaysia and How to Avoid Them | Duit Decoded',
+    description: 'Yearly card fees, the RM1 ATM change, overseas withdrawals and dormant accounts: common Malaysian bank fees, added up, and how students can avoid them.',
+  },
+  '/decode/splitting-bills': {
+    title: 'How to Split Bills Fairly With Friends | Duit Decoded',
+    description: 'Equal or own orders? Split a bill with SST and service charge using a simple calculator, and learn kind ways to ask friends to pay you back.',
+  },
+  '/decode/cost-per-use': {
+    title: 'Cost Per Use: Is It Really Worth It? | Duit Decoded',
+    description: 'A simple sum that shows what clothes, gadgets and memberships cost each time you use them, where it can trick you, and a calculator to try it yourself.',
+  },
+  '/decode/refunds-and-returns': {
+    title: 'Refund and Return Rights in Malaysia | Duit Decoded',
+    description: 'Is a “no refund” sign legal? Learn when Malaysian law gives you a repair, replacement or refund, when shop policy decides, and how to complain to KPDN.',
+  },
+  '/decode/student-travel-budget': {
+    title: 'Travel on a Student Budget: The Real Cost | Duit Decoded',
+    description: 'Price a whole trip with a simple calculator, avoid bad exchange rates, understand travel insurance and learn your flight delay rights in Malaysia.',
+  },
+  '/decode/reits-explained': {
+    title: 'What Are REITs? A Malaysian Beginner Guide | Duit Decoded',
+    description: 'How a REIT turns mall and office rent into payments, what the 2026 tax change means, why prices fall, and a calculator that shows payment versus price.',
+  },
+  '/decode/investment-fees': {
+    title: 'Investment Fees: What 2% a Year Costs You | Duit Decoded',
+    description: 'Sales charge, management fee and expense ratio in simple words, with Malaysian averages and a calculator showing what fees take over 20 years.',
+  },
+  '/decode/bonds-and-sukuk': {
+    title: 'Bonds and Sukuk Explained for Beginners | Duit Decoded',
+    description: 'Bonds are loans, sukuk are shares in an asset. See how both work in Malaysia, why prices fall when rates rise, and try the interest rate seesaw.',
+  },
+  '/decode/robo-advisors': {
+    title: 'Robo-Advisors in Malaysia: How They Work | Duit Decoded',
+    description: 'What a robo-advisor does, who regulates it in Malaysia, how fees and monthly minimums affect small balances, and what the app does not know about you.',
+  },
+  '/decode/part-time-jobs': {
+    title: 'Part-Time Job Rights and Pay in Malaysia | Duit Decoded',
+    description: 'RM8.72 an hour, paid holidays, sick leave and overtime: part-time job rights in Malaysia explained simply, with a shift pay calculator for students.',
+  },
+  '/decode/freelance-invoices': {
+    title: 'Freelance Invoices: How to Get Paid on Time | Duit Decoded',
+    description: 'What to put in a quote and invoice, how deposits protect you, and what to do about a late client in Malaysia, from reminders to small claims below RM5,000.',
+  },
+  '/decode/salary-negotiation': {
+    title: 'Salary Negotiation for Fresh Graduates | Duit Decoded',
+    description: 'What to say when they ask for your expected salary, how to research a fair number in Malaysia, and a calculator that shows what RM200 more is worth.',
+  },
+  '/decode/student-business': {
+    title: 'Starting a Student Business: The Money Side | Duit Decoded',
+    description: 'Break-even, margin, cash flow and SSM registration for student businesses in Malaysia, with a calculator that shows how many you must sell to earn.',
+  },
+  '/decode/pidm-explained': {
+    title: 'PIDM Explained: Is Your Money Protected? | Duit Decoded',
+    description: 'How PIDM protects up to RM250,000 per person at each member bank, how accounts are counted, and what is not covered, such as scams and unit trusts.',
+  },
+  '/decode/hospital-bills': {
+    title: 'Hospital Bills in Malaysia: A Student Guide | Duit Decoded',
+    description: 'What government and private hospitals charge in Malaysia, how deposits and guarantee letters work, and what to do if you cannot pay the bill.',
+  },
+  '/decode/identity-theft': {
+    title: 'Identity Theft in Malaysia: What to Do First | Duit Decoded',
+    description: 'A loan you never took? Learn the warning signs of identity theft in Malaysia, what to do in the first 24 hours, and how to protect your MyKad copies.',
+  },
+  '/decode/financial-paperwork': {
+    title: 'Financial Paperwork: What to Keep and Why | Duit Decoded',
+    description: 'Payslips, contracts, tax records and EPF nominations: what Malaysian students should keep, for how long, and what to check before signing anything.',
+  },
 }
 
 /** Every public page address, starting with the homepage. */

@@ -107,7 +107,7 @@ export default function Decode() {
 }
 
 /** A few of the new guides, one from each side of money. */
-const NEW_PICKS: TopicSlug[] = ['ptptn-repayment', 'first-car-costs', 'investment-scams', 'compound-interest', 'first-job-offer']
+const NEW_PICKS: TopicSlug[] = ['debit-vs-credit-cards', 'splitting-bills', 'part-time-jobs', 'investment-fees', 'identity-theft']
 
 function Front({ state }: { state: LearnState }) {
   const next = topicBySlug(unfinished(state)[0])
@@ -149,7 +149,7 @@ function Front({ state }: { state: LearnState }) {
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
       <section aria-labelledby="new">
         <h2 id="new" className="text-3xl sm:text-4xl">Just added</h2>
-        <p className="mt-1 text-taupe">{added.length} new guides, from PTPTN to your first car.</p>
+        <p className="mt-1 text-taupe">{added.length} new guides, from splitting bills to salary talks.</p>
         <Guides topics={NEW_PICKS.map(s => topicBySlug(s)!)} state={state} one />
         <Link to="/decode?cat=all&show=New" onClick={toTop} className="btn-secondary mt-5 w-full sm:w-auto">See all {added.length} new guides</Link>
       </section>
