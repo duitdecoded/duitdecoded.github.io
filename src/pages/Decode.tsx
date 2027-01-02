@@ -1,10 +1,10 @@
 import { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { LEARN, PARTS, SHELVES, START_HERE } from '../data/learn'
-import { CATEGORIES, TOPICS, topicBySlug, topicText, type Topic } from '../data/topics'
+import { CATEGORIES, TOPICS, topicBySlug, topicText, type Topic, type TopicSlug } from '../data/topics'
 import { SITE } from '../config'
 import { TopicIcon } from '../components/TopicIcon'
-import { PageHeader, usePageTitle } from '../components/ui'
+import { NewTag, PageHeader, usePageTitle } from '../components/ui'
 import { SearchBox } from '../components/SearchBox'
 import { progressLine, unfinished, type LearnState } from '../lib/learn'
 import { splitTitle } from '../lib/reading'
@@ -28,7 +28,7 @@ function Guides({ topics, state }: { topics: Topic[]; state: LearnState }) {
           <Link to={`/decode/${t.slug}`} className="group flex h-full items-center gap-4 py-4 sm:gap-5 sm:py-5">
             <TopicIcon slug={t.slug} className="h-12 w-12 shrink-0 transition group-hover:scale-110 sm:h-14 sm:w-14" />
             <span className="min-w-0 flex-1">
-              <span className="block text-sm font-bold text-forest">{progressLine(state[t.slug]) || `${LEARN[t.slug].level} · ${LEARN[t.slug].min} min`}</span>
+              <span className="flex flex-wrap items-center gap-2 text-sm font-bold text-forest">{progressLine(state[t.slug]) || `${LEARN[t.slug].level} · ${LEARN[t.slug].min} min`}{t.added && <NewTag />}</span>
               <span className="block text-lg font-extrabold leading-tight text-ink group-hover:text-forest sm:text-xl">{splitTitle(t.title)[0]}</span>
               <span className="mt-0.5 block text-[15px] leading-snug text-taupe">{t.short}</span>
             </span>
@@ -40,7 +40,7 @@ function Guides({ topics, state }: { topics: Topic[]; state: LearnState }) {
   )
 }
 
-const SHOW = ['Beginner', 'Step further', 'Not finished', 'Finished'] as const
+const SHOW = ['New', 'Beginner', 'Step further', 'Not finished', 'Finished'] as const
 
 export default function Decode() {
   usePageTitle('Decode Your Money')
@@ -56,13 +56,15 @@ export default function Decode() {
   const typing = Boolean(q.trim())
   const found = useMemo(() => {
     const typed = q.toLowerCase().split(/\s+/).filter(Boolean)
-    return typed.length ? TOPICS.filter(t => typed.every(w => haystack(t).includes(w))) : []
+    // A guide named after the word comes before one that only mentions it.
+    const inTitle = (t: Topic) => { const title: string[] = t.title.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []; return typed.every(w => title.includes(w)) ? 0 : typed.every(w => title.some(x => x.startsWith(w))) ? 1 : 2 }
+    return typed.length ? TOPICS.filter(t => typed.every(w => haystack(t).includes(w))).sort((a, b) => inTitle(a) - inTitle(b)) : []
   }, [q])
   const count = (n: number) => `${n} ${n === 1 ? 'guide' : 'guides'}`
 
   if (shelf && !typing) {
     const info = SHELVES.find(s => s.name === shelf)
-    const fits = (t: Topic) => !show || (show === 'Finished' ? Boolean(state[t.slug]?.done) : show === 'Not finished' ? !state[t.slug]?.done : LEARN[t.slug].level === show)
+    const fits = (t: Topic) => !show || (show === 'New' ? Boolean(t.added) : show === 'Finished' ? Boolean(state[t.slug]?.done) : show === 'Not finished' ? !state[t.slug]?.done : LEARN[t.slug].level === show)
     const topics = (info ? info.guides : SHELVES.flatMap(s => s.guides)).map(s => topicBySlug(s)!).filter(fits)
     return (
       <div key={shelf}>
@@ -104,8 +106,12 @@ export default function Decode() {
   )
 }
 
+/** A few of the new guides, one from each side of money. */
+const NEW_PICKS: TopicSlug[] = ['ptptn-repayment', 'first-car-costs', 'investment-scams', 'compound-interest']
+
 function Front({ state }: { state: LearnState }) {
   const next = topicBySlug(unfinished(state)[0])
+  const added = TOPICS.filter(t => t.added)
   const done = TOPICS.filter(t => state[t.slug]?.done).length
   const tiles = [...SHELVES.map(s => ({ name: s.name as string, icon: s.icon, line: `${s.guides.length} guides`, to: `/decode?cat=${encodeURIComponent(s.name)}` })), { name: 'Money Slang', icon: 'glossary', line: 'Words decoded', to: '/glossary' }]
   return (
@@ -128,9 +134,9 @@ function Front({ state }: { state: LearnState }) {
 
       <section aria-labelledby="shelves">
         <h2 id="shelves" className="text-3xl sm:text-4xl">What’s on your mind?</h2>
-        <ul className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+        <ul className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3">
           {tiles.map(x => (
-            <li key={x.name}>
+            <li key={x.name} className="last:odd:col-span-2 lg:last:odd:col-span-1">
               <Link to={x.to} onClick={toTop} className="tile group flex h-full min-h-16 items-center gap-2 px-2.5 py-3 transition hover:brightness-[1.03] sm:gap-4 sm:px-5 sm:py-4">
                 <TopicIcon slug={x.icon} className="h-7 w-7 shrink-0 sm:h-11 sm:w-11" />
                 <span className="min-w-0"><span className="block text-[15px] font-extrabold leading-tight text-ink group-hover:text-forest sm:text-lg">{x.name}</span><span className="block text-[13px] leading-snug text-taupe sm:text-sm">{x.line}</span></span>
@@ -138,6 +144,13 @@ function Front({ state }: { state: LearnState }) {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="new">
+        <h2 id="new" className="text-3xl sm:text-4xl">Just added</h2>
+        <p className="mt-1 text-taupe">{added.length} new guides, from PTPTN to your first car.</p>
+        <Guides topics={NEW_PICKS.map(s => topicBySlug(s)!)} state={state} />
+        <Link to="/decode?cat=all&show=New" onClick={toTop} className="btn-secondary mt-5 w-full sm:w-auto">See all {added.length} new guides</Link>
       </section>
 
       <section aria-labelledby="start">

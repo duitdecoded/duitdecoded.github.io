@@ -28,7 +28,7 @@ async function load(t: Info): Promise<Guide> {
 }
 
 /** Guides that link to Scam Shield */
-const SCAM_TOPICS: string[] = ['internship-scams', 'marketplace-rights', 'e-wallets', 'scholarships-and-aid', 'renting-first-room', 'concert-instalments']
+const SCAM_TOPICS: string[] = ['internship-scams', 'investment-scams', 'money-mules', 'marketplace-rights', 'e-wallets', 'scholarships-and-aid', 'renting-first-room', 'concert-instalments']
 
 export default function Topic() {
   const { slug } = useParams()

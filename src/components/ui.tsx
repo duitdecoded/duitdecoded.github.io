@@ -144,3 +144,5 @@ export function DeviceNote({ what, saved = true, children }: { what: string; sav
     </div>
   )
 }
+
+export const NewTag = () => <span className="badge-gold rounded-full px-2 py-0.5 text-[12px] font-bold leading-snug">New</span>

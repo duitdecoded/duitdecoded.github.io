@@ -88,3 +88,42 @@ export function subscriptions(items: SubItem[]) {
   const monthly = round2(items.reduce((a, s) => a + (Number.isFinite(s.price) ? s.price : 0), 0))
   return { count: items.length, monthly, annual: round2(monthly * 12), threeYears: round2(monthly * 36) }
 }
+
+/** Clears a card balance. Without `pay`, only the minimum is paid: 5% of the balance or RM50, whichever is more. */
+export function payoff(balance: number, rate: number, pay?: number): { months: number; interest: number; clears: boolean } {
+  let owed = balance, interest = 0, months = 0
+  while (owed > 0.005) {
+    const charge = (owed * rate) / 1200
+    const amount = pay ?? Math.max(owed * 0.05, 50)
+    if (amount <= charge || months >= 1200) return { months, interest: round2(interest), clears: false }
+    interest += charge
+    owed = Math.max(0, owed + charge - amount)
+    months++
+  }
+  return { months, interest: round2(interest), clears: true }
+}
+
+/** Adds the same amount at the end of every month, with growth added monthly. */
+export function grow(month: number, years: number, rate: number): { total: number; put: number; growth: number } {
+  let total = 0
+  for (let m = 0; m < years * 12; m++) total = total * (1 + rate / 1200) + month
+  const put = month * years * 12
+  return { total: round2(total), put, growth: round2(total - put) }
+}
+
+/** The equal monthly payment on a reducing-balance loan. */
+export function loanPayment(loan: number, rate: number, years: number): number {
+  const i = rate / 1200, n = years * 12
+  return i === 0 ? loan / n : (loan * i) / (1 - (1 + i) ** -n)
+}
+
+/** A flat-rate loan, and the yearly reducing-balance rate that would give the same payment. */
+export function flatLoan(loan: number, flat: number, years: number): { interest: number; monthly: number; effective: number } {
+  const interest = (loan * flat * years) / 100, monthly = (loan + interest) / (years * 12)
+  let low = 0, high = 100
+  for (let k = 0; k < 60; k++) {
+    const mid = (low + high) / 2
+    if (loanPayment(loan, mid, years) > monthly) high = mid; else low = mid
+  }
+  return { interest: round2(interest), monthly: round2(monthly), effective: round2((low + high) / 2) }
+}

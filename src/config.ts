@@ -12,6 +12,8 @@ export const SITE = {
   sourcesCheckedOn: '21 December 2026',
   /** Date the long articles in src/data/articles/ and their references were last checked. */
   articlesCheckedOn: '30 December 2026',
+  /** Date the guides added in January 2027 and their references were checked. */
+  newArticlesCheckedOn: '2 January 2027',
   /** Date the Scam Shield alerts, hotlines and official links were last checked. See src/features/shield/alerts.ts. */
   shieldCheckedOn: '31 December 2026',
 }

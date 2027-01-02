@@ -8,6 +8,7 @@ import { NAV_GROUPS, type NavGroup } from '../data/nav'
 import { Wordmark } from './Wordmark'
 import { scrollBehavior } from '../lib/motion'
 import { TopicIcon } from './TopicIcon'
+import { NewTag } from './ui'
 import { InstagramLink } from './InstagramLink'
 
 function useRouteEffects() {
@@ -34,7 +35,6 @@ function useRouteEffects() {
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   `inline-flex min-h-11 items-center rounded-full px-3.5 text-[15px] font-semibold whitespace-nowrap transition ${isActive ? 'chip-btn is-on' : 'text-ink hover:bg-white/80'}`
 
-const NewTag = () => <span className="badge-gold rounded-full px-2 py-0.5 text-[12px] font-bold leading-snug">New</span>
 const SearchIcon = () => <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
 
 /** Desktop menu group. Opens on click or keyboard; closes on Escape, outside click or when a link is chosen. */

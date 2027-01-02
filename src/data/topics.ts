@@ -16,6 +16,23 @@ export type TopicSlug =
   | 'side-hustle-pricing'
   | 'freelancing-malaysia'
   | 'marketplace-rights'
+  | 'ccris-and-ctos'
+  | 'paying-off-debt'
+  | 'ptptn-repayment'
+  | 'first-car-costs'
+  | 'car-loans-hire-purchase'
+  | 'inflation-explained'
+  | 'compound-interest'
+  | 'investing-and-risk'
+  | 'diversification'
+  | 'asb-asm-fixed-deposit'
+  | 'where-to-keep-savings'
+  | 'monthly-budget'
+  | 'discounts-and-sales'
+  | 'lending-and-guarantors'
+  | 'investment-scams'
+  | 'money-mules'
+  | 'first-job-offer'
 
 export interface Source { label: string; url: string; publisher: string; note?: string }
 
@@ -29,6 +46,8 @@ interface TopicBase {
   extraDisclaimer?: string
   /** Date the content and sources were last reviewed. Defaults to SITE.sourcesCheckedOn. */
   updated?: string
+  /** Marks a guide as new in the library. Take it off when it is no longer new. */
+  added?: boolean
 }
 /** A short guide. Its explanation is in reading.ts and the rest is in this file. */
 export interface ShortGuide extends TopicBase {
@@ -421,6 +440,215 @@ export const TOPICS: Topic[] = [
     updated: SITE.articlesCheckedOn,
     load: () => import('./articles/marketplace-rights'),
   },
+  // guides added January 2027
+  {
+    slug: 'ccris-and-ctos',
+    title: 'CCRIS and CTOS Explained: Does Your Financial Record Matter?',
+    short: 'What banks can see about you, and how to check it yourself.',
+    category: 'Credit',
+    intro: 'What CCRIS and CTOS are, how a late payment shows up, who can see it, and how to fix a mistake.',
+    keywords: 'ccris ctos credit report score blacklist blacklisted eccris experian credit bureau bank loan rejected arrears history',
+    tool: { label: 'Money Reality Check', to: '/reality-check', blurb: 'Thinking of a new instalment? See what it does to your month first.' },
+    added: true,
+    updated: SITE.newArticlesCheckedOn,
+    load: () => import('./articles/ccris-and-ctos'),
+  },
+  {
+    slug: 'paying-off-debt',
+    title: 'Paying Off Debt: Why the Minimum Payment Takes So Long',
+    short: 'See what the minimum really costs, then build a way out.',
+    category: 'Credit',
+    intro: 'How interest grows on a card balance, what happens when you pay only the minimum, and two simple ways to clear debt.',
+    keywords: 'debt minimum payment credit card interest balance snowball avalanche akpk dmp debt management repay late payment owe',
+    tool: { label: 'My Money Dashboard', to: '/dashboard', blurb: 'Find out how much you could really put towards a debt each month.' },
+    added: true,
+    updated: SITE.newArticlesCheckedOn,
+    load: () => import('./articles/paying-off-debt'),
+  },
+  {
+    slug: 'ptptn-repayment',
+    title: 'PTPTN Repayment: What Happens After You Graduate?',
+    short: 'When it starts, how the 1% works, and what to do on a low salary.',
+    category: 'Credit',
+    intro: 'When PTPTN repayment starts, how your monthly amount is worked out, and the help available for 2027.',
+    keywords: 'ptptn repayment loan graduate ujrah discount defer postpone rm50 restructure first class exemption ccris salary deduction direct debit',
+    tool: { label: 'Money Forecast', to: '/forecast', blurb: 'Add the repayment to your month and see if your money still lasts.' },
+    added: true,
+    updated: SITE.newArticlesCheckedOn,
+    load: () => import('./articles/ptptn-repayment'),
+  },
+  {
+    slug: 'first-car-costs',
+    title: 'Your First Car: The Real Cost Beyond the Price Tag',
+    short: 'The loan is only part of it. Add up the whole month first.',
+    category: 'Spending',
+    intro: 'Fuel, tolls, parking, insurance, road tax and servicing: what a first car really costs each month.',
+    keywords: 'car kereta first car cost petrol toll parking insurance road tax roadtax ncd service maintenance perodua bezza myvi used car motorcycle',
+    tool: { label: 'Money Reality Check', to: '/reality-check', blurb: 'Put the full monthly cost in and see what is left of your pay.' },
+    added: true,
+    updated: SITE.newArticlesCheckedOn,
+    load: () => import('./articles/first-car-costs'),
+  },
+  {
+    slug: 'car-loans-hire-purchase',
+    title: 'Car Loans in Malaysia: How Hire Purchase Works',
+    short: 'Flat rates, effective rates and the new rules from 2026.',
+    category: 'Credit',
+    intro: 'Who owns the car while you pay, why a “3%” loan can really cost about 5.5%, and what changed in June 2026.',
+    keywords: 'car loan hire purchase hp flat rate effective interest rate eir rule of 78 reducing balance early settlement repossess kereta tarik deposit tenure',
+    tool: { label: 'Instalment calculator', to: '/tools#instalment', blurb: 'Split a price into monthly payments and see the total you repay.' },
+    added: true,
+    updated: SITE.newArticlesCheckedOn,
+    load: () => import('./articles/car-loans-hire-purchase'),
+  },
+  {
+    slug: 'inflation-explained',
+    title: 'Inflation Explained: Why RM50 Buys Less Than It Used To',
+    short: 'What the official number means, and why your lunch feels worse.',
+    category: 'Financial Basics',
+    intro: 'What inflation is, how Malaysia measures it, and what it does to your cash, your savings and your pay rise.',
+    keywords: 'inflation cpi price prices rising cost of living dosm purchasing power expensive nasi lemak real return pay rise',
+    tool: { label: 'My Money Dashboard', to: '/dashboard', blurb: 'Compare this month’s food and transport with last month’s.' },
+    added: true,
+    updated: SITE.newArticlesCheckedOn,
+    load: () => import('./articles/inflation-explained'),
+  },
+  {
+    slug: 'compound-interest',
+    title: 'Compound Interest: How Small Amounts Grow Over Time',
+    short: 'Why starting early can beat starting big.',
+    category: 'Investing',
+    intro: 'How growth can earn its own growth, why time matters so much, and what can slow it down.',
+    keywords: 'compound compounding interest dividend growth time early monthly rule of 72 epf asb savings calculator return',
+    tool: { label: 'Goal Getter', to: '/goals', blurb: 'Turn “I should save” into an amount for each week or month.' },
+    added: true,
+    updated: SITE.newArticlesCheckedOn,
+    load: () => import('./articles/compound-interest'),
+  },
+  {
+    slug: 'investing-and-risk',
+    title: 'Investing for Beginners: Understand Risk Before Returns',
+    short: 'What you can lose comes before what you can earn.',
+    category: 'Investing',
+    intro: 'What investing is, the kinds of risk you take, and how to tell whether you are ready to begin.',
+    keywords: 'invest investing investment risk return unit trust etf shares stocks bursa robo beginner risk appetite cooling off volatility crypto',
+    extraDisclaimer: 'This guide explains how investing works. It does not recommend any product, and it is not financial advice.',
+    tool: { label: 'Goal Getter', to: '/goals', blurb: 'Build your cushion first. Set an amount and a date.' },
+    added: true,
+    updated: SITE.newArticlesCheckedOn,
+    load: () => import('./articles/investing-and-risk'),
+  },
+  {
+    slug: 'diversification',
+    title: 'Diversification: Don’t Put All Your Money in One Place',
+    short: 'Ten eggs, one basket, and what happens when it falls.',
+    category: 'Investing',
+    intro: 'How spreading your money limits the damage from one bad choice, and what it cannot protect you from.',
+    keywords: 'diversification diversify spread risk portfolio eggs basket etf index fund balanced shares one company mix',
+    extraDisclaimer: 'This guide explains an idea. It does not recommend any product or mix, and it is not financial advice.',
+    tool: { label: 'Money IQ', to: '/quiz', blurb: 'Test what you know about money, with the “why” behind each answer.' },
+    added: true,
+    updated: SITE.newArticlesCheckedOn,
+    load: () => import('./articles/diversification'),
+  },
+  {
+    slug: 'asb-asm-fixed-deposit',
+    title: 'ASB, ASM and Fixed Deposits: What’s the Difference?',
+    short: 'Who can join, what they paid, and what each one promises.',
+    category: 'Investing',
+    intro: 'Three places Malaysians often put money, side by side: eligibility, returns, protection and getting your money out.',
+    keywords: 'asb asm asnb amanah saham bumiputera malaysia fixed deposit fd unit trust sen per unit distribution dividend pidm maybank rate eligibility',
+    extraDisclaimer: 'We compare how these products work. We do not recommend one, and past distributions do not tell you what the next one will be.',
+    tool: { label: 'Goal Getter', to: '/goals', blurb: 'Work out how much to put aside each month for your goal.' },
+    added: true,
+    updated: SITE.newArticlesCheckedOn,
+    load: () => import('./articles/asb-asm-fixed-deposit'),
+  },
+  {
+    slug: 'where-to-keep-savings',
+    title: 'Where to Keep Your Savings: Accounts, E-Wallets and PIDM',
+    short: 'You have saved it. Now give it a safe home.',
+    category: 'Saving',
+    intro: 'Which place suits which money, what PIDM protects, and what it does not cover.',
+    keywords: 'savings account bank pidm protected deposit insurance rm250000 e-wallet digital bank basic savings account where keep money safe',
+    tool: { label: 'Goal Getter', to: '/goals', blurb: 'Give each pot a target and a date.' },
+    added: true,
+    updated: SITE.newArticlesCheckedOn,
+    load: () => import('./articles/where-to-keep-savings'),
+  },
+  {
+    slug: 'monthly-budget',
+    title: 'Moving Out: A Realistic Monthly Budget for Living on Your Own',
+    short: 'After the deposit, what does an ordinary month cost?',
+    category: 'Spending',
+    intro: 'Food, transport, bills and all the small things: how to plan an ordinary month, with Malaysian city estimates.',
+    keywords: 'budget monthly living expenses moving out cost of living belanjawanku city klang valley johor penang kuching kota kinabalu food transport groceries hostel',
+    tool: { label: 'My Money Dashboard', to: '/dashboard', blurb: 'Type in your real month and see where the money goes.' },
+    added: true,
+    updated: SITE.newArticlesCheckedOn,
+    load: () => import('./articles/monthly-budget'),
+  },
+  {
+    slug: 'discounts-and-sales',
+    title: 'Sales and Discounts: How Offers Influence What You Spend',
+    short: 'Was it a good price, or a good story about a price?',
+    category: 'Spending',
+    intro: 'The tricks behind countdowns, free shipping and “70% off”, plus what Malaysian rules say about sales.',
+    keywords: 'sale discount 11.11 12.12 voucher free shipping flash sale countdown shopee lazada tiktok shop impulse cheap sale kpdn misleading price anchoring',
+    tool: { label: 'Money Reality Check', to: '/reality-check', blurb: 'About to check out? Ask it what the purchase does to your month.' },
+    added: true,
+    updated: SITE.newArticlesCheckedOn,
+    load: () => import('./articles/discounts-and-sales'),
+  },
+  {
+    slug: 'lending-and-guarantors',
+    title: 'Lending to Friends and Being a Guarantor: Know Before You Say Yes',
+    short: 'Two kind favours that can cost much more than you expect.',
+    category: 'Lifestyle',
+    intro: 'How to lend, or refuse, without losing a friend, and what you really promise when you sign as a guarantor.',
+    keywords: 'lend borrow money friend family guarantor penjamin loan sign boundaries say no iou utang hutang social guarantor bankrupt',
+    tool: { label: 'What Would You Do?', to: '/scenarios', blurb: 'Practise more money decisions with friends and family.' },
+    added: true,
+    updated: SITE.newArticlesCheckedOn,
+    load: () => import('./articles/lending-and-guarantors'),
+  },
+  {
+    slug: 'investment-scams',
+    title: 'Investment Scams: Red Flags Every Young Investor Should Know',
+    short: '“Guaranteed 10% a month” is not an opportunity.',
+    category: 'Scams',
+    intro: 'How investment scams work, the questions that expose them, and how to check a company with the Securities Commission.',
+    keywords: 'investment scam ponzi pelaburan scheme telegram guaranteed return clone firm alert list securities commission crypto usdt forex passive income fake platform',
+    tool: { label: 'Scam Shield', to: '/scam-shield', blurb: 'Paste a suspicious message or link and see which warning signs it has.' },
+    added: true,
+    updated: SITE.newArticlesCheckedOn,
+    load: () => import('./articles/investment-scams'),
+  },
+  {
+    slug: 'money-mules',
+    title: 'Money Mules: Why You Should Never Lend Your Bank Account',
+    short: 'Easy RM300 for a week? It can come with a court date.',
+    category: 'Scams',
+    intro: 'How students get pulled into moving stolen money, what the law says since October 2024, and what to do if it is already happening.',
+    keywords: 'money mule akaun keldai rent bank account atm card transfer job commission penal code 424 student arrested frozen account laundering',
+    tool: { label: 'Check a Message', to: '/scam-shield/message', blurb: 'Got a strange “easy job” offer? Paste it and check the warning signs.' },
+    added: true,
+    updated: SITE.newArticlesCheckedOn,
+    load: () => import('./articles/money-mules'),
+  },
+  {
+    slug: 'first-job-offer',
+    title: 'Your First Job Offer: Contract, Benefits and What to Ask',
+    short: 'Read past the salary before you sign.',
+    category: 'Work & Income',
+    intro: 'What a job contract should say, the minimum the Employment Act gives you, and how to compare two offers fairly.',
+    keywords: 'job offer letter contract employment act probation notice period bonus benefits annual leave overtime negotiate salary fresh graduate bond resign',
+    tool: { label: 'Money Forecast', to: '/forecast', blurb: 'See whether the take-home pay would last the whole month.' },
+    added: true,
+    updated: SITE.newArticlesCheckedOn,
+    load: () => import('./articles/first-job-offer'),
+  },
+  // end of guides added January 2027
 ]
 
 /** Related topics shown at the bottom of each topic page. */
@@ -445,10 +673,27 @@ export const RELATED: Record<TopicSlug, TopicSlug[]> = {
   'side-hustle-pricing': ['freelancing-malaysia', 'pcb-income-tax', 'emergency-funds'],
   'freelancing-malaysia': ['side-hustle-pricing', 'pcb-income-tax', 'socso-and-eis'],
   'marketplace-rights': ['internship-scams', 'e-wallets', 'renting-first-room'],
+  'ccris-and-ctos': ['paying-off-debt', 'ptptn-repayment', 'credit-cards'],
+  'paying-off-debt': ['credit-cards', 'ccris-and-ctos', 'buy-now-pay-later'],
+  'ptptn-repayment': ['ccris-and-ctos', 'first-job-offer', 'scholarships-and-aid'],
+  'first-car-costs': ['car-loans-hire-purchase', 'budi95-petrol', 'insurance-and-takaful'],
+  'car-loans-hire-purchase': ['first-car-costs', 'ccris-and-ctos', 'lending-and-guarantors'],
+  'inflation-explained': ['compound-interest', 'where-to-keep-savings', 'monthly-budget'],
+  'compound-interest': ['investing-and-risk', 'inflation-explained', 'epf-i-simpan'],
+  'investing-and-risk': ['diversification', 'investment-scams', 'compound-interest'],
+  'diversification': ['investing-and-risk', 'asb-asm-fixed-deposit', 'investment-scams'],
+  'asb-asm-fixed-deposit': ['where-to-keep-savings', 'investing-and-risk', 'compound-interest'],
+  'where-to-keep-savings': ['emergency-funds', 'e-wallets', 'asb-asm-fixed-deposit'],
+  'monthly-budget': ['renting-first-room', 'discounts-and-sales', 'emergency-funds'],
+  'discounts-and-sales': ['marketplace-rights', 'buy-now-pay-later', 'monthly-budget'],
+  'lending-and-guarantors': ['social-spending', 'money-mules', 'car-loans-hire-purchase'],
+  'investment-scams': ['money-mules', 'investing-and-risk', 'internship-scams'],
+  'money-mules': ['investment-scams', 'internship-scams', 'lending-and-guarantors'],
+  'first-job-offer': ['first-payslip', 'socso-and-eis', 'ptptn-repayment'],
 }
 
 /** Topic categories, in display order, for the Decode Your Money filters. */
-export const CATEGORIES = ['Saving', 'Spending', 'Credit', 'Scams', 'Lifestyle', 'Work & Income', 'Financial Basics'] as const
+export const CATEGORIES = ['Saving', 'Spending', 'Credit', 'Investing', 'Scams', 'Lifestyle', 'Work & Income', 'Financial Basics'] as const
 
 const frontText = (r: Reading) => [...r.simple, ...r.cards.flatMap(c => c.slice(1)), ...(r.steps?.items.flat() ?? [])]
 

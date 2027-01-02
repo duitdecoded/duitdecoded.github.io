@@ -9,6 +9,7 @@ import { READING } from '../src/data/reading'
 import { SCENARIOS } from '../src/data/scenarios'
 import { cutWords, WORDS } from '../src/data/terms'
 import { CATEGORIES, TOPICS } from '../src/data/topics'
+import { flatLoan, grow, loanPayment, payoff } from '../src/lib/calc'
 import { cleanLearn, finished, movedTo, progressLine, unfinished } from '../src/lib/learn'
 import { partTexts, placeSections } from '../src/lib/lesson'
 
@@ -68,6 +69,8 @@ test('calculators open on the same answers as the guides', () => {
   const big: [string, string][] = [
     ['epf-i-simpan', 'RM2,400'], ['subscriptions', 'RM720'], ['concert-instalments', 'RM600'], ['social-spending', 'RM100'], ['renting-first-room', 'RM2,379'], ['scholarships-and-aid', 'RM26,400'],
     ['first-payslip', '≈ RM2,384'], ['socso-and-eis', 'RM1,600'], ['pcb-income-tax', 'RM0.00'], ['freelancing-malaysia', 'RM0'], ['foreign-exchange', 'RM36.00'],
+    ['ccris-and-ctos', '3 of 12'], ['paying-off-debt', '11 months'], ['first-car-costs', 'RM969'], ['car-loans-hire-purchase', '≈ 5.5%'], ['inflation-explained', 'RM60.95'], ['compound-interest', 'RM69,405'], ['investing-and-risk', '+43%'],
+    ['diversification', '20%'], ['asb-asm-fixed-deposit', 'RM32.00'], ['where-to-keep-savings', 'RM700'], ['monthly-budget', 'RM100'], ['discounts-and-sales', 'RM39'], ['lending-and-guarantors', 'RM9,000'], ['first-job-offer', 'RM200'],
   ]
   for (const [slug, answer] of big) assert.equal(at(slug).big[0], answer, slug)
   assert.deepEqual(at('budi95-petrol').parts.map(p => p.text), ['10.05 L', '5.93 L'])
@@ -77,10 +80,35 @@ test('calculators open on the same answers as the guides', () => {
   assert.equal(at('credit-cards').big[0], 'RM6.00') // 800 − 200 = 600, × 12% ÷ 12
   assert.equal(at('credit-cards', { paid: 100 }).big[0], 'RM0.00')
   assert.equal(at('emergency-funds').big[0], '30 weeks')
+  // PTPTN's own published sum: RM19,432 over 10 years is RM178.13 a month
+  assert.deepEqual([at('ptptn-repayment', { owe: 19432 }).big[0], at('ptptn-repayment', { owe: 19432 }).parts[1].text], ['RM178.13', 'RM1,943'])
   // The three people in the tax guide
   assert.equal(simpleTax(4000).tax, 0)
   assert.deepEqual(simpleTax(36000), { epf: 3960, chargeable: 23040, before: 241.2, rebate: 241.2, tax: 0 })
   assert.deepEqual(simpleTax(48000), { epf: 4000, chargeable: 35000, before: 600, rebate: 400, tax: 200 })
+})
+
+test('loan, debt and growth sums agree with the textbook formulas', () => {
+  for (const [owed, rate, pay] of [[2000, 18, 100], [2000, 18, 200], [5000, 15, 250]]) {
+    const i = rate / 1200, n = Math.ceil(-Math.log(1 - (owed * i) / pay) / Math.log(1 + i))
+    const last = owed * (1 + i) ** (n - 1) - pay * (((1 + i) ** (n - 1) - 1) / i)
+    const r = payoff(owed, rate, pay)
+    assert.equal(r.months, n)
+    assert.ok(Math.abs(r.interest - (pay * (n - 1) + last * (1 + i) - owed)) < 0.02, `${owed} ${rate} ${pay}`)
+  }
+  // The table in the debt guide, and a payment that never catches up with the interest
+  assert.deepEqual([payoff(2000, 18), payoff(2000, 18, 100), payoff(2000, 18, 200)].map(x => [x.months, Math.round(x.interest)]), [[44, 626], [24, 396], [11, 183]])
+  assert.equal(payoff(10000, 18, 150).clears, false)
+  for (const [m, y, r] of [[100, 30, 4], [200, 20, 4], [50, 30, 4], [100, 40, 4]]) {
+    const i = r / 1200, n = y * 12
+    assert.ok(Math.abs(grow(m, y, r).total - (m * ((1 + i) ** n - 1)) / i) < 0.02, `${m} ${y} ${r}`)
+  }
+  assert.deepEqual(grow(100, 10, 0), { total: 12000, put: 12000, growth: 0 })
+  // Belanjawanku's own car loan: RM36,580 at 2.35% flat over 9 years
+  assert.deepEqual([flatLoan(36580, 2.35, 9).interest, flatLoan(36580, 2.35, 9).monthly], [7736.67, 410.34])
+  // The effective rate gives back the same monthly payment
+  for (const [p, f, y] of [[40000, 3, 9], [5000, 1, 1], [120000, 10, 9]]) { const x = flatLoan(p, f, y); assert.ok(Math.abs(loanPayment(p, x.effective, y) - x.monthly) < p / 20000, `${p} ${f} ${y}`) }
+  assert.deepEqual([5, 7, 9].map(y => Math.round(loanPayment(40000, 5.5, y))), [764, 575, 470])
 })
 
 test('calculators never break, whatever the sliders say', () => {

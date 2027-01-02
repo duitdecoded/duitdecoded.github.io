@@ -30,10 +30,10 @@ test('scenarios: at least 6, each with exactly 3 options and one best answer', (
 })
 
 test('topics: every topic has sources with https links and all required sections', () => {
-  assert.equal(TOPICS.length, 20)
-  assert.equal(new Set(TOPICS.map(t => t.slug)).size, 20)
-  assert.equal(new Set(TOPICS.map(t => t.title)).size, 20)
-  assert.equal(TOPICS.filter(t => t.load).length, 11)
+  assert.equal(TOPICS.length, 37)
+  assert.equal(new Set(TOPICS.map(t => t.slug)).size, 37)
+  assert.equal(new Set(TOPICS.map(t => t.title)).size, 37)
+  assert.equal(TOPICS.filter(t => t.load).length, 28)
   assert.ok(TOPICS.some(t => t.slug === 'social-spending'))
   for (const t of TOPICS) {
     assert.ok((CATEGORIES as readonly string[]).includes(t.category), t.slug)
@@ -113,6 +113,8 @@ test('long articles: complete, the right length, and every citation matches a re
   for (const r of Object.values(R)) assert.ok(usedRefs.has(r.url), `unused reference: ${r.title}`)
 })
 test('search finds every long article by its everyday words', () => {
-  const words: Record<string, string> = { 'first-payslip': 'payslip', 'socso-and-eis': 'perkeso', 'pcb-income-tax': 'income tax', 'scholarships-and-aid': 'ptptn', 'renting-first-room': 'deposit rent', 'insurance-and-takaful': 'takaful', 'e-wallets': 'duitnow', 'foreign-exchange': 'money changer', 'side-hustle-pricing': 'side hustle', 'freelancing-malaysia': 'freelance ssm', 'marketplace-rights': 'refund shopee' }
+  const words: Record<string, string> = { 'ccris-and-ctos': 'ctos', 'paying-off-debt': 'debt', 'ptptn-repayment': 'ptptn repayment', 'first-car-costs': 'road tax', 'car-loans-hire-purchase': 'hire purchase', 'inflation-explained': 'prices', 'compound-interest': 'compound', 'investing-and-risk': 'investing',
+    diversification: 'diversification', 'asb-asm-fixed-deposit': 'asb', 'where-to-keep-savings': 'pidm', 'monthly-budget': 'living expenses', 'discounts-and-sales': 'discount', 'lending-and-guarantors': 'guarantor', 'investment-scams': 'ponzi', 'money-mules': 'mule', 'first-job-offer': 'job offer',
+    'first-payslip': 'payslip', 'socso-and-eis': 'perkeso', 'pcb-income-tax': 'income tax', 'scholarships-and-aid': 'ptptn', 'renting-first-room': 'deposit rent', 'insurance-and-takaful': 'takaful', 'e-wallets': 'duitnow', 'foreign-exchange': 'money changer', 'side-hustle-pricing': 'side hustle', 'freelancing-malaysia': 'freelance ssm', 'marketplace-rights': 'refund shopee' }
   for (const [slug, q] of Object.entries(words)) assert.ok(search(q).slice(0, 5).some(r => r.to === `/decode/${slug}`), `${q} -> ${slug}`)
 })

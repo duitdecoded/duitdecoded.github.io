@@ -19,7 +19,7 @@ export const SEO: Record<string, Seo> = {
   },
   '/decode': {
     title: 'Student Money Guides for Malaysia | Duit Decoded',
-    description: 'Simple money guides for Malaysian students: first payslip, income tax, EPF, PTPTN, renting, e-wallets, BNPL, credit cards, side hustles and scams.',
+    description: 'Simple money guides for Malaysian students: payslips, tax, EPF, PTPTN, CCRIS, car loans, budgeting, investing basics, BNPL, credit cards and scams.',
   },
   '/tools': {
     title: 'Student Budget & Instalment Calculators | Duit Decoded',
@@ -185,6 +185,76 @@ export const SEO: Record<string, Seo> = {
     title: 'Online Marketplace Scams: Your Rights | Duit Decoded',
     description: 'Fake listing or wrong item? Know your consumer rights in Malaysia, what evidence to keep, how platform protection works and where to complain.',
   },
+  // guides added January 2027
+  '/decode/ccris-and-ctos': {
+    title: 'CCRIS and CTOS Explained for Students | Duit Decoded',
+    description: 'What CCRIS and CTOS reports show, whether you can be blacklisted, how long a late payment stays visible, and how Malaysians can check their own record.',
+  },
+  '/decode/paying-off-debt': {
+    title: 'Paying Off Debt: The Minimum Payment Trap | Duit Decoded',
+    description: 'Try a payoff calculator, see why the 5% minimum payment takes years, compare two ways to clear debt, and learn how AKPK helps Malaysians for free.',
+  },
+  '/decode/ptptn-repayment': {
+    title: 'PTPTN Repayment After Graduation (2027) | Duit Decoded',
+    description: 'When PTPTN repayment starts, how the 1% ujrah is calculated, the 2027 deferment and RM50 options, and the 10% discount, with a simple calculator.',
+  },
+  '/decode/first-car-costs': {
+    title: 'The Real Cost of Your First Car in Malaysia | Duit Decoded',
+    description: 'Loan, petrol, toll, parking, insurance, road tax and service added up. Use the calculator to see what a first car costs each month in Malaysia.',
+  },
+  '/decode/car-loans-hire-purchase': {
+    title: 'Car Loans and Hire Purchase in Malaysia | Duit Decoded',
+    description: 'Flat rate versus effective rate, the 2026 end of Rule of 78, early settlement and repossession rules: Malaysian car loans explained with a calculator.',
+  },
+  '/decode/inflation-explained': {
+    title: 'Inflation Explained for Malaysian Students | Duit Decoded',
+    description: 'Why RM50 buys less than before, how Malaysia measures inflation with the CPI, and what rising prices do to savings and salaries. With a calculator.',
+  },
+  '/decode/compound-interest': {
+    title: 'Compound Interest: Small Amounts, Long Time | Duit Decoded',
+    description: 'Change the monthly amount, years and return to see compounding at work. A plain-English guide to compound interest for Malaysian students.',
+  },
+  '/decode/investing-and-risk': {
+    title: 'Investing for Beginners: Risk Before Returns | Duit Decoded',
+    description: 'Risk, time and cooling-off rights explained for Malaysian students. Test how a market drop would feel, and check if you are ready to start investing.',
+  },
+  '/decode/diversification': {
+    title: 'Diversification Explained for Beginners | Duit Decoded',
+    description: 'What diversification means, how it limits losses from one bad choice, and why owning five things is not always spreading your risk. With a calculator.',
+  },
+  '/decode/asb-asm-fixed-deposit': {
+    title: 'ASB vs ASM vs Fixed Deposit in Malaysia | Duit Decoded',
+    description: 'ASB, ASM and fixed deposits compared: who is eligible, the latest distributions and rates, PIDM protection and access to your money, in plain words.',
+  },
+  '/decode/where-to-keep-savings': {
+    title: 'Where to Keep Your Savings in Malaysia | Duit Decoded',
+    description: 'Savings account, fixed deposit, e-wallet or cash? See what PIDM protects, what it does not, and how to give each part of your savings the right home.',
+  },
+  '/decode/monthly-budget': {
+    title: 'Living on Your Own: A Monthly Student Budget | Duit Decoded',
+    description: 'What a month of living on your own costs in Malaysia: city estimates, a sample student budget, and a calculator to test your own plan before moving.',
+  },
+  '/decode/discounts-and-sales': {
+    title: 'How Sales and Discounts Make You Spend | Duit Decoded',
+    description: 'Countdowns, free shipping, vouchers and “70% off”: how sales influence you, what Malaysian rules say about prices, and a calculator for real savings.',
+  },
+  '/decode/lending-and-guarantors': {
+    title: 'Lending Money to Friends, and Guarantors | Duit Decoded',
+    description: 'How to lend to a friend or say no kindly, and what you promise when you sign as a guarantor in Malaysia, including your right to five days to think.',
+  },
+  '/decode/investment-scams': {
+    title: 'Investment Scams in Malaysia: Red Flags | Duit Decoded',
+    description: 'Spot fake investments before you pay. Guaranteed returns, clone firms and withdrawal fees explained, plus how to check the Investor Alert List.',
+  },
+  '/decode/money-mules': {
+    title: 'Money Mules: Never Lend Your Bank Account | Duit Decoded',
+    description: 'Renting out your bank account or moving money for a stranger can mean prison in Malaysia. How students get recruited, the law, and how to get out.',
+  },
+  '/decode/first-job-offer': {
+    title: 'Your First Job Offer and Contract (Malaysia) | Duit Decoded',
+    description: 'Notice period, probation, leave, overtime and bonds: how to read a first job contract in Malaysia, compare two offers and ask the right questions.',
+  },
+  // end of guides added January 2027
 }
 
 /** Every public page address, starting with the homepage. */

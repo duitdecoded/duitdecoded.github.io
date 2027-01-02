@@ -45,11 +45,13 @@ export const GLOSSARY: Term[] = [
     id: 'simple-interest', term: 'Simple interest', group: 'Saving',
     meaning: 'Interest calculated only on the original amount (the principal), not on interest you’ve already earned or owe.',
     example: 'Illustration: RM1,000 at 5% simple interest for 2 years earns RM50 + RM50 = RM100.',
+    topic: 'compound-interest',
   },
   {
     id: 'compound-interest', term: 'Compound interest', group: 'Saving',
     meaning: 'Interest on the original amount and on interest already added. It helps savings grow faster over time, and makes unpaid debt grow faster too.',
     example: 'Illustration: RM1,000 at 5% a year compounded yearly becomes RM1,050 after year 1, then RM1,102.50 after year 2: RM2.50 more than simple interest.',
+    topic: 'compound-interest',
   },
   {
     id: 'principal', term: 'Principal', group: 'Borrowing',
@@ -72,7 +74,7 @@ export const GLOSSARY: Term[] = [
     id: 'minimum-payment', term: 'Minimum payment', group: 'Borrowing',
     meaning: 'The smallest amount you must pay on a credit card statement by the due date. Paying only this leaves a balance that can keep collecting interest.',
     example: 'Your statement says RM600 owed, minimum RM30. Paying RM30 avoids missing the payment, but RM570 is still owed.',
-    topic: 'credit-cards',
+    topic: 'paying-off-debt',
   },
   {
     id: 'late-payment-charge', term: 'Late payment charge', group: 'Borrowing',
@@ -84,6 +86,7 @@ export const GLOSSARY: Term[] = [
     id: 'ccris', term: 'CCRIS', aka: 'Central Credit Reference Information System', group: 'Borrowing',
     meaning: 'A credit reporting system run by Bank Negara Malaysia that keeps records of people’s loans and repayments with financial institutions. Lenders can check it when you apply for credit.',
     example: 'Paying instalments on time now helps your credit history look healthier later, for example when you apply for a car loan after graduating.',
+    topic: 'ccris-and-ctos',
     source: { label: 'Bank Negara Malaysia', url: 'https://www.bnm.gov.my/' },
   },
   {
@@ -128,6 +131,7 @@ export const GLOSSARY: Term[] = [
     id: 'inflation', term: 'Inflation', group: 'Everyday money',
     meaning: 'The general rise in prices over time, which means the same amount of money buys a little less than before.',
     example: 'If your favourite meal costs more next year but your allowance stays the same, inflation is eating into your budget.',
+    topic: 'inflation-explained',
   },
   {
     id: 'budget', term: 'Budget', group: 'Everyday money',
@@ -139,6 +143,7 @@ export const GLOSSARY: Term[] = [
     id: 'needs-wants', term: 'Needs vs wants', group: 'Everyday money',
     meaning: 'Needs are things you must pay for to live and study, like food and transport. Wants are nice to have. Budgeting usually funds needs first.',
     example: 'Bus fare to class is a need. A third streaming service is a want.',
+    topic: 'monthly-budget',
   },
   {
     id: 'opportunity-cost', term: 'Opportunity cost', group: 'Everyday money',
@@ -156,7 +161,7 @@ export const GLOSSARY: Term[] = [
     id: 'money-mule', term: 'Money mule', group: 'Scams & safety',
     meaning: 'Someone who lets their bank account be used to receive and move money for others, often scammers. It can lead to serious legal trouble, even if you were tricked.',
     example: '“Just let us use your account for transfers and keep RM200.” That’s a red flag. Say no.',
-    topic: 'internship-scams',
+    topic: 'money-mules',
     source: { label: 'Semak Mule (PDRM)', url: 'https://semakmule.rmp.gov.my/' },
   },
   {

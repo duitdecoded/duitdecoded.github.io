@@ -385,4 +385,360 @@ export const READING: Record<TopicSlug, Reading> = {
     show: ['What platforms offer', 'Evidence to keep'],
     stepsFrom: 'Making a complaint, step by step',
   },
+  // guides added January 2027
+  'ccris-and-ctos': {
+    simple: [
+      'CCRIS is a **12-month record of your loans and repayments**, kept by Bank Negara Malaysia. CTOS is a private company that sells credit reports and scores.',
+      'Neither one approves or rejects you. The bank reads them, then decides.',
+    ],
+    cards: [
+      ['document', 'Is CCRIS a blacklist?', 'No. It stores financing details and repayment history, and nothing else [1].'],
+      ['date', 'How far back does it go?', '12 months. A late month stays visible even after you have paid [1].'],
+      ['student', 'Is PTPTN in there?', 'Yes. Borrowers who should be repaying are listed [4].'],
+      ['lock', 'Who can look?', 'You, participating institutions, and approved agencies with your consent [1].'],
+    ],
+    figures: [['12', 'months in the report'], ['10th', 'of next month: when updates appear'], ['RM0', 'for your own CCRIS report']],
+    important: [
+      'The eCCRIS website was temporarily unavailable when we checked. Look at Bank Negara’s page for the latest notice [1].',
+      'Nobody can “clean” a true record for a fee.',
+      'A clean CCRIS report does not prove you have no debts. Some lenders do not take part.',
+    ],
+    check: { q: 'You paid off your arrears yesterday. What will CCRIS show?', options: ['Nothing. It’s wiped clean', 'The late months, until they are over 12 months old', 'A permanent blacklist mark'], answer: 1, why: 'CCRIS shows 12 months of facts. New on-time months are added, and the old late ones slowly drop off.' },
+    show: ['What is CTOS, then?'],
+    stepsFrom: 'How one late payment travels',
+  },
+  'paying-off-debt': {
+    simple: [
+      'The **minimum payment** stops you from being late. It is not designed to clear your debt.',
+      'Interest is charged on whatever you leave behind, so a small payment mostly feeds the interest.',
+    ],
+    cards: [
+      ['percent', 'How big is the minimum?', 'At least 5% of what you owe. A bank can set a floor, such as RM50 [1].'],
+      ['growth', 'How much interest?', 'Up to 15%, 17% or 18% a year on purchases. It depends on your record of paying on time [1].'],
+      ['repeat', 'Why does it take so long?', 'The minimum shrinks as the balance shrinks. You pay a little less every month.'],
+      ['chat', 'Who can help?', 'Your bank first. Then AKPK, whose Debt Management Programme builds one repayment plan [3].'],
+    ],
+    figures: [['RM626', 'interest, paying only the minimum'], ['RM396', 'interest, paying a fixed RM100'], ['RM183', 'interest, paying a fixed RM200']],
+    important: [
+      'Pay at least the minimum on everything first. A missed payment brings a charge and a mark in CCRIS.',
+      'AKPK’s programme is a repayment plan. Your debt is not erased [3].',
+      'Rates and fees differ between cards. Read your own statement.',
+    ],
+    check: { q: 'You owe RM2,000 and want it gone sooner. Which change helps most?', options: ['Pay the minimum, always on time', 'Pick a fixed amount above the minimum and keep it', 'Move it to another card and carry on spending'], answer: 1, why: 'A fixed payment doesn’t shrink, so more of it goes to the debt itself every month.' },
+    show: ['How interest eats your payment'],
+    stepsFrom: 'A plan you can start tonight',
+  },
+  'ptptn-repayment': {
+    simple: [
+      'PTPTN is a loan, so it has to be paid back. Repayment starts **12 months after your loan period ends**, even if no letter arrives.',
+      'The charge is called **ujrah**: 1% a year, worked out on the starting balance.',
+    ],
+    cards: [
+      ['date', 'When do I start?', 'From month 13. Paying during the first 12 months is allowed, and no ujrah is charged then [1].'],
+      ['percent', 'What does 1% mean here?', 'A flat rate. RM10,000 over 5 years costs RM10,000 × 1% × 5 = RM500.'],
+      ['give', 'Is there a discount?', 'In 2027, 10% of what you pay by salary deduction or direct debit, if you have no arrears [2].'],
+      ['chat', 'What if I earn very little?', 'For 2027 you can apply to pause, or to pay RM50 a month. It depends on your income [2].'],
+    ],
+    figures: [['RM19,432', 'owed at the start'], ['RM1,943.20', 'ujrah over 10 years'], ['RM178.13', 'a month']],
+    important: [
+      'Applications for the 2027 pause and the RM50 option close on 31 March 2027 [2].',
+      'A pause makes the loan last longer. It does not reduce what you owe.',
+      'Paying less than your instalment without approval creates arrears, and those can show in CCRIS [1].',
+    ],
+    check: { q: 'You finished your studies 13 months ago and have heard nothing from PTPTN. What should you do?', options: ['Wait for the letter', 'Log in to myPTPTN and start repaying, or apply for help', 'Assume it was written off'], answer: 1, why: 'PTPTN says you must start after 12 months without waiting for a notice.' },
+    show: ['What is ujrah?', 'Help if your salary is low in 2027'],
+    stepsFrom: 'When does it start?',
+  },
+  'first-car-costs': {
+    simple: [
+      'The price tag and the monthly instalment are only the **start** of what a car costs.',
+      'Add petrol, toll, parking, insurance, road tax and servicing, and a RM410 loan can become about RM970 a month.',
+    ],
+    cards: [
+      ['fuel', 'Petrol', 'Depends on distance. About 60km a day came to RM168 a month in one Malaysian guide [3].'],
+      ['shield', 'Insurance', 'At least third-party cover is needed to drive legally [1]. New owners start with no discount.'],
+      ['document', 'Road tax', 'Based mainly on engine size. RM20 a year up to 1,000cc [2].'],
+      ['undo', 'Repairs', 'Not every month, but they always come. Save a little for them monthly.'],
+    ],
+    figures: [['RM410', 'the loan you see'], ['RM971', 'the month you pay for'], ['RM140', 'public transport instead']],
+    important: [
+      'These figures are estimates for the Klang Valley from 2024. Put in your own numbers.',
+      'Third-party insurance does not repair your own car after a crash.',
+      'A claim can wipe out your No-Claim Discount [4].',
+    ],
+    check: { q: 'A car’s instalment is RM450. What else belongs in its monthly cost?', options: ['Nothing, if you drive carefully', 'Only petrol', 'Petrol, toll, parking, and a share of the yearly bills'], answer: 2, why: 'Insurance, road tax and servicing come once or twice a year. Divide them by 12 so they don’t surprise you.' },
+    show: ['What a small car costs in the Klang Valley'],
+    stepsFrom: 'Five checks before you sign',
+  },
+  'car-loans-hire-purchase': {
+    simple: [
+      'With **hire purchase**, you drive the car while you pay for it, and the lender keeps a claim on it until the last instalment.',
+      'Two rates can describe the same loan. The **effective rate** is the one to compare.',
+    ],
+    cards: [
+      ['percent', 'Flat rate', 'Charged on the full original loan every year. It looks small.'],
+      ['scale', 'Effective rate (EIR)', 'Charged on what you still owe. It shows the true yearly cost.'],
+      ['document', 'What’s new?', 'From 1 June 2026, new rules end the flat rate and the Rule of 78. Banks have until 31 March 2027 to switch [2].'],
+      ['warning', 'Missed payments', 'Two in a row can start the process of taking the car back, with at least 21 days’ notice [1].'],
+    ],
+    figures: [['RM5,843', 'interest over 5 years'], ['RM8,283', 'over 7 years'], ['RM10,803', 'over 9 years']],
+    important: [
+      'Until 31 March 2027, some new loans may still use the old method. Ask before you sign [2].',
+      'Loans signed before the change keep their old terms.',
+      'If a loan stays in your name, you are responsible for it, whoever drives the car.',
+    ],
+    check: { q: 'Bank A offers 3% flat. Bank B offers 5% effective. The loan is RM40,000 for 9 years. Which is cheaper?', options: ['Bank A, because 3 is less than 5', 'Bank B, because 3% flat is about 5.5% effective', 'They’re exactly the same'], answer: 1, why: 'Turn both into effective rates first. 3% flat over 9 years is about 5.5% effective, so 5% is the better rate.' },
+    show: ['Flat rate and effective rate'],
+    stepsFrom: 'How to compare two offers',
+  },
+  'inflation-explained': {
+    simple: [
+      '**Inflation** is how fast prices rise overall. As prices go up, each ringgit buys a little less.',
+      'In November 2026, prices in Malaysia were 1.9% higher than a year before [1].',
+    ],
+    cards: [
+      ['parcel', 'How is it measured?', 'DOSM tracks a big basket of things people buy. The result is the Consumer Price Index.'],
+      ['search', 'Why does it feel worse?', 'We notice what we buy often, and we remember price rises more than drops [2].'],
+      ['savings', 'What about my savings?', 'If they grow more slowly than prices, they lose buying power.'],
+      ['work', 'What about my pay?', 'A 3% rise with 2% inflation makes you about 1% better off.'],
+    ],
+    figures: [['RM100', 'of shopping in 2010'], ['RM137.60', 'the same basket in November 2026'], ['1.9%', 'rise in the last year']],
+    important: [
+      'The official figure is an average. Yours depends on what you buy and where you live.',
+      'When inflation falls, prices usually still rise, only more slowly.',
+      'Don’t rush savings into risky products because of inflation. Keep money you need soon safe.',
+    ],
+    check: { q: 'Inflation drops from 3% to 2%. What happens to prices?', options: ['They fall by 1%', 'They keep rising, but more slowly', 'They stop moving'], answer: 1, why: 'Inflation is the speed of the rise. 2% is slower than 3%, but it’s still a rise.' },
+    show: ['How Malaysia measures it', 'Why it feels higher than 1.9%'],
+  },
+  'compound-interest': {
+    simple: [
+      '**Compound interest** is when your growth is added to your balance, and then that growth earns too.',
+      'It feels slow for years. Then it speeds up. That’s why time matters more than a big start.',
+    ],
+    cards: [
+      ['date', 'Time', 'The strongest ingredient. Ten extra years can beat double the amount.'],
+      ['coins', 'What you add', 'Early on, your own deposits do most of the work.'],
+      ['percent', 'The return', 'Higher returns usually come with more risk. Past rates are not promises.'],
+      ['warning', 'The flip side', 'Debt compounds too. An unpaid card can charge up to 18% a year [4].'],
+    ],
+    figures: [['RM36,000', 'put in over 30 years'], ['RM69,400', 'after a steady 4% a year'], ['RM33,400', 'came from growth']],
+    important: [
+      'These sums use a steady return. Real returns move and can be negative.',
+      'Inflation means future ringgit will buy less than today’s.',
+      'Build a small emergency fund first, so you don’t have to take long-term money out early.',
+    ],
+    check: { q: 'RM1,000 earns 5% a year, compounded yearly. What does it earn in year 2?', options: ['RM50', 'RM52.50', 'RM100'], answer: 1, why: 'After year 1 you have RM1,050. 5% of RM1,050 is RM52.50, so the first RM50 is now earning too.' },
+    show: ['Simple and compound'],
+    stepsFrom: 'How to start small',
+  },
+  'investing-and-risk': {
+    simple: [
+      '**Investing** means putting money into something that may grow, knowing it may also fall.',
+      'The more you could earn, the more you could usually lose. So look at the loss first.',
+    ],
+    cards: [
+      ['savings', 'Saving', 'For money you need soon. It stays steady and grows slowly.'],
+      ['growth', 'Investing', 'For money you won’t need for years. It moves up and down.'],
+      ['warning', 'Risk', 'No investment is completely free of it. That’s what the Securities Commission says [2].'],
+      ['date', 'Time', 'The longer you can wait, the more chances you have to recover from a bad year.'],
+    ],
+    figures: [['RM1,000', 'what you put in'], ['RM500', 'after a 50% fall'], ['100%', 'gain needed to get back']],
+    important: [
+      'You can get back less than you put in.',
+      'Borrowing to invest makes losses bigger, because you still owe the loan.',
+      '“Guaranteed high returns” is a scam sign, not a good deal.',
+    ],
+    check: { q: 'RM1,000 falls by 50%. What gain gets you back to RM1,000?', options: ['50%', '75%', '100%'], answer: 2, why: 'You have RM500 left. Doubling it is a 100% gain.' },
+    show: ['Saving and investing are different jobs', 'A ladder of risk'],
+    stepsFrom: 'Are you ready? Five honest questions',
+  },
+  'diversification': {
+    simple: [
+      '**Diversification** means spreading money across different things, so that one bad result can’t ruin you.',
+      'It makes losses smaller. It can’t make them disappear.',
+    ],
+    cards: [
+      ['parcel', 'One basket', 'If it drops, everything breaks.'],
+      ['people', 'Many baskets', 'One can drop, and you still have breakfast.'],
+      ['warning', 'Fake spreading', 'Five technology shares can all fall for the same reason.'],
+      ['shield', 'Its limit', 'It can lower risk but not remove it, as InvestSmart reminds investors [1].'],
+    ],
+    figures: [['RM1,000', 'lost if it’s all in one company that fails'], ['RM200', 'lost if it was one of five'], ['RM50', 'lost if it was one of twenty']],
+    important: [
+      'A spread-out mix can still lose money, especially when whole markets fall.',
+      'Check what’s inside a fund. Two funds can hold the same companies.',
+      'Spreading money across several scams is still losing money.',
+    ],
+    check: { q: 'Which is the best example of spreading risk?', options: ['Five technology companies', 'One broad fund with many industries', 'All your savings in your employer’s shares'], answer: 1, why: 'One fund can hold many companies from different industries. What counts is how different they are, not how many names you see.' },
+    show: ['What one failure costs you'],
+  },
+  'asb-asm-fixed-deposit': {
+    simple: [
+      'A **fixed deposit** is a loan to a bank at a rate agreed on day one. **ASB** and **ASM** are funds that share out income once a year, if there is any.',
+      'The biggest difference is what you’re promised before you start.',
+    ],
+    cards: [
+      ['bank', 'Fixed deposit', 'The rate is fixed, and PIDM protects it up to the limit [4]. Usually pays less.'],
+      ['people', 'ASB', 'For Malaysian Bumiputera and certain other groups. Paid 6.00 sen per unit in 2026 [1].'],
+      ['coins', 'ASM', 'For all Malaysians, if units are available. Paid 5.00 sen in March 2026 [2].'],
+      ['warning', 'Not promised', 'ASB and ASM distributions can change every year, and PIDM doesn’t cover them.'],
+    ],
+    figures: [['RM18', 'on RM1,000 in the FD example'], ['RM50', 'with ASM’s latest'], ['RM60', 'with ASB’s latest']],
+    important: [
+      'Past distributions don’t tell you what the next one will be.',
+      'Taking an FD out early usually costs you interest.',
+      'Borrowing to buy units is still borrowing. You owe the loan whatever the fund pays.',
+    ],
+    check: { q: 'Which one tells you the exact rate before you put the money in?', options: ['ASB', 'ASM', 'Fixed deposit'], answer: 2, why: 'A bank sets the FD rate on day one. Funds announce their distribution at the end of their year.' },
+    show: ['The short version'],
+    stepsFrom: 'How to choose between them',
+  },
+  'where-to-keep-savings': {
+    simple: [
+      'Different money needs different homes. Spending money needs **speed**. Savings need **safety** and a bit of distance from you.',
+      '**PIDM** protects bank deposits up to RM250,000 per person at each member bank, for free [1].',
+    ],
+    cards: [
+      ['bank', 'Savings account', 'Easy to reach. Protected at member banks.'],
+      ['wallet', 'E-wallet', 'Great for spending. Not the same as your own protected deposit [3].'],
+      ['date', 'Fixed deposit', 'Protected too, but locked for a set time.'],
+      ['warning', 'Scam losses', 'PIDM doesn’t cover them. It only steps in when a member bank fails [2].'],
+    ],
+    figures: [['RM250,000', 'covered per person, per member bank'], ['RM0', 'what you pay for it'], ['2', 'accounts are enough for most students']],
+    important: [
+      'Accounts at the same bank are added together for the limit.',
+      'Unit trusts, shares and gold accounts aren’t covered.',
+      'Read the conditions behind any “up to” rate.',
+    ],
+    check: { q: 'You have RM5,000 in savings and RM3,000 in a fixed deposit at the same PIDM member bank. How much is protected?', options: ['Only the RM5,000', 'All RM8,000', 'Nothing, unless you registered'], answer: 1, why: 'Both are deposits. Together they’re far below RM250,000, and protection is automatic.' },
+    show: ['Match the money to the place'],
+    stepsFrom: 'A simple set-up that works',
+  },
+  'monthly-budget': {
+    simple: [
+      'The deposit happens once. Food, transport and bills happen **every month**.',
+      'A realistic budget includes the boring things too: laundry, toilet paper and bus tickets home.',
+    ],
+    cards: [
+      ['shop', 'Food', 'Often the biggest cost. RM660 a month in one guide for working adults in the Klang Valley [1].'],
+      ['lock', 'Room', 'Fixed, so it’s easy to plan. Check what’s included.'],
+      ['receipt', 'The forgotten list', 'Laundry, household things, clinic visits and trips home.'],
+      ['savings', 'A small gap', 'Leave 5% to 10% unplanned. Something always happens.'],
+    ],
+    figures: [['RM1,970', 'Klang Valley, working adult, no car'], ['RM1,790', 'Johor Bahru'], ['RM1,600', 'Alor Setar']],
+    important: [
+      'These city figures describe working adults, not students. Yours may be lower.',
+      'Cheap rent far away can cost more once you add transport.',
+      'If you’re skipping meals to save money, talk to your student affairs office.',
+    ],
+    check: { q: 'Your rent is RM350 and everything else comes to RM850. You receive RM1,100. What now?', options: ['It’s fine, RM1,100 is a lot', 'You’re RM100 short every month, so something has to change', 'Put the RM100 on a card each month'], answer: 1, why: 'RM350 + RM850 = RM1,200. A gap of RM100 every month doesn’t fix itself.' },
+    show: ['What a month costs, by city'],
+    stepsFrom: 'Build your budget in four steps',
+  },
+  'discounts-and-sales': {
+    simple: [
+      'A sale lowers the price. It also tries to **hurry you** and make your cart bigger.',
+      'You only save money on things you were going to buy anyway.',
+    ],
+    cards: [
+      ['date', 'Countdowns', 'Less time means fewer questions. That’s the point.'],
+      ['parcel', 'Free shipping', 'Adding RM47 to avoid RM8 isn’t a saving.'],
+      ['scale', 'Price per unit', 'Divide by grams or pieces. Bigger isn’t always cheaper.'],
+      ['document', 'The rules', 'Sellers must show the normal and the sale price, and false prices are an offence [1].'],
+    ],
+    figures: [['RM33', 'for the case, with shipping'], ['RM72', 'for the cart with “free” shipping'], ['RM39', 'more than you planned']],
+    important: [
+      'A voucher that expires isn’t money you lose.',
+      'Pay inside the official app. A seller who moves you to a private transfer is a warning sign.',
+      'Take a screenshot of the advert, in case the price changes at checkout.',
+    ],
+    check: { q: 'A bag is “RM199, now RM79”. You didn’t plan to buy a bag. How much do you save?', options: ['RM120', 'Nothing. You spend RM79', 'RM199'], answer: 1, why: 'You only save if you were going to buy it anyway. Otherwise RM79 leaves your account.' },
+    show: ['Six ways an offer pushes you'],
+    stepsFrom: 'Before you press “Place order”',
+  },
+  'lending-and-guarantors': {
+    simple: [
+      'Lending to a friend is a favour with **your money**. Being a guarantor is a promise to pay **their debt**.',
+      'Both are fine when you can afford the worst case. Both need it in writing.',
+    ],
+    cards: [
+      ['give', 'Lending', 'Only lend what you could lose without needing it.'],
+      ['chat', 'Saying no', 'Short, warm and without a long excuse.'],
+      ['document', 'Guarantor', 'If the borrower stops paying, the lender can turn to you.'],
+      ['date', 'Time to think', 'Social guarantors get five working days before signing the contract [2].'],
+    ],
+    figures: [['RM25,000', 'still owed when payments stop'], ['RM17,000', 'from selling the car'], ['RM8,000', 'that someone still has to pay']],
+    important: [
+      'You can say no to being a guarantor, even to family.',
+      'Business loans and spouses are not covered by the social guarantor rules [2].',
+      'If a friend asks for money by message, call them first. The account may be hacked.',
+    ],
+    check: { q: 'Your cousin stops paying the car loan you guaranteed. What can happen?', options: ['Nothing. It’s their loan', 'The bank can eventually claim the debt from you', 'You get the car'], answer: 1, why: 'For a social guarantor, the bank must go after the borrower first. If that fails, it can take you to court.' },
+    show: ['What a guarantor promises'],
+    stepsFrom: 'How to lend well',
+  },
+  'investment-scams': {
+    simple: [
+      'An investment scam sells you a **profit that doesn’t exist**. The app, the group and the screenshots are all part of the show.',
+      'You don’t need to understand finance to spot one. You only need to ask a few questions, and not be hurried.',
+    ],
+    cards: [
+      ['warning', 'Guaranteed and high', 'No honest investment offers both.'],
+      ['bank', 'A personal account', 'Real firms don’t ask you to pay a person [2].'],
+      ['cash', 'Pay to withdraw', 'The fee is the scam. There will be another one.'],
+      ['search', 'Check it yourself', 'Use the Securities Commission’s register and its Investor Alert List [3].'],
+    ],
+    figures: [['9,603', 'cases in 2025'], ['RM1.47 billion', 'lost in 2025'], ['997', 'the number to call']],
+    important: [
+      'A name that isn’t on the Alert List can still be a scam.',
+      'Never pay a fee to “unlock” your own money.',
+      'If you’ve paid, call your bank and 997 first. Everything else comes later.',
+    ],
+    check: { q: 'You invested RM200 and received RM260 back. They now offer a RM3,000 plan. What does the first payout prove?', options: ['The platform is real', 'Nothing. It may be bait', 'You’re a good investor'], answer: 1, why: 'Small payouts build trust before the big deposit.' },
+    show: ['Questions that expose a scam'],
+    stepsFrom: 'How it usually goes',
+  },
+  'money-mules': {
+    simple: [
+      'A **money mule** is someone whose bank account is used to move stolen money, sometimes without realising it.',
+      'In Malaysia, letting someone use your account can be a crime, even if you never touch the money.',
+    ],
+    cards: [
+      ['work', 'The “easy job”', 'You receive money, keep a little and send the rest on.'],
+      ['card', 'The “rental”', 'They pay you for your ATM card and PIN.'],
+      ['chat', 'The “favour”', 'A friend of a friend needs your account “just once”.'],
+      ['warning', 'The result', 'A frozen account, a fine from RM10,000, prison, or both [4].'],
+    ],
+    figures: [['RM300', 'what they offer'], ['RM10,000', 'the lowest fine under section 424B'], ['7 years', 'the longest prison term under it']],
+    important: [
+      'Don’t return “mistaken” transfers by yourself. Ask your bank to handle it.',
+      'Never share your PIN, password or OTP, even with people you love.',
+      'If you’re already involved, stop, and call your bank and 997 today.',
+    ],
+    check: { q: 'A “company” offers RM300 a month for your unused ATM card. What is the real risk?', options: ['None, the account is empty', 'A possible crime in your own name', 'Only losing RM300'], answer: 1, why: 'Letting others use your account without a lawful purpose can be an offence under section 424B.' },
+    show: ['What the law says'],
+  },
+  'first-job-offer': {
+    simple: [
+      'A salary tells you what you get. A **contract** tells you what you give, and how you can leave.',
+      'The Employment Act sets minimums. If a contract offers less, that part doesn’t count [1].',
+    ],
+    cards: [
+      ['document', 'Notice period', 'How long you keep working after you resign. It’s the same for both sides.'],
+      ['search', 'Probation', 'A trial period. You still have your basic rights.'],
+      ['umbrella', 'Leave', 'At least 8 days of annual leave a year at first, and 14 days of sick leave.'],
+      ['lock', 'Bond', 'You may have to pay if you leave early. Ask how much, and for how long.'],
+    ],
+    figures: [['RM3,000', 'offer A: RM2,480 after travel'], ['RM2,800', 'offer B: RM2,680 after travel'], ['RM200', 'more left with B']],
+    important: [
+      'Sabah and Sarawak have their own labour laws.',
+      'Some parts of the Act, such as overtime pay, don’t cover people paid more than RM4,000 a month.',
+      'Never pay money to get a job.',
+    ],
+    check: { q: 'Your contract gives 5 days of annual leave a year. The Act’s minimum in your first year is 8. What applies?', options: ['5 days, because you signed', '8 days', 'None until you finish probation'], answer: 1, why: 'A term that’s worse than the Act has no effect, so the minimum applies.' },
+    show: ['What your contract should say'],
+    stepsFrom: 'Compare two offers fairly',
+  },
+  // end of guides added January 2027
 }
