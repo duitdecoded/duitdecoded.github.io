@@ -111,7 +111,7 @@ To measure Instagram referrals reliably, add `?utm_source=instagram` to the link
 - **Sitemap:** `public/sitemap.xml` (published at `/sitemap.xml`)
 - **Crawler rules:** `public/robots.txt`
 - **Sharing image:** `public/og-image.png` (1200 × 630)
-- **Google Search Console tag:** the `google-site-verification` line in the `<head>` of `index.html`. Keep it there.
+- **Google Search Console tag:** the two `google-site-verification` lines in the `<head>` of `index.html` (old address first, then duitdecoded.my). Keep both.
 
 Adding a page? Add it to `src/data/seo.ts` and `public/sitemap.xml`. `npm test` fails if either is missing.
 
