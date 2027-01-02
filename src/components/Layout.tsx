@@ -41,6 +41,7 @@ const SearchIcon = () => <svg width="22" height="22" viewBox="0 0 24 24" fill="n
 function Group({ g, pathname }: { g: NavGroup; pathname: string }) {
   const [openOn, setOpenOn] = useState<string | null>(null)
   const open = openOn === pathname
+  if (openOn && !open) setOpenOn(null) // forget it after leaving, so Back and Forward never reopen it
   const box = useRef<HTMLLIElement>(null)
   const here = g.items.some(i => pathname.startsWith(i.to))
   useEffect(() => {
@@ -74,16 +75,23 @@ export function Layout() {
   const { pathname } = useLocation()
   const [openOn, setOpenOn] = useState<string | null>(null)
   const open = openOn === pathname // the menu closes automatically when the route changes
+  if (openOn && !open) setOpenOn(null) // and stays closed on Back and Forward
   const main = useRef<HTMLElement>(null)
+  const menuButton = useRef<HTMLButtonElement>(null)
   useRouteEffects()
   useGlassLight()
   useScrollReveals(main, pathname)
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpenOn(null)
-    window.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden' // stop the page scrolling behind the open menu
-    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = '' }
+    const close = () => setOpenOn(null)
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { close(); menuButton.current?.focus() } }
+    const desktop = window.matchMedia('(min-width: 64rem)') // the full menu bar takes over here, so this one must let go
+    window.addEventListener('keydown', onKey); desktop.addEventListener('change', close)
+    // Stop the page scrolling behind the open menu. This must go on <html>, never <body>: <html> already sets
+    // overflow-x, so hiding overflow on <body> turns it into its own scroll box and the sticky header jumps to the top of the page.
+    const root = document.documentElement
+    root.style.overflow = 'hidden'
+    return () => { window.removeEventListener('keydown', onKey); desktop.removeEventListener('change', close); root.style.overflow = '' }
   }, [open])
 
   return (
@@ -91,8 +99,10 @@ export function Layout() {
       <div key={pathname} className="ambient" aria-hidden="true"><i /><i /><i /><i /></div>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-forest focus:px-4 focus:py-2 focus:text-cream">Skip to content</a>
       <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6">
+        {/* Catches taps outside the menu, so they close it without also pressing what is underneath */}
+        {open && <div className="fixed inset-0 touch-none lg:hidden" aria-hidden="true" onClick={() => setOpenOn(null)} />}
         <nav className="glass-bar mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 pl-5 pr-2.5 sm:pl-7" aria-label="Main">
-          <Link to="/" className="inline-flex min-h-11 shrink-0 items-center" aria-label={`${SITE.name} home`}><Wordmark /></Link>
+          <Link to="/" onClick={() => setOpenOn(null)} className="inline-flex min-h-11 shrink-0 items-center" aria-label={`${SITE.name} home`}><Wordmark /></Link>
           <ul className="hidden items-center gap-1 lg:flex">
             <li><NavLink to="/" end className={navLinkClass}>Home</NavLink></li>
             {NAV_GROUPS.map(g => <Group key={g.id} g={g} pathname={pathname} />)}
@@ -100,8 +110,8 @@ export function Layout() {
             <li><NavLink to="/search" className={({ isActive }) => `ml-1 inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-semibold ring-1 transition ${isActive ? 'chip-btn is-on ring-transparent' : 'bg-white/60 text-ink ring-beige hover:ring-forest'}`}><SearchIcon />Search</NavLink></li>
           </ul>
           <div className="flex items-center gap-1 lg:hidden">
-            <Link to="/search" className="grid h-11 w-11 place-items-center rounded-full text-forest hover:bg-white/80" aria-label="Search"><SearchIcon /></Link>
-            <button type="button" className="grid h-11 w-11 place-items-center rounded-full text-forest hover:bg-white/80" aria-expanded={open} aria-controls="mobile-menu"
+            <Link to="/search" onClick={() => setOpenOn(null)} className="grid h-11 w-11 place-items-center rounded-full text-forest hover:bg-white/80" aria-label="Search"><SearchIcon /></Link>
+            <button ref={menuButton} type="button" className="grid h-11 w-11 place-items-center rounded-full text-forest hover:bg-white/80" aria-expanded={open} aria-controls="mobile-menu"
               onClick={() => setOpenOn(open ? null : pathname)}>
               <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
               <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
@@ -111,7 +121,7 @@ export function Layout() {
           </div>
         </nav>
         {open && (
-          <div id="mobile-menu" className="menu animate-rise mx-auto mt-2 max-h-[calc(100dvh-6.5rem)] max-w-6xl overflow-y-auto lg:hidden">
+          <div id="mobile-menu" className="menu animate-rise absolute inset-x-3 top-full mx-auto mt-2 sm:inset-x-6 max-h-[calc(100dvh-6.5rem-env(safe-area-inset-bottom))] max-w-6xl overflow-y-auto overscroll-contain lg:hidden">
             <div className="grid gap-5 p-4 sm:grid-cols-2 sm:p-6">
               {NAV_GROUPS.map(g => (
                 <section key={g.id} aria-labelledby={`m-${g.id}`}>
@@ -123,7 +133,7 @@ export function Layout() {
               ))}
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 px-6 border-t border-beige/60 py-4">
-              <InstagramLink placement="menu" />
+              <span onClick={() => setOpenOn(null)}><InstagramLink placement="menu" /></span>
               <span className="flex gap-5"><Link to="/" onClick={() => setOpenOn(null)} className="link-arrow">Home</Link><Link to="/about" onClick={() => setOpenOn(null)} className="link-arrow">About</Link></span>
             </div>
           </div>
