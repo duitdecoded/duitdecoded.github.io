@@ -62,7 +62,7 @@ export function Feedback({ page }: { page: string }) {
         <h3 className="text-2xl">Was this helpful?</h3>
         <p className="mt-1 text-sm text-taupe">Anonymous. Every question is optional, and we never ask for your name or contact details.</p>
       </div>
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-6">
         <YesNo name={`${page}-helpful`} legend="Did you find this topic helpful?" value={helpful} set={setHelpful} />
         <YesNo name={`${page}-learned`} legend="Did you learn something new?" value={learned} set={setLearned} />
       </div>
@@ -117,7 +117,7 @@ export function Poll() {
       {voted ? (
         <p className="mt-4 text-lg" role="status">Thanks! You voted for <strong className="text-forest">{voted}</strong>. We’ll use the results to plan the next Reels.</p>
       ) : (
-        <div className="mt-5 grid gap-2 sm:grid-cols-2">
+        <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {topics.map(t => (
             <button key={t} type="button" disabled={sending} onClick={() => vote(t)}
               className="option">{t}</button>

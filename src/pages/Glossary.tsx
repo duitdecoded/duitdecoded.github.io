@@ -29,17 +29,17 @@ export default function Glossary() {
         {GLOSSARY.length} terms you’ll see on statements, apps and adverts, explained in plain English with student examples.
       </PageHeader>
       <div className="container-dd">
-        <div className="space-y-3">
+        <div className="grid items-center gap-3 xl:grid-cols-[minmax(0,1fr)_auto]">
           <SearchBox id="glossary-search" label="Search money terms" placeholder="Search APR, inflation, OTP…" value={q} onChange={v => set('q', v)} />
           <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Filter terms">
             <button type="button" className="chip-btn shrink-0" aria-pressed={!group} onClick={() => set('group', '')}>All</button>
             {TERM_GROUPS.map(g => <button key={g} type="button" className="chip-btn shrink-0" aria-pressed={group === g} onClick={() => set('group', group === g ? '' : g)}>{g}</button>)}
           </div>
-          <p className="text-sm font-semibold text-taupe" aria-live="polite">{terms.length} {terms.length === 1 ? 'term' : 'terms'}</p>
+          <p className="text-sm font-semibold text-taupe xl:col-span-2" aria-live="polite">{terms.length} {terms.length === 1 ? 'term' : 'terms'}</p>
         </div>
 
         {terms.length ? (
-          <dl className="mt-4 grid gap-3 md:grid-cols-2">
+          <dl className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3 xl:gap-4">
             {terms.map(t => {
               const topic = topicBySlug(t.topic)
               return (

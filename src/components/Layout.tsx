@@ -101,7 +101,7 @@ export function Layout() {
       <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6">
         {/* Catches taps outside the menu, so they close it without also pressing what is underneath */}
         {open && <div className="fixed inset-0 touch-none lg:hidden" aria-hidden="true" onClick={() => setOpenOn(null)} />}
-        <nav className="glass-bar mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 pl-5 pr-2.5 sm:pl-7" aria-label="Main">
+        <nav className="glass-bar mx-auto flex h-16 page-w items-center justify-between gap-3 pl-5 pr-2.5 sm:pl-7" aria-label="Main">
           <Link to="/" onClick={() => setOpenOn(null)} className="inline-flex min-h-11 shrink-0 items-center" aria-label={`${SITE.name} home`}><Wordmark /></Link>
           <ul className="hidden items-center gap-1 lg:flex">
             <li><NavLink to="/" end className={navLinkClass}>Home</NavLink></li>
@@ -121,7 +121,7 @@ export function Layout() {
           </div>
         </nav>
         {open && (
-          <div id="mobile-menu" className="menu animate-rise absolute inset-x-3 top-full mx-auto mt-2 sm:inset-x-6 max-h-[calc(100dvh-6.5rem-env(safe-area-inset-bottom))] max-w-6xl overflow-y-auto overscroll-contain lg:hidden">
+          <div id="mobile-menu" className="menu animate-rise absolute inset-x-3 top-full mx-auto mt-2 sm:inset-x-6 max-h-[calc(100dvh-6.5rem-env(safe-area-inset-bottom))] page-w overflow-y-auto overscroll-contain lg:hidden">
             <div className="grid gap-5 p-4 sm:grid-cols-2 sm:p-6">
               {NAV_GROUPS.map(g => (
                 <section key={g.id} aria-labelledby={`m-${g.id}`}>
@@ -142,8 +142,8 @@ export function Layout() {
 
       <main id="main" ref={main} className="flex-1"><Outlet /></main>
 
-      <footer className="deep mt-20 rounded-t-[2.25rem] sm:mt-24 sm:rounded-t-[3rem]">
-        <div className="container-dd grid grid-cols-2 gap-x-6 gap-y-9 py-12 sm:py-14 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr_1fr]">
+      <footer className="deep mt-14 rounded-t-[2.25rem] sm:mt-20 sm:rounded-t-[3rem]">
+        <div className="container-dd grid grid-cols-2 gap-x-6 gap-y-9 py-12 sm:grid-cols-3 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1.15fr_1.1fr]">
           <div className="col-span-full lg:col-span-1">
             <Wordmark light />
             <p className="mt-2 lead text-lg text-gold-soft">{SITE.tagline}</p>
@@ -153,16 +153,16 @@ export function Layout() {
           {NAV_GROUPS.map(g => (
             <div key={g.id}>
               <h2 className="eyebrow-light">{g.label}</h2>
-              <ul className="mt-2">{g.items.map(i => <li key={i.to}><Link className="inline-flex min-h-11 items-center py-1.5 leading-snug text-cream/85 hover:text-cream hover:underline" to={i.to}>{i.label}</Link></li>)}</ul>
+              <ul className="mt-2">{g.items.map(i => <li key={i.to}><Link className="inline-flex min-h-11 items-center py-1.5 leading-snug lg:min-h-10 lg:py-1 text-cream/85 hover:text-cream hover:underline" to={i.to}>{i.label}</Link></li>)}</ul>
             </div>
           ))}
           <div>
             <h2 className="eyebrow-light">More</h2>
             <ul className="mt-2">
-              <li><Link className="inline-flex min-h-11 items-center py-1.5 leading-snug text-cream/85 hover:text-cream hover:underline" to="/about">About</Link></li>
-              <li><Link className="inline-flex min-h-11 items-center py-1.5 leading-snug text-cream/85 hover:text-cream hover:underline" to="/about#help">Where to get help</Link></li>
-              <li><Link className="inline-flex min-h-11 items-center py-1.5 leading-snug text-cream/85 hover:text-cream hover:underline" to="/privacy">Privacy notice</Link></li>
-              <li><Link className="inline-flex min-h-11 items-center py-1.5 leading-snug text-cream/85 hover:text-cream hover:underline" to="/about#disclaimer">Educational disclaimer</Link></li>
+              <li><Link className="inline-flex min-h-11 items-center py-1.5 leading-snug lg:min-h-10 lg:py-1 text-cream/85 hover:text-cream hover:underline" to="/about">About</Link></li>
+              <li><Link className="inline-flex min-h-11 items-center py-1.5 leading-snug lg:min-h-10 lg:py-1 text-cream/85 hover:text-cream hover:underline" to="/about#help">Where to get help</Link></li>
+              <li><Link className="inline-flex min-h-11 items-center py-1.5 leading-snug lg:min-h-10 lg:py-1 text-cream/85 hover:text-cream hover:underline" to="/privacy">Privacy notice</Link></li>
+              <li><Link className="inline-flex min-h-11 items-center py-1.5 leading-snug lg:min-h-10 lg:py-1 text-cream/85 hover:text-cream hover:underline" to="/about#disclaimer">Educational disclaimer</Link></li>
             </ul>
           </div>
         </div>

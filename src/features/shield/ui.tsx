@@ -10,14 +10,14 @@ const TABS = [['', 'Home'], ['/message', 'Message'], ['/screenshot', 'Screenshot
 export function ShieldPage({ icon, title, intro, children }: { icon: string; title: string; intro: string; children: ReactNode }) {
   return (
     <>
-      <div className="container-dd pt-6 sm:pt-10">
+      <div className="container-dd pt-5 sm:pt-7">
         <ShieldTabs />
-        <header className="mt-5 flex items-center gap-4 sm:mt-8 sm:gap-6">
-          <TopicIcon slug={icon} className="h-14 w-14 shrink-0 tile p-2 sm:h-20 sm:w-20" />
-          <div className="min-w-0"><h1 className="text-4xl sm:text-6xl">{title}</h1><p className="mt-1.5 text-taupe sm:text-lg">{intro}</p></div>
+        <header className="mt-4 flex items-center gap-4 sm:mt-6 sm:gap-6">
+          <TopicIcon slug={icon} className="h-14 w-14 shrink-0 tile p-2 sm:h-22 sm:w-22" />
+          <div className="min-w-0"><h1 className="text-4xl sm:text-6xl xl:text-7xl">{title}</h1><p className="mt-1.5 text-taupe sm:text-lg">{intro}</p></div>
         </header>
       </div>
-      <div className="container-dd mt-6 sm:mt-8">{children}</div>
+      <div className="container-dd mt-5 sm:mt-7">{children}</div>
     </>
   )
 }
@@ -30,7 +30,7 @@ export function ShieldTabs() {
   useEffect(() => { const on = box.current?.querySelector<HTMLElement>('[aria-current="page"]'); if (on && box.current) box.current.scrollLeft = on.offsetLeft - 24 }, [])
   return (
     <nav ref={box} aria-label="Scam Shield" className="no-scrollbar relative -mx-4 overflow-x-auto px-4 py-1 sm:mx-0 sm:px-0">
-      <ul className="flex w-max gap-2">{TABS.map(([to, label]) => { const on = here === `/scam-shield${to}`; return <li key={to}><Link to={`/scam-shield${to}`} aria-current={on ? 'page' : undefined} className={`chip-btn whitespace-nowrap ${on ? 'is-on' : to === '/help' ? 'text-clay' : ''}`}>{label}</Link></li> })}</ul>
+      <ul className="flex w-max gap-2 sm:w-auto sm:flex-wrap sm:max-lg:gap-1.5">{TABS.map(([to, label]) => { const on = here === `/scam-shield${to}`; return <li key={to}><Link to={`/scam-shield${to}`} aria-current={on ? 'page' : undefined} className={`chip-btn whitespace-nowrap sm:max-lg:px-[.7rem] sm:max-lg:text-[.85rem] ${on ? 'is-on' : to === '/help' ? 'text-clay' : ''}`}>{label}</Link></li> })}</ul>
     </nav>
   )
 }

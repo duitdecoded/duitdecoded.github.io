@@ -3,8 +3,8 @@ import { clearDevice } from '../lib/storage'
 import { SITE } from '../config'
 import { ConfirmButton, PageHeader, usePageTitle } from '../components/ui'
 
-function S({ h, children }: { h: string; children: ReactNode }) {
-  return <section className="card p-6 sm:p-8"><h2 className="text-3xl">{h}</h2><div className="mt-3 space-y-3 text-[17px]">{children}</div></section>
+function S({ h, children, className = '' }: { h: string; children: ReactNode; className?: string }) {
+  return <section className={`card p-6 sm:p-8 ${className}`}><h2 className="text-3xl">{h}</h2><div className="mt-3 space-y-3 text-[17px]">{children}</div></section>
 }
 
 export default function Privacy() {
@@ -15,7 +15,7 @@ export default function Privacy() {
       <PageHeader eyebrow="Privacy notice" title="Your privacy, decoded">
         Short version: we don’t want your personal details, and we don’t ask for them.
       </PageHeader>
-      <div className="container-dd max-w-4xl space-y-5">
+      <div className="container-dd grid gap-4 sm:gap-5 lg:grid-cols-2">
         <S h="What we never collect">
           <p>No names, email addresses, phone numbers, IC numbers, bank account details, card numbers, passwords or OTPs. There is no sign-up and no login.</p>
           <p>Please don’t type personal details into the feedback box.</p>
@@ -33,7 +33,7 @@ export default function Privacy() {
           <p>Anonymous events and feedback are stored in a Supabase database. The database only allows new anonymous records to be added. Nobody visiting the site can read any submissions or totals. Only the campaign team can view anonymous totals, privately, in the database.</p>
           <p>If Google Analytics 4 is enabled, Google receives anonymous usage data under its own policies. IP anonymisation is requested.</p>
         </S>
-        <S h="On your device">
+        <S h="On your device" className="lg:col-start-2 lg:row-span-5 lg:row-start-1">
           <p>Some pages remember what you enter and some don’t. All calculations happen in your browser.</p>
           <p><strong>Money Tools and Money Reality Check (not saved):</strong> the numbers you type are calculated on your device and kept only while the page is open. They are not saved, not sent to us and not sent to analytics.</p>
           <p><strong>My Money Dashboard, Money Forecast, Goal Getter and Challenges (saved in this browser):</strong> your income, expenses, logged purchases, expected income and payments, savings, goals, challenge spending log and badges are kept in your browser’s local storage so they’re there when you come back. They are never sent to us or to analytics. They aren’t encrypted, so anyone who can use this browser could see them. We can’t recover them if you clear your browser or change device.</p>

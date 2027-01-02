@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { realityCheck, type PayMethod, type Tone } from '../lib/reality'
 import { parseAmount, rm } from '../lib/format'
 import { trackOnce } from '../lib/analytics'
-import { Disclaimer, Fit, MobileSummary, MoneyField, usePageTitle } from '../components/ui'
+import { Disclaimer, Fit, MobileSummary, MoneyField, PageHeader, usePageTitle } from '../components/ui'
 import { TopicIcon } from '../components/TopicIcon'
 
 /*
@@ -70,21 +70,16 @@ export default function RealityCheck() {
 
   return (
     <>
-      <section className="container-dd pt-10 pb-6 sm:pt-16 sm:pb-8">
-        <div className="flex items-center gap-3 animate-rise">
-          <TopicIcon slug="reality-check" className="h-12 w-12 sm:h-14 sm:w-14" />
-          <span className="badge-gold rounded-full px-3 py-1 text-sm font-bold">Signature tool</span>
-        </div>
-        <h1 className="mt-4 text-[3.12rem] sm:text-7xl animate-rise" style={{ animationDelay: '60ms' }}>Money Reality Check</h1>
-        <p className="mt-2 lead text-xl text-forest sm:text-2xl animate-rise" style={{ animationDelay: '100ms' }}>Before you spend, decode the decision.</p>
-        <p className="mt-4 max-w-2xl text-lg text-taupe animate-rise" style={{ animationDelay: '140ms' }}>Enter your month and the thing you’re thinking of buying. See what’s left, what instalments really cost, and whether saving first gives you more room.</p>
-        <p className="mt-4 inline-flex items-center gap-2 tile-green rounded-full px-4 py-2 text-[15px] font-semibold text-forest">
+      <PageHeader title="Money Reality Check" eyebrow={<span className="flex items-center gap-3"><TopicIcon slug="reality-check" className="h-11 w-11 sm:h-12 sm:w-12" /><span className="badge-gold rounded-full px-3 py-1 text-sm font-bold">Signature tool</span></span>}>
+        <p className="lead text-xl text-forest">Before you spend, decode the decision.</p>
+        <p className="mt-2">Enter your month and the thing you’re thinking of buying. See what’s left, what instalments really cost, and whether saving first gives you more room.</p>
+        <p className="mt-3 inline-flex items-center gap-2 tile-green rounded-full px-3.5 py-1.5 text-sm font-semibold text-forest">
           <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
           Calculated on your device. Nothing is saved or sent.
         </p>
-      </section>
+      </PageHeader>
 
-      <div className="container-dd grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-10">
+      <div className="container-dd grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-8">
         {/* Inputs */}
         <form className="space-y-5" onSubmit={e => e.preventDefault()} aria-label="Your month and the purchase">
           <fieldset className="card min-w-0 space-y-4 p-5 sm:p-7">
@@ -94,24 +89,28 @@ export default function RealityCheck() {
             </div>
             <div>
               <p className="field-label">Try an example, then make it yours</p>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-2 xl:grid-cols-4">
                 {EXAMPLES.map(x => <button key={x.label} type="button" onClick={() => setV(x.form)} aria-pressed={v.item === x.form.item} className="option pick min-h-13 gap-2 p-2 text-[15px] leading-tight"><TopicIcon slug={x.icon} className="h-8 w-8 shrink-0" />{x.label}</button>)}
               </div>
             </div>
+            <div className="grid gap-4 sm:grid-cols-2">
             <MoneyField id="rc-income" label="Monthly allowance or income" hint="Allowance, part-time pay, internship allowance" value={v.income} max={1_000_000} onChange={set('income')} />
             <MoneyField id="rc-essentials" label="Essential monthly expenses" hint="Food, rent, transport, phone, study costs" value={v.essentials} max={1_000_000} onChange={set('essentials')} />
             <MoneyField id="rc-commitments" label="Existing instalments and commitments" hint="BNPL, phone plans, money you’re paying back each month" value={v.commitments} max={1_000_000} onChange={set('commitments')} />
             <MoneyField id="rc-savings" label="Savings available now" value={v.savings} max={10_000_000} onChange={set('savings')} />
+            </div>
           </fieldset>
 
           <fieldset className="card min-w-0 space-y-4 p-5 sm:p-7">
             <legend className="sr-only">Step 2: The purchase</legend>
             <p className="text-xl font-extrabold"><span className="mr-2 inline-grid badge badge-on h-8 w-8">2</span>The purchase</p>
+            <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="rc-item" className="field-label">What are you thinking of buying?</label>
               <input id="rc-item" className="field" maxLength={40} placeholder="e.g. Concert ticket, new phone" value={v.item} onChange={e => set('item')(e.target.value)} autoComplete="off" />
             </div>
             <MoneyField id="rc-price" label="Price" value={v.price} max={1_000_000} onChange={set('price')} />
+            </div>
             <div role="radiogroup" aria-labelledby="rc-method-label">
               <p id="rc-method-label" className="field-label">How would you pay?</p>
               <div className="grid gap-2">
@@ -123,15 +122,17 @@ export default function RealityCheck() {
                 ))}
               </div>
             </div>
+            <div className="grid gap-4 sm:grid-cols-2">
             {v.method === 'instalments' && (
               <div>
                 <label htmlFor="rc-months" className="field-label">Instalment duration (months)</label>
                 <input id="rc-months" type="number" inputMode="numeric" min={1} max={60} className={`field ${monthsErr ? 'border-clay' : ''}`} value={v.months} aria-invalid={monthsErr} onChange={e => set('months')(e.target.value)} />
                 {monthsErr && <p className="mt-1 text-sm font-semibold text-clay" role="alert">Enter a whole number from 1 to 60</p>}
-                <div className="mt-2 flex flex-wrap gap-2">{[3, 6, 12].map(m => <button key={m} type="button" className="chip-btn" aria-pressed={v.months === String(m)} onClick={() => set('months')(String(m))}>{m} months</button>)}</div>
+                <div className="mt-2 flex flex-wrap gap-1.5">{[3, 6, 12].map(m => <button key={m} type="button" className="chip-btn px-3 text-[.86rem]" aria-pressed={v.months === String(m)} onClick={() => set('months')(String(m))}>{m} months</button>)}</div>
               </div>
             )}
             <MoneyField id="rc-fees" label="Additional fees, if any" hint="Processing, admin or late fees in the terms. Leave empty if none." value={v.fees} max={1_000_000} onChange={set('fees')} />
+            </div>
           </fieldset>
           <button type="button" className="btn-ghost w-full ring-2 ring-beige sm:w-auto" onClick={() => setV(EMPTY)}>Clear everything</button>
         </form>

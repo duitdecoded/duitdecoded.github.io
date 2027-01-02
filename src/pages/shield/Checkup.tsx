@@ -51,10 +51,10 @@ export default function Checkup() {
   return (
     <ShieldPage icon="shield-checkup" title="Cyber hygiene check" intro="Eight quick questions about your everyday habits.">
       {q ? (
-        <section className="card mx-auto max-w-3xl p-5 sm:p-9">
+        <section className="card p-5 sm:p-9">
           <div className="flex items-center gap-3"><div className="track h-2.5 grow" role="progressbar" aria-label="Progress" aria-valuemin={0} aria-valuemax={CHECKUP.length} aria-valuenow={i}><div className="fill h-full" style={{ width: `${(i / CHECKUP.length) * 100}%` }} /></div><span className="text-sm font-bold text-taupe">{i + 1} of {CHECKUP.length}</span></div>
-          <div key={q.id} className={moved ? 'slide-next' : ''}>
-            <h2 ref={head} tabIndex={-1} className="mt-6 font-sans text-2xl font-extrabold leading-snug tracking-tight outline-none sm:text-3xl">{q.ask}</h2>
+          <div key={q.id} className={`lg:mt-2 lg:grid lg:grid-cols-2 lg:items-center lg:gap-12 ${moved ? 'slide-next' : ''}`}>
+            <h2 ref={head} tabIndex={-1} className="mt-6 font-sans text-2xl font-extrabold leading-snug tracking-tight outline-none sm:text-3xl xl:text-4xl xl:leading-snug">{q.ask}</h2>
             <div className="mt-5 space-y-3">{q.options.map(([t], n) => <button key={t} type="button" className={`option ${answers[q.id] === n ? 'is-right' : ''}`} onClick={() => pick(n)}>{t}</button>)}</div>
           </div>
           <div className="mt-5 flex min-h-11 flex-wrap items-center justify-between gap-3">{i > 0 ? <button type="button" className="btn-ghost" onClick={() => setI(i - 1)}>← Back</button> : <span />}<Lock>Your answers aren’t saved or sent.</Lock></div>

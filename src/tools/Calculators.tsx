@@ -72,7 +72,7 @@ export function BudgetCalculator() {
     <MoneyField key={f.key} id={`b-${f.key}`} label={f.label} hint={f.hint} max={1_000_000} value={v[f.key]} onChange={s => setV(p => ({ ...p, [f.key]: s }))} />
   )
   const group = (g: 'in' | 'ess' | 'oth' | 'save', legend: string, total?: number) => (
-    <fieldset className="grid min-w-0 gap-4 sm:grid-cols-2">
+    <fieldset className="grid min-w-0 gap-4 sm:grid-cols-2 xl:grid-cols-3">
       <legend className="mb-3 flex w-full items-baseline justify-between text-lg font-extrabold text-forest">
         <span>{legend}</span>{total !== undefined && <span className="text-[15px] tabular-nums text-taupe">{rm(total)}</span>}
       </legend>
@@ -86,7 +86,7 @@ export function BudgetCalculator() {
   return (
     <Shell id="budget" kicker="Tool A" title="Student Budget Calculator" onReset={() => setV(emptyBudget)}
       intro="Enter your monthly numbers. Results update as you type. Nothing is saved or sent.">
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-10">
         <form className="space-y-8" onSubmit={e => e.preventDefault()} aria-label="Budget inputs">
           {group('in', 'Money in', r.totalIncome)}
           {group('ess', 'Essential expenses', r.essentials)}

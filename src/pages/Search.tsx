@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { search, type ResultType } from '../lib/search'
 import { PageHeader, usePageTitle } from '../components/ui'
+import { SiteMap } from '../components/SiteMap'
 import { SearchBox } from '../components/SearchBox'
 import { TopicIcon } from '../components/TopicIcon'
 
@@ -26,9 +27,10 @@ export default function Search() {
         {ORDER.map(t => { const rs = results.filter(r => r.type === t); return rs.length > 0 && (
           <section key={t} className="mt-6" aria-label={HEAD[t]}>
             <h2 className="text-3xl">{HEAD[t]}</h2>
-            <ul className="mt-3 grid gap-3 md:grid-cols-2">{rs.map(r => <li key={r.to}><Link to={r.to} className="card card-link flex h-full items-center gap-4 p-4 "><TopicIcon slug={r.icon} className="h-11 w-11 shrink-0" /><span className="min-w-0"><span className="block font-extrabold">{r.title}</span><span className="line-clamp-2 text-[15px] leading-snug text-taupe">{r.text}</span></span></Link></li>)}</ul>
+            <ul className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">{rs.map(r => <li key={r.to}><Link to={r.to} className="card card-link flex h-full items-center gap-4 p-4 "><TopicIcon slug={r.icon} className="h-11 w-11 shrink-0" /><span className="min-w-0"><span className="block font-extrabold">{r.title}</span><span className="line-clamp-2 text-[15px] leading-snug text-taupe">{r.text}</span></span></Link></li>)}</ul>
           </section>) })}
       </div>
+      {!q.trim() && <SiteMap title="Or pick a page" id="map-h" />}
     </>
   )
 }

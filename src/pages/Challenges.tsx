@@ -122,7 +122,7 @@ export default function Challenges() {
   return (
     <>
       <PageHeader eyebrow="Play" title="Duit Decoded Challenges">Small experiments with your own money habits. Go at your own pace. Nobody’s keeping score but you.</PageHeader>
-      <div className="container-dd grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+      <div className="container-dd grid gap-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-8">
         <div className="min-w-0 space-y-6">
           <section aria-labelledby="week-h" className="rounded-[2rem] deep p-6 text-cream sm:p-8">
             <p className="eyebrow-light">This week’s challenge</p>

@@ -32,25 +32,24 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="container-dd grid items-center gap-8 pt-10 pb-10 sm:pt-16 lg:grid-cols-[1fr_1fr] lg:gap-12 lg:pt-20 lg:pb-16">
+      <section className="container-dd grid items-center gap-9 pt-8 sm:pt-12 lg:grid-cols-[1.06fr_1fr] lg:gap-12 lg:pt-10 xl:gap-16">
         <div>
-          <p className="eyebrow animate-rise">For Malaysian university students</p>
-          <h1 className="mt-3 text-[3.4rem] sm:text-7xl lg:text-[5.4rem] animate-rise" style={{ animationDelay: '60ms' }}>
-            Money can be confusing. <span className="text-forest">Let’s decode it.</span>
+          <h1 className="text-[clamp(3rem,15vw,3.6rem)] sm:text-[5rem] lg:text-[clamp(4.3rem,7.1vw,7.4rem)] lg:leading-[.96] animate-rise">
+            Money can be confusing. <span className="block text-forest">Let’s decode it.</span>
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-taupe sm:text-xl animate-rise" style={{ animationDelay: '120ms' }}>
+          <p className="mt-5 max-w-[36rem] text-balance text-lg text-taupe sm:text-xl lg:mt-6 xl:text-[1.4rem] animate-rise" style={{ animationDelay: '80ms' }}>
             Real money lessons for real student life. Learn smarter, spend wiser and make money make sense.
           </p>
-          <div className="mt-7 grid gap-3 sm:flex sm:flex-wrap animate-rise" style={{ animationDelay: '180ms' }}>
-            <Link to="/decode" className="btn-primary text-lg">Explore Money Topics</Link>
-            <Link to="/reality-check" className="btn-secondary text-lg">Try Money Reality Check</Link>
+          <div className="mt-7 grid gap-3 sm:flex sm:flex-wrap lg:mt-8 animate-rise" style={{ animationDelay: '140ms' }}>
+            <Link to="/decode" className="btn-primary text-lg lg:min-h-14 lg:px-7">Explore Money Topics</Link>
+            <Link to="/reality-check" className="btn-secondary text-lg lg:min-h-14 lg:px-7">Try Money Reality Check</Link>
           </div>
         </div>
         <InstalmentBreakdown />
       </section>
 
       {/* Start from a situation */}
-      <section className="container-dd" aria-labelledby="sit-h">
+      <section className="container-dd section-gap" aria-labelledby="sit-h">
         <h2 id="sit-h" className="text-4xl sm:text-6xl">What’s going on with your money?</h2>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {SITUATIONS.map(x => (
@@ -69,20 +68,20 @@ export default function Home() {
       </section>
 
       {/* Scam Shield */}
-      <section className="container-dd mt-10 sm:mt-14" aria-labelledby="ss-h">
-        <div className="deep grid items-center gap-6 rounded-[2rem] p-6 sm:p-10 md:grid-cols-[auto_1fr_auto] md:gap-9">
-          <TopicIcon slug="scam-shield" className="h-20 w-20 md:h-32 md:w-32" />
+      <section className="container-dd section-gap" aria-labelledby="ss-h">
+        <div className="deep grid items-center gap-6 rounded-[2rem] p-6 sm:p-10 md:grid-cols-[auto_1fr_auto] md:gap-7 lg:gap-9">
+          <TopicIcon slug="scam-shield" className="h-20 w-20 md:h-24 md:w-24 lg:h-32 lg:w-32" />
           <div>
-            <h2 id="ss-h" className="text-5xl sm:text-7xl">Scam Shield</h2>
+            <h2 id="ss-h" className="text-5xl sm:text-6xl lg:text-7xl">Scam Shield</h2>
             <p className="mt-1 lead text-xl text-gold-soft">Pause. Check. Protect.</p>
             <p className="mt-2 max-w-md text-lg text-cream/80">Check a message, screenshot or link before you click, pay or share.</p>
           </div>
-          <div className="grid gap-2.5 md:w-60"><Link to="/scam-shield" className="btn-light">Check something now</Link><Link to="/scam-shield/help" className="btn-line">I’ve been scammed</Link></div>
+          <div className="grid gap-2.5 md:w-52 lg:w-60"><Link to="/scam-shield" className="btn-light">Check something now</Link><Link to="/scam-shield/help" className="btn-line">I’ve been scammed</Link></div>
         </div>
       </section>
 
       {/* Money Mirror */}
-      <section className="mt-12 sm:mt-20" aria-labelledby="mirror-h">
+      <section className="section-gap" aria-labelledby="mirror-h">
         <div className="container-dd">
           <div className="glass grid items-center gap-7 p-6 sm:p-10 md:grid-cols-[1.4fr_1fr]">
             <div>
@@ -99,7 +98,7 @@ export default function Home() {
       </section>
 
       {/* Signature feature */}
-      <section className="container-dd mt-10 sm:mt-14" aria-labelledby="rc-h">
+      <section className="container-dd section-gap" aria-labelledby="rc-h">
         <div className="deep overflow-hidden rounded-[2rem] px-5 py-9 sm:px-10 sm:py-14">
           <div className="relative grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
             <div>
@@ -127,7 +126,7 @@ export default function Home() {
       </section>
 
       {/* Topics */}
-      <section className="container-dd py-12 sm:py-16" aria-labelledby="topics-h">
+      <section className="container-dd section-gap" aria-labelledby="topics-h">
         <SectionHead eyebrow="Decode your money" id="topics-h" title="Pick a topic. Get the real talk." link={{ to: '/decode', label: `All ${TOPICS.length} guides` }} />
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {TOPICS.slice(0, 9).map(t => (
@@ -145,13 +144,13 @@ export default function Home() {
       </section>
 
       {/* Play */}
-      <section className="py-12 sm:py-16" aria-labelledby="play-h">
+      <section className="section-gap" aria-labelledby="play-h">
         <div className="container-dd">
           <SectionHead eyebrow="Learn by playing" id="play-h" title="Make the mistakes here first." />
           <div className="mt-6 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
             <Link to="/multiverse" className="group deep flex flex-col rounded-[2rem] p-6 sm:p-10">
               <span className="eyebrow-light">Money Multiverse</span>
-              <span className="mt-2 figure text-5xl sm:text-7xl">Aina has RM800 and 30 days.</span>
+              <span className="mt-2 figure text-balance text-5xl sm:text-7xl">Aina has RM800 and 30 days.</span>
               <span className="mt-3 max-w-md text-lg text-cream/80">A birthday, a concert, a dead charger. You make the calls and find out how her month ends.</span>
               <span className="mt-6 flex flex-wrap gap-2 text-[15px] font-semibold" aria-hidden="true">{['Day 1 · Allowance', 'Day 14 · Concert drop', 'Day 18 · Surprise', 'Day 30 · ?'].map(x => <span key={x} className="rounded-full bg-white/12 px-3 py-1 ring-1 ring-white/20">{x}</span>)}</span>
               <span className="mt-auto pt-6"><span className="btn-light">Play the month</span></span>
@@ -166,7 +165,7 @@ export default function Home() {
       </section>
 
       {/* Calculators */}
-      <section className="container-dd py-12 sm:py-16" aria-labelledby="tools-h">
+      <section className="container-dd section-gap" aria-labelledby="tools-h">
         <SectionHead eyebrow="Quick maths" id="tools-h" title="Do the maths before the money moves." link={{ to: '/tools', label: 'All tools' }} />
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {[['/tools#budget', 'tools', 'Budget'], ['/tools#instalment', 'concert-instalments', 'Concert instalments'], ['/tools#epf', 'epf-i-simpan', 'EPF contributions'], ['/tools#subscriptions', 'subscriptions', 'Subscriptions']].map(([to, icon, h]) => (
@@ -176,7 +175,7 @@ export default function Home() {
       </section>
 
       {/* What is Duit Decoded */}
-      <section className="container-dd pb-8" aria-labelledby="intro-h">
+      <section className="container-dd section-gap" aria-labelledby="intro-h">
         <div className="card grid gap-6 p-6 sm:p-8 md:grid-cols-[1fr_1.4fr] md:items-center">
           <div>
             <p className="eyebrow">What is Duit Decoded?</p>
@@ -194,17 +193,17 @@ export default function Home() {
       </section>
 
       {/* Reels */}
-      <section className="py-4 sm:py-8" aria-labelledby="reels-h">
+      <section className="section-gap" aria-labelledby="reels-h">
         <div className="container-dd">
           <SectionHead eyebrow="Latest from the campaign" id="reels-h" title="Watch it. Then decode it." />
         </div>
-        <ul className="no-scrollbar mx-auto mt-6 flex max-w-6xl snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-10 sm:scroll-px-8 sm:px-8" aria-label="Featured Reels (scroll sideways for more)">
+        <ul className="no-scrollbar mx-auto mt-6 flex page-w snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-8 sm:scroll-px-8 sm:px-8" aria-label="Featured Reels (scroll sideways for more)">
           {featured.map(r => <li key={r.id} className="w-[72%] max-w-[18rem] shrink-0 snap-start sm:w-[16rem]"><ReelCard reel={r} /></li>)}
         </ul>
       </section>
 
       {/* Instagram */}
-      <section className="container-dd py-10" aria-labelledby="ig-h">
+      <section className="container-dd mt-4" aria-labelledby="ig-h">
         <div className="card flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
             <h2 id="ig-h" className="text-4xl">Follow Duit Decoded on Instagram</h2>
@@ -214,7 +213,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="container-dd pb-4"><Poll /></section>
+      <section className="container-dd mt-5"><Poll /></section>
     </>
   )
 }

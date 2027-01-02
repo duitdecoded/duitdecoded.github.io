@@ -97,18 +97,18 @@ export default function Forecast() {
     <>
       <PageHeader eyebrow="Plan" title="Money Forecast">Will my money last? An estimate from your own numbers.</PageHeader>
       <div className="container-dd">
-        <div className="tile-warm flex max-w-2xl p-1" role="group" aria-label="Forecast period">
+        <div className="tile-warm flex p-1" role="group" aria-label="Forecast period">
           {PERIODS.map(([k, a, b]) => (
             <button key={k} type="button" aria-pressed={k === period} onClick={() => setPicked(k)} className={`min-h-12 flex-1 cursor-pointer rounded-2xl px-1 text-[13px] font-bold leading-tight transition sm:text-base ${k === period ? 'badge-on' : 'text-taupe hover:text-forest'}`}><span className="max-sm:block">{a}</span> <span className="max-sm:block">{b}</span></button>
           ))}
         </div>
 
         {!f.ready ? (
-          <div className="mt-4 grid gap-5 lg:grid-cols-2 lg:items-start">
-            <div className="deep rounded-3xl p-6">
-              <h2 className="font-sans text-xl font-bold tracking-normal">{f.why === 'no-money' ? 'Start with the money you have' : 'When is your next income?'}</h2>
-              <p className="mt-2 text-cream/90">{f.why === 'no-money' ? 'Add this month’s allowance or pay in My Money Dashboard. The forecast uses those same numbers, so you only type them once.' : 'Add the date of your next allowance or pay to see if your money lasts until then.'}</p>
-              {f.why === 'no-money' && <Link to="/dashboard" className="btn-light mt-4">Open My Money Dashboard</Link>}
+          <div className="mt-4 grid gap-5 lg:grid-cols-[repeat(auto-fit,minmax(26rem,1fr))] lg:items-start">
+            <div className="deep rounded-3xl p-6 sm:p-9">
+              <h2 className="text-4xl sm:text-5xl">{f.why === 'no-money' ? 'Start with the money you have' : 'When is your next income?'}</h2>
+              <p className="mt-3 max-w-2xl text-lg text-cream/90">{f.why === 'no-money' ? 'Add this month’s allowance or pay in My Money Dashboard. The forecast uses those same numbers, so you only type them once.' : 'Add the date of your next allowance or pay to see if your money lasts until then.'}</p>
+              {f.why === 'no-money' && <Link to="/dashboard" className="btn-light mt-5">Open My Money Dashboard</Link>}
             </div>
             <div className="space-y-4 empty:hidden">{checks}{f.why === 'no-income-date' && <div className="card p-5 sm:p-7"><IncomeForm onDone={close} /></div>}</div>
           </div>

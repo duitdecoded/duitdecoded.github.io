@@ -20,9 +20,9 @@ const haystack = (t: Topic) => {
 const toTop = () => window.scrollTo({ top: 0, behavior: 'instant' })
 
 /** Guides in one list. The small line says how hard and how long, or how far someone got. */
-function Guides({ topics, state }: { topics: Topic[]; state: LearnState }) {
+function Guides({ topics, state, one = false }: { topics: Topic[]; state: LearnState; one?: boolean }) {
   return (
-    <ul className="mt-3 grid gap-x-12 border-t border-beige/70 md:grid-cols-2">
+    <ul className={`mt-3 grid gap-x-12 border-t border-beige/70 ${one ? '' : 'md:grid-cols-2'}`}>
       {topics.map(t => (
         <li key={t.slug} className="border-b border-beige/70">
           <Link to={`/decode/${t.slug}`} className="group flex h-full items-center gap-4 py-4 sm:gap-5 sm:py-5">
@@ -75,7 +75,7 @@ export default function Decode() {
             {SHOW.map(x => <button key={x} type="button" className="chip-btn shrink-0" aria-pressed={show === x} onClick={() => set('show', show === x ? '' : x)}>{x}</button>)}
           </div>
           <p className="mt-3 text-sm font-semibold text-taupe" aria-live="polite">{count(topics.length)}{info && !show && topics.length > 1 ? ', best read in this order' : ''}</p>
-          {topics.length ? <Guides topics={topics} state={state} /> : <div className="py-10 text-center"><p className="text-xl font-extrabold">No guides here yet.</p><button type="button" className="btn-secondary mt-4" onClick={() => set('show', '')}>Show all</button></div>}
+          {topics.length ? <Guides topics={topics} state={state} /> : <div className="card mt-4 px-6 py-12 text-center"><p className="text-xl font-extrabold">No guides here yet.</p><button type="button" className="btn-secondary mt-4" onClick={() => set('show', '')}>Show all</button></div>}
         </div>
       </div>
     )
@@ -90,7 +90,7 @@ export default function Decode() {
           <>
             <p className="mt-3 text-sm font-semibold text-taupe" aria-live="polite">{count(found.length)} found</p>
             {found.length ? <Guides topics={found} state={state} /> : (
-              <div className="py-10 text-center">
+              <div className="card mt-4 px-6 py-12 text-center">
                 <p className="text-xl font-extrabold">No guides match that yet.</p>
                 <p className="mt-1 text-taupe">Try another word, or search everything.</p>
                 <div className="mt-4 flex flex-wrap justify-center gap-2">
@@ -107,7 +107,7 @@ export default function Decode() {
 }
 
 /** A few of the new guides, one from each side of money. */
-const NEW_PICKS: TopicSlug[] = ['ptptn-repayment', 'first-car-costs', 'investment-scams', 'compound-interest']
+const NEW_PICKS: TopicSlug[] = ['ptptn-repayment', 'first-car-costs', 'investment-scams', 'compound-interest', 'first-job-offer']
 
 function Front({ state }: { state: LearnState }) {
   const next = topicBySlug(unfinished(state)[0])
@@ -115,9 +115,9 @@ function Front({ state }: { state: LearnState }) {
   const done = TOPICS.filter(t => state[t.slug]?.done).length
   const tiles = [...SHELVES.map(s => ({ name: s.name as string, icon: s.icon, line: `${s.guides.length} guides`, to: `/decode?cat=${encodeURIComponent(s.name)}` })), { name: 'Money Slang', icon: 'glossary', line: 'Words decoded', to: '/glossary' }]
   return (
-    <div className="mt-8 space-y-12 sm:space-y-14">
+    <div className="mt-7 space-y-10 sm:space-y-12">
       {(next || done > 0) && (
-        <section aria-label="Your progress" className="max-w-2xl">
+        <section aria-label="Your progress">
           {next && (
             <Link to={`/decode/${next.slug}`} className="tile-green group flex items-center gap-4 px-4 py-3.5 sm:px-5">
               <TopicIcon slug={next.slug} className="h-11 w-11 shrink-0" />
@@ -146,22 +146,24 @@ function Front({ state }: { state: LearnState }) {
         </ul>
       </section>
 
+      <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
       <section aria-labelledby="new">
         <h2 id="new" className="text-3xl sm:text-4xl">Just added</h2>
         <p className="mt-1 text-taupe">{added.length} new guides, from PTPTN to your first car.</p>
-        <Guides topics={NEW_PICKS.map(s => topicBySlug(s)!)} state={state} />
+        <Guides topics={NEW_PICKS.map(s => topicBySlug(s)!)} state={state} one />
         <Link to="/decode?cat=all&show=New" onClick={toTop} className="btn-secondary mt-5 w-full sm:w-auto">See all {added.length} new guides</Link>
       </section>
 
       <section aria-labelledby="start">
         <h2 id="start" className="text-3xl sm:text-4xl">New here? Start with these</h2>
         <p className="mt-1 text-taupe">Five easy guides, in a good order.</p>
-        <Guides topics={START_HERE.map(s => topicBySlug(s)!)} state={state} />
+        <Guides topics={START_HERE.map(s => topicBySlug(s)!)} state={state} one />
         <Link to="/decode?cat=all" onClick={toTop} className="btn-secondary mt-5 w-full sm:w-auto">See all {TOPICS.length} guides</Link>
       </section>
+      </div>
 
       <div>
-        <Link to="/scam-shield" className="group flex max-w-2xl items-center gap-4 border-y border-beige/70 py-4">
+        <Link to="/scam-shield" className="tile-green card-link group flex items-center gap-4 px-5 py-4 sm:px-6 sm:py-5">
           <TopicIcon slug="scam-shield" className="h-12 w-12 shrink-0" />
           <span className="min-w-0 flex-1"><span className="block text-lg font-extrabold text-ink group-hover:text-forest">Scam Shield</span><span className="block text-taupe">Got a suspicious message or link? Check it.</span></span>
           <span className="font-bold text-forest" aria-hidden="true">→</span>

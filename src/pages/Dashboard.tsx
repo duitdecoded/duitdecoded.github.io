@@ -153,14 +153,16 @@ export default function Dashboard() {
 
         {key === now && <ForecastTeaser />}
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-8">
+        <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
           <form className="space-y-5" onSubmit={e => e.preventDefault()} aria-label={`Your money in ${monthLabel(key)}`}>
             <fieldset className="card min-w-0 space-y-4 p-5 sm:p-7">
               <legend className="sr-only">Money in</legend>
               <p className="text-xl font-extrabold">Money in</p>
+              <div className="grid gap-4 sm:grid-cols-2 sm:*:first:col-span-2">
               {field('allowance', 'Monthly allowance', 'Family, scholarship or study loan')}
               {field('partTime', 'Part-time income')}
               {field('internship', 'Internship income')}
+              </div>
             </fieldset>
             {(['fixed', 'variable'] as const).map(kind => (
               <fieldset key={kind} className="card min-w-0 p-5 sm:p-7">
@@ -193,8 +195,10 @@ export default function Dashboard() {
             <fieldset className="card min-w-0 space-y-4 p-5 sm:p-7">
               <legend className="sr-only">Savings</legend>
               <p className="flex items-center gap-2 text-xl font-extrabold"><span className="h-3.5 w-3.5 rounded-full" style={{ background: COLOR.saved }} aria-hidden="true" />Savings</p>
+              <div className="grid gap-4 sm:grid-cols-2">
               {field('saved', 'Set aside this month so far')}
               {field('target', 'Savings target for this month', 'Optional. Pick an amount that still leaves room for essentials.')}
+              </div>
             </fieldset>
           </form>
 
@@ -249,7 +253,7 @@ export default function Dashboard() {
           </section>
         </div>
         {started && <MobileSummary items={[['Left', rm(s.left), s.left < 0], ['Saved', rm(s.saved), false]]} />}
-        <nav aria-label="Next steps" className="mt-10 grid gap-3 sm:grid-cols-3">
+        <nav aria-label="Next steps" className="mt-8 grid gap-3 sm:grid-cols-3">
           {[['/reality-check', 'Thinking of buying something?', 'Run a Money Reality Check'], ['/goals', 'Saving for something?', 'Plan it in Goal Getter'], ['/challenges', 'Want to shake things up?', 'Try the RM50 Challenge']].map(([to, a, b]) =>
             <Link key={to} to={to} className="card card-link p-5 "><span className="block text-taupe">{a}</span><span className="block font-extrabold text-forest">{b} →</span></Link>)}
         </nav>

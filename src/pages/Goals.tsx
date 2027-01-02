@@ -108,7 +108,7 @@ export default function Goals() {
   return (
     <>
       <PageHeader eyebrow="Plan" title="Goal Getter">Pick something you want. Get the amount to set aside each month and week, then watch the bar fill up.</PageHeader>
-      <div className="container-dd grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <div className="container-dd grid gap-8 lg:grid-cols-2">
         <form id="goal-form" className="card min-w-0 scroll-mt-28 space-y-4 p-5 sm:p-7 lg:self-start" onSubmit={submit} noValidate aria-label="Goal details">
           <h2 className="text-3xl">{d.id ? 'Edit goal' : 'New goal'}</h2>
           {!d.id && (
@@ -129,8 +129,10 @@ export default function Goals() {
             <label htmlFor="g-name" className="field-label">What are you saving for?</label>
             <input id="g-name" className="field" maxLength={40} placeholder="e.g. New laptop" autoComplete="off" value={d.name} onChange={e => setD({ ...d, name: e.target.value })} />
           </div>
+          <div className="grid gap-4 sm:grid-cols-2">
           <div><MoneyField id="g-target" label="Target amount" value={d.target} onChange={v => setD({ ...d, target: v })} />{err('target')}</div>
           <div><MoneyField id="g-saved" label="Already saved" value={d.saved} onChange={v => setD({ ...d, saved: v })} />{err('saved')}</div>
+          </div>
           <div>
             <label htmlFor="g-date" className="field-label">Target date</label>
             <input id="g-date" type="date" className="field min-w-0 appearance-none" min={addMonths(today, 0)} value={d.date} onChange={e => setD({ ...d, date: e.target.value })} aria-invalid={tried && Boolean(errs.date)} />

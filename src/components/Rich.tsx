@@ -23,7 +23,7 @@ export function Rich({ text, mark }: { text: string; mark?: boolean }) {
 
 /** Paragraphs. Long ones are broken into two or three sentences each, with every word kept. */
 export const Paras = ({ items, className = 'mt-4', mark }: { items: string[]; className?: string; mark?: boolean }) => (
-  <div className={`max-w-2xl space-y-4 text-[17px] sm:text-lg ${className}`}>{items.flatMap(shortParagraphs).map((p, i) => <p key={i}><Rich text={p} mark={mark} /></p>)}</div>
+  <div className={`measure space-y-4 text-[17px] sm:text-lg ${className}`}>{items.flatMap(shortParagraphs).map((p, i) => <p key={i}><Rich text={p} mark={mark} /></p>)}</div>
 )
 
 /** Opens a small panel for a word or a source, so nobody loses their place. */

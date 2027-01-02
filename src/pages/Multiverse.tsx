@@ -128,15 +128,15 @@ export default function Multiverse() {
       <div ref={top} className="container-dd scroll-mt-24">
         {!playing ? (
           <div className="space-y-5">
-            <section className="relative overflow-hidden rounded-[2rem] deep p-6 text-cream sm:p-10">
-              <svg viewBox="60 0 220 200" className="absolute -right-4 bottom-0 hidden h-full opacity-90 lg:block" aria-hidden="true" fill="none" strokeWidth="5" strokeLinecap="round">
+            <section className="relative overflow-hidden rounded-[2rem] deep p-6 text-cream sm:p-10 lg:px-14 lg:py-16">
+              <svg viewBox="60 0 220 200" className="absolute right-6 bottom-0 hidden h-full opacity-90 lg:block" aria-hidden="true" fill="none" strokeWidth="5" strokeLinecap="round">
                 <path d="M80 100c50 0 40-60 100-60h60M80 100c50 0 40 60 100 60h60M80 100h160M180 40c25 0 25-20 60-20M180 160c25 0 25 20 60 20" stroke="#f6f0e2" strokeOpacity=".32" />
                 <circle cx="80" cy="100" r="12" fill="#ddb066" />{[[240, 40, '#ddb066'], [240, 100, '#f6f0e2'], [240, 160, '#a9572f'], [240, 20, '#d4c4a3'], [240, 180, '#d4c4a3']].map(([x, y, c]) => <circle key={y} cx={x} cy={y} r="9" fill={c as string} />)}
               </svg>
               <div className="relative lg:max-w-[58%]">
                 <p className="eyebrow-light">{STORY.title}</p>
-                <h2 className="mt-2 text-4xl text-cream sm:text-5xl">Meet {STORY.character.name}.</h2>
-                <p className="mt-2 text-lg text-cream/85">{STORY.character.detail}. RM800 allowance, RM280 rent and RM150 in savings. Friends, a flash sale, a concert and one very bad charger are on the way.</p>
+                <h2 className="mt-2 text-5xl text-cream sm:text-7xl">Meet {STORY.character.name}.</h2>
+                <p className="mt-3 text-lg text-cream/85 xl:text-xl">{STORY.character.detail}. RM800 allowance, RM280 rent and RM150 in savings. Friends, a flash sale, a concert and one very bad charger are on the way.</p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   {save.path.length > 0 && <button type="button" className="btn-light" onClick={() => go(save.path)}>{isEnding(STORY, s) ? 'See my last month' : `Continue from day ${currentNode(STORY, s).day}`}</button>}
                   <button type="button" className="btn-light" onClick={() => go([])}>{save.path.length ? 'Start a new month' : 'Start the month'}</button>

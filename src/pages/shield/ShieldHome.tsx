@@ -22,7 +22,7 @@ export default function ShieldHome() {
   const check = (t: string) => { const p = messageProblem(t); if (p) { setError(p); return } handOver(t); go('/scam-shield/message') }
   return (
     <>
-      <div className="container-dd pt-6 sm:pt-10">
+      <div className="container-dd pt-5 sm:pt-7">
         <ShieldTabs />
         <section className="deep mt-4 grid gap-6 rounded-[2rem] p-5 sm:p-9 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-12 lg:p-12">
           <div>
@@ -47,15 +47,15 @@ export default function ShieldHome() {
         </ul>
       </div>
 
-      <section className="container-dd mt-12 sm:mt-16" aria-labelledby="al-h">
+      <section className="container-dd section-gap" aria-labelledby="al-h">
         <div className="flex flex-wrap items-end justify-between gap-x-4"><h2 id="al-h" className="text-4xl sm:text-5xl">Latest Malaysian scam alerts</h2><Link to="/scam-shield/alerts" className="link-arrow">All alerts →</Link></div>
-        <ul className="card mt-4 divide-y divide-beige/50 px-5 sm:px-7">{newestFirst.slice(0, 4).map(a => (
+        <ul className="card mt-4 grid gap-x-10 px-5 py-1 max-md:divide-y max-md:divide-beige/50 sm:px-7 md:grid-cols-2 md:*:nth-[n+3]:border-t md:*:border-beige/50">{newestFirst.slice(0, 4).map(a => (
           <li key={a.id}><a href={a.url} target="_blank" rel="noopener noreferrer" className="group block py-4"><span className="block font-bold leading-snug text-ink group-hover:text-forest group-hover:underline">{a.title} ↗</span><span className="mt-0.5 block text-sm text-taupe">{showDate(a.date)} · {a.source}</span></a></li>
         ))}</ul>
         <p className="mt-2 text-sm text-taupe">Last updated {SITE.shieldCheckedOn}. Added by hand from official sources, not a live feed.</p>
       </section>
 
-      <section className="container-dd mt-12 sm:mt-16" aria-labelledby="ex-h">
+      <section className="container-dd section-gap" aria-labelledby="ex-h">
         <h2 id="ex-h" className="text-4xl sm:text-5xl">Scams students meet</h2>
         <p className="mt-1.5 text-taupe">Open one to see the giveaway. All messages are made up.</p>
         <ul className="mt-4 grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-3">{EXAMPLES.map(x => {
@@ -69,7 +69,7 @@ export default function ShieldHome() {
         })}</ul>
       </section>
 
-      <section className="container-dd mt-12 sm:mt-16" aria-labelledby="ck-h">
+      <section className="container-dd section-gap" aria-labelledby="ck-h">
         <div className="glass flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:p-9">
           <TopicIcon slug="shield-checkup" className="h-20 w-20 shrink-0" />
           <div className="grow"><h2 id="ck-h" className="text-4xl sm:text-5xl">How strong are your habits?</h2><p className="mt-1.5 text-taupe">Eight questions, a profile and your own checklist.</p></div>

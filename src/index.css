@@ -31,7 +31,13 @@
   --radius-2xl: 1.25rem;
   --radius-3xl: 1.75rem;
 }
+/* Layout: one page width, one reading width and one gap between sections, used everywhere.
+ *   container-dd   page width     page-top   space above and below a page's heading
+ *   section-gap    space between sections     measure   the widest a column of reading text gets */
 :root {
+  --page: 80rem;
+  --measure: 46rem;
+  --section: clamp(2.75rem, 5vw, 4.5rem);
   --glass-bg: linear-gradient(135deg, rgb(255 255 255 / .84), rgb(255 255 255 / .6) 48%, rgb(253 250 243 / .74));
   --glass-edge: rgb(255 255 255 / .92);
   --glass-shadow: inset 0 1.5px 0 #fff, inset 0 -1px 0 rgb(212 196 163 / .45), 0 0 0 1px rgb(212 196 163 / .28), 0 24px 48px -30px rgb(15 59 40 / .42);
@@ -41,12 +47,16 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
+/* Very wide screens get a wider page, so the sides don't look empty */
+@media (min-width: 106rem) { :root { --page: 92rem; --measure: 50rem; } }
+
 /* ── 2. Base ── */
 @layer base {
   html { scroll-behavior: smooth; overflow-x: clip; background: #fffdf8; }
   body { @apply font-sans antialiased; overflow-x: clip; color: var(--color-charcoal); font-size: 1rem; line-height: 1.6; font-synthesis: none; }
   img, svg, video { max-width: 100%; }
   h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: .012em; line-height: 1; color: var(--color-forest-dark); text-wrap: balance; }
+  p { text-wrap: pretty; }
   h3 { font-weight: 750; letter-spacing: -.01em; line-height: 1.25; color: var(--color-forest-dark); }
   :focus-visible { outline: 3px solid var(--color-forest); outline-offset: 3px; border-radius: 6px; }
   ::selection { background: var(--color-gold-soft); color: var(--color-forest-dark); }
@@ -202,7 +212,11 @@
 }
 
 /* ── 4. Small utilities ── */
-@utility container-dd { @apply mx-auto w-full max-w-6xl px-4 sm:px-8; }
+@utility container-dd { @apply mx-auto w-full px-4 sm:px-8; max-width: var(--page); }
+@utility page-w { max-width: var(--page); }
+@utility page-top { @apply pt-7 pb-6 sm:pt-10 sm:pb-7; }
+@utility section-gap { margin-top: var(--section); }
+@utility measure { max-width: var(--measure); }
 @utility prose-dd { & p { @apply mb-4; } }
 /* Citation numbers such as [1] in the long articles */
 @utility cite { @apply mx-px rounded px-0.5 align-super text-[.72em] font-bold leading-none text-forest no-underline hover:underline; }

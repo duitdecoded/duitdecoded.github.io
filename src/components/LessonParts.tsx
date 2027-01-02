@@ -36,7 +36,7 @@ function LearnPart({ t, r, l, a }: Guide) {
     <>
       <div className="space-y-5">
         {a ? a.intro.map(x => <Hook key={x} small={l.hook} text={x} />) : <Hook small={l.hook} text={t.intro} />}
-        {a && <p className="lead max-w-2xl text-lg text-taupe">{t.intro}</p>}
+        {a && <p className="lead measure text-lg text-taupe">{t.intro}</p>}
       </div>
       <Block title="The simple explanation"><Paras mark items={r.simple} /><p className="mt-3 text-sm text-taupe">Tap any underlined word to see what it means.</p></Block>
       <Block title="Key things to know"><Facts items={r.cards} /></Block>
@@ -52,7 +52,7 @@ function Example({ title, lines, note, figures, inside }: { title: string; lines
       {!inside && <><p className="eyebrow">Real-life example</p><h2 className="mt-1 text-3xl sm:text-4xl">{title}</h2></>}
       {figures && <Figures items={figures} />}
       <Ledger lines={lines} />
-      <p className="mt-2 max-w-2xl text-[15px] text-taupe"><strong className="font-bold text-clay">Illustrative example, not a guaranteed result.</strong> <Rich text={note.replace(/^Illustrative example\. /, '')} /></p>
+      <p className="mt-2 measure text-[15px] text-taupe"><strong className="font-bold text-clay">Illustrative example, not a guaranteed result.</strong> <Rich text={note.replace(/^Illustrative example\. /, '')} /></p>
     </section>
   )
 }
@@ -87,7 +87,7 @@ function UsePart({ t, r, l, a }: Guide) {
         <Facts items={[['date', 'When you’ll meet this', l.you.when], ['warning', 'What to watch for', l.you.watch], ['yes', 'What to do next', l.you.next]]} />
       </Block>
       <Block title="What would you do?"><WhatWouldYouDo d={decision(l.decide)} /></Block>
-      <div className="max-w-2xl space-y-3">
+      <div className="measure space-y-3">
         <section className="tile-gold p-5 sm:p-7">
           <h2 className="flex items-center gap-3 text-2xl sm:text-3xl"><CardIcon name="warning" className="h-9 w-9" />Important things to remember</h2>
           <Bullets mark="plain" items={short ? short.remember : r.important ?? []} />
@@ -101,7 +101,7 @@ function UsePart({ t, r, l, a }: Guide) {
           <Block title="Myth or truth?"><Folds rows={a.mistakes.map(([myth, fact]) => ({ title: myth, body: <p className="text-[17px]"><Rich text={fact} /></p> }))} /></Block>
           <More rows={[...fold(here.fold), { title: 'Practical tips', body: <Bullets items={a.tips} className="" /> }]} />
           <More title="Questions people ask" rows={a.faqs.map(f => ({ title: f.q, body: <p className="text-[17px]"><Rich text={f.a} /></p> }))} />
-          {a.limits.length > 0 && <section className="max-w-2xl border-t border-beige pt-4"><h3 className="text-lg">What we could not confirm</h3><Bullets mark="plain" items={a.limits} className="mt-2" /></section>}
+          {a.limits.length > 0 && <section className="measure border-t border-beige pt-4"><h3 className="text-lg">What we could not confirm</h3><Bullets mark="plain" items={a.limits} className="mt-2" /></section>}
         </>
       )}
     </>
@@ -112,12 +112,12 @@ function CheckPart({ r, l, a, onDone }: Guide & { onDone: (right: number, of: nu
   return (
     <>
       <KnowledgeCheck questions={[{ ...r.check, notes: l.notes }, ...l.checks]} onDone={onDone} />
-      <section className="deep max-w-2xl rounded-3xl p-5 sm:p-7">
+      <section className="deep measure rounded-3xl p-5 sm:p-7">
         <h2 className="text-3xl">Quick recap</h2>
         <ul className="recap mt-4 space-y-3 text-[17px]">{(a ? a.takeaways : r.recap ?? []).map(x => <li key={x} className="flex gap-3"><span className="mt-0.5 badge badge-gold h-6 w-6 text-sm" aria-hidden="true">✓</span><span className="min-w-0"><Rich text={x} /></span></li>)}</ul>
       </section>
       <Block title="Words to remember"><WordList ids={l.terms} /></Block>
-      <section className="max-w-2xl border-l-4 border-gold pl-4 sm:pl-5"><h2 className="font-sans text-base font-bold tracking-normal text-forest">One thing to do today</h2><p className="mt-1 text-lg font-semibold text-forest-dark sm:text-xl">{l.action}</p></section>
+      <section className="measure border-l-4 border-gold pl-4 sm:pl-5"><h2 className="font-sans text-base font-bold tracking-normal text-forest">One thing to do today</h2><p className="mt-1 text-lg font-semibold text-forest-dark sm:text-xl">{l.action}</p></section>
     </>
   )
 }

@@ -19,7 +19,7 @@ export function Hook({ small, text }: { small: string; text: string }) {
   const at = text.search(/(?<=[.!?][”’]?) (?=[A-Z“‘])/)
   const first = at < 0 ? text : text.slice(0, at), rest = at < 0 ? '' : text.slice(at + 1)
   return (
-    <div className="max-w-2xl border-l-4 border-gold pl-4 sm:pl-5">
+    <div className="measure border-l-4 border-gold pl-4 sm:pl-5">
       <p className="eyebrow">{small}</p>
       <p className="figure mt-1.5 text-3xl text-forest-dark sm:text-4xl">{first}</p>
       {rest && <p className={`mt-2 ${BODY}`}>{rest}</p>}
@@ -29,7 +29,7 @@ export function Hook({ small, text }: { small: string; text: string }) {
 
 /** Key facts as an open list: an icon, a short heading and a sentence or three. */
 export const Facts = ({ items }: { items: [IconName, string, string][] }) => (
-  <ul className="mt-3 max-w-2xl divide-y divide-beige/70">
+  <ul className="mt-3 measure divide-y divide-beige/70">
     {items.map(([icon, title, text]) => (
       <li key={title} className="flex gap-4 py-4">
         <CardIcon name={icon} />
@@ -48,12 +48,12 @@ export const Fold = ({ title, children }: { title: string; children: ReactNode }
     <div className="pb-5">{children}</div>
   </details>
 )
-export const Folds = ({ rows }: { rows: { title: string; body: ReactNode }[] }) => <div className="mt-4 max-w-2xl border-t border-beige">{rows.map(r => <Fold key={r.title} title={r.title}>{r.body}</Fold>)}</div>
+export const Folds = ({ rows }: { rows: { title: string; body: ReactNode }[] }) => <div className="mt-4 measure border-t border-beige">{rows.map(r => <Fold key={r.title} title={r.title}>{r.body}</Fold>)}</div>
 
 /** A table on larger screens. On a phone each row has its name on top, so nothing scrolls sideways. */
 export function Compare({ head, rows, note }: { head: string[]; rows: string[][]; note?: string }) {
   return (
-    <div className="mt-5 max-w-2xl">
+    <div className="mt-5 measure">
       <table className="w-full text-left max-sm:hidden">
         <thead><tr className="border-b-2 border-forest">{head.map(h => <th key={h} scope="col" className="py-2 pr-5 align-bottom text-[15px] font-bold text-forest-dark">{h}</th>)}</tr></thead>
         <tbody>{rows.map(r => <tr key={r[0]} className="border-b border-beige/70 align-top">{r.map((c, i) => i ? <td key={i} className="py-3 pr-5"><Rich text={c} /></td> : <th key={i} scope="row" className="py-3 pr-5 font-bold text-forest-dark"><Rich text={c} /></th>)}</tr>)}</tbody>
@@ -74,7 +74,7 @@ export function Compare({ head, rows, note }: { head: string[]; rows: string[][]
 /** Numbered steps joined by a line. A bold start ("**Net pay:** …") becomes the step's heading. */
 export function Steps({ items }: { items: (string | [string, string])[] }) {
   return (
-    <ol className="mt-5 max-w-2xl">
+    <ol className="mt-5 measure">
       {items.map((x, i) => {
         const [lead, text] = typeof x === 'string' ? leadIn(x) ?? [null, x] : x, last = i === items.length - 1
         return (
@@ -90,7 +90,7 @@ export function Steps({ items }: { items: (string | [string, string])[] }) {
 
 const DOT = { plain: 'mt-2.5 h-2 w-2 rounded-full bg-taupe', dot: 'mt-2.5 h-2.5 w-2.5 rounded-full bg-gold' }
 export const Bullets = ({ items, mark = 'dot', className = 'mt-4' }: { items: string[]; mark?: 'dot' | 'plain' | 'warn'; className?: string }) => (
-  <ul className={`max-w-2xl space-y-3 text-[17px] ${className}`}>
+  <ul className={`measure space-y-3 text-[17px] ${className}`}>
     {items.map((x, i) => <li key={i} className="flex gap-3">{mark === 'warn' ? <span className="mt-0.5 badge badge-clay h-6 w-6 text-sm" aria-hidden="true">!</span> : <span className={`shrink-0 ${DOT[mark]}`} aria-hidden="true" />}<span className="min-w-0"><Rich text={x} /></span></li>)}
   </ul>
 )
@@ -98,14 +98,14 @@ export const Bullets = ({ items, mark = 'dot', className = 'mt-4' }: { items: st
 /* ── Examples ── */
 /** The main numbers of an example, side by side. */
 export const Figures = ({ items }: { items: [string, string][] }) => (
-  <ul className="mt-4 flex max-w-2xl gap-2 sm:gap-3">{items.map(([amount, what]) => <li key={what} className="tile-green min-w-0 flex-1 px-3 py-3 sm:px-4"><Fit max={1.6} className="text-forest-dark">{amount}</Fit><p className="mt-1 text-[13px] font-semibold leading-snug text-taupe sm:text-[15px]">{what}</p></li>)}</ul>
+  <ul className="mt-4 flex measure gap-2 sm:gap-3">{items.map(([amount, what]) => <li key={what} className="tile-green min-w-0 flex-1 px-3 py-3 sm:px-4"><Fit max={1.6} className="text-forest-dark">{amount}</Fit><p className="mt-1 text-[13px] font-semibold leading-snug text-taupe sm:text-[15px]">{what}</p></li>)}</ul>
 )
 
 /** A worked example. "Ticket price: RM600" becomes a line of a sum, and anything longer a numbered step. */
 export function Ledger({ lines }: { lines: string[] }) {
   const sums = lines.map(x => /^([^:*]{2,48}): ((?=[^:]*\d)[^:]{1,20})$/.exec(x))
   return (
-    <ul className="mt-3 max-w-2xl divide-y divide-beige/60">
+    <ul className="mt-3 measure divide-y divide-beige/60">
       {lines.map((x, i) => {
         const sum = sums[i], lead = sum ? null : leadIn(x)
         if (sum) return <li key={x} className="flex items-baseline justify-between gap-4 py-2.5 text-[17px]"><span>{sum[1]}</span><span className="max-w-[58%] text-right font-bold tabular-nums text-forest-dark"><Rich text={sum[2]} /></span></li>
@@ -155,7 +155,7 @@ export function TryIt({ t, id }: { t: Try; id: string }) {
   const set = (key: string, n: number) => setV(s => ({ ...s, [key]: n }))
   const chips = t.inputs.filter(i => i.chip), sliders = t.inputs.filter(i => !i.chip)
   return (
-    <section className="card max-w-2xl p-5 sm:p-7" aria-labelledby={`${id}-try`}>
+    <section className="card measure p-5 sm:p-7" aria-labelledby={`${id}-try`}>
       <h2 id={`${id}-try`} className="text-3xl">{t.title}</h2>
       <p className="mt-1 text-taupe">{t.lead}</p>
       <div className="mt-4 flex items-end gap-3">
@@ -188,7 +188,7 @@ export function SpotIt({ s }: { s: Spot }) {
   const [seen, setSeen] = useState<number[]>([])
   const signs = s.lines.filter(l => l[1]).length, found = seen.filter(i => s.lines[i][1]).length
   return (
-    <section className="card max-w-2xl p-5 sm:p-7" aria-labelledby="spot-h">
+    <section className="card measure p-5 sm:p-7" aria-labelledby="spot-h">
       <h2 id="spot-h" className="text-3xl">{s.title}</h2>
       <p className="mt-1 text-taupe">A made-up message. Tap each part that worries you.</p>
       <p className="mt-4 text-sm font-bold text-taupe">{s.from}</p>
@@ -216,7 +216,7 @@ export function SpotIt({ s }: { s: Spot }) {
 export function WhatWouldYouDo({ d }: { d: Decide }) {
   const [seen, setSeen] = useState<number[]>([])
   return (
-    <div className="max-w-2xl">
+    <div className="measure">
       <p className={`mt-3 ${BODY}`}>{d.setup}</p>
       <ul className="mt-4 space-y-3">
         {d.options.map(([label, outcome, best], i) => {
@@ -244,7 +244,7 @@ export function KnowledgeCheck({ questions, onDone }: { questions: Question[]; o
   const q = questions[at]
   const right = picks.filter((p, i) => p === questions[i].answer).length
   if (!q) return (
-    <div className="tile-green max-w-2xl p-5 sm:p-7" role="status">
+    <div className="tile-green measure p-5 sm:p-7" role="status">
       <h2 className="text-3xl">{right} of {questions.length} right first time</h2>
       <p className="mt-1">{right === questions.length ? 'You’ve got this. The recap below is there whenever you need it.' : 'The ones you missed are the ones you’ll remember. Read the recap, then try again if you like.'}</p>
       <button type="button" className="btn-ghost mt-3" onClick={() => { setAt(0); setPicks([]) }}>Try again</button>
@@ -257,7 +257,7 @@ export function KnowledgeCheck({ questions, onDone }: { questions: Question[]; o
     if (next.length === questions.length) onDone(next.filter((p, k) => p === questions[k].answer).length, questions.length)
   }
   return (
-    <section className="card max-w-2xl p-5 sm:p-7" aria-labelledby="check-q">
+    <section className="card measure p-5 sm:p-7" aria-labelledby="check-q">
       <p className="text-sm font-bold text-forest">Question {at + 1} of {questions.length}</p>
       <h2 id="check-q" className="mt-2 font-sans text-xl font-bold leading-snug tracking-normal">{q.q}</h2>
       <ul className="mt-4 space-y-3">

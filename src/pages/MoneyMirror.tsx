@@ -27,7 +27,7 @@ function Intro({ start }: { start: () => void }) {
           ))}
         </ul>
       </div>
-      <Mirror className="mx-auto w-44 sm:w-64 lg:w-full lg:max-w-[20rem]">
+      <Mirror className="mx-auto w-44 sm:w-64 lg:w-full lg:max-w-[23rem]">
         <div className="mm-reflection grid-cols-2 content-center gap-[6%] px-[13%] pt-[14%] blur-[3px]">{ORDER.map(id => <Emblem key={id} id={id} className="w-full" />)}</div>
       </Mirror>
     </section>
@@ -39,7 +39,7 @@ function Quiz({ step, back, answers, choose, goBack, goNext, quit }: {
 }) {
   const q = QUESTIONS[step], done = answers[step] !== undefined ? step + 1 : step
   return (
-    <section className="glass mx-auto max-w-3xl overflow-hidden p-5 sm:p-9" aria-labelledby="mm-q">
+    <section className="glass mx-auto max-w-4xl overflow-hidden p-5 sm:p-9" aria-labelledby="mm-q">
       <div className="flex items-center gap-4">
         <Mirror className="w-11 shrink-0 sm:w-14"><div className="mm-reflection text-xl font-extrabold text-forest sm:text-2xl" style={{ filter: `blur(${((1 - done / TOTAL) * 7).toFixed(1)}px)` }}>?</div></Mirror>
         <div className="min-w-0 flex-1">

@@ -66,24 +66,24 @@ function GuidePage({ t }: { t: Info }) {
   const { level, min } = LEARN[t.slug]
   return (
     <article>
-      <header className="container-dd pt-6 pb-2 sm:pt-12 sm:pb-4">
+      <header className="container-dd pt-4 pb-3 sm:pt-7 sm:pb-5">
         <nav aria-label="Breadcrumb" className="text-sm font-semibold text-taupe">
           <Link to="/decode" className="inline-flex min-h-11 items-center hover:text-forest hover:underline">← Decode Your Money</Link>
         </nav>
-        <div className="mt-2 flex items-center gap-4 sm:mt-4 sm:gap-6">
-          <TopicIcon slug={t.slug} className="h-14 w-14 shrink-0 sm:h-20 sm:w-20" />
+        <div className="mt-1 flex items-center gap-4 sm:mt-2 sm:gap-7">
+          <TopicIcon slug={t.slug} className="h-14 w-14 shrink-0 sm:h-24 sm:w-24" />
           <div className="min-w-0">
             <p className="text-sm font-semibold text-taupe"><Link to={`/decode?cat=${encodeURIComponent(t.category)}`} className="font-bold text-forest hover:underline">{t.category}</Link> · {level} · about {min} min{mine?.done && ` · ${progressLine(mine)}`}</p>
-            <h1 className="mt-1.5 text-[2.4rem] sm:text-6xl">{title}</h1>
+            <h1 className="mt-1.5 text-[2.4rem] sm:text-6xl xl:text-7xl">{title}</h1>
             {subtitle && <p className="mt-2 text-lg font-bold leading-snug text-forest sm:text-xl">{subtitle}</p>}
           </div>
         </div>
       </header>
 
-      <div className="container-dd grid gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
+      <div className="container-dd grid gap-8 sm:gap-10 lg:grid-cols-[minmax(0,var(--measure))_minmax(18rem,1fr)] lg:gap-12 xl:gap-16">
         <div className="min-w-0">
           <div ref={top} className="scroll-mt-[5.4rem]" />
-          <nav className="sticky top-[5.4rem] z-30 max-w-2xl" aria-label="Parts of this guide">
+          <nav className="sticky top-[5.4rem] z-30 measure" aria-label="Parts of this guide">
             <ul className="glass-bar flex p-1.5">
               {PARTS.map((name, i) => (
                 <li key={name} className="flex-1">
@@ -122,7 +122,7 @@ function Sources({ t, a }: Guide) {
   const list = t.load ? (a?.refs ?? []).map(x => ({ name: x.title, org: x.org, url: x.url })) : t.sources.map(s => ({ name: s.label, org: `${s.publisher}${s.note ? `. ${s.note}` : ''}`, url: s.url }))
   const date = t.updated ?? SITE.sourcesCheckedOn
   return (
-    <div className="mt-10 max-w-2xl border-t border-beige">
+    <div className="mt-10 measure border-t border-beige">
       <Fold title={`Sources (${list.length})`}>
         <p className="text-sm text-taupe">{t.load ? 'Read and checked' : 'Checked'} on {date}. Rules and rates change, so always confirm the latest details at the source.</p>
         <ol className="mt-3 space-y-3">
@@ -151,7 +151,7 @@ function After({ t }: { t: Info }) {
           <ul className="no-scrollbar mt-5 flex snap-x gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:overflow-visible">{reels.map(r => <li key={r.id} className="w-[72%] max-w-[18rem] shrink-0 snap-start sm:w-auto sm:max-w-none"><ReelCard reel={r} /></li>)}</ul>
         </section>
       )}
-      <section aria-labelledby="related" className="max-w-2xl">
+      <section aria-labelledby="related" className="measure">
         <h2 id="related" className="text-3xl sm:text-4xl">Related topics</h2>
         <ul className="mt-3 divide-y divide-beige/70">
           {RELATED[t.slug].map(r => topicBySlug(r)!).map(r => (
@@ -164,8 +164,8 @@ function After({ t }: { t: Info }) {
           ))}
         </ul>
       </section>
-      <div className="max-w-2xl"><Disclaimer>{GENERAL_DISCLAIMER}</Disclaimer></div>
-      <section aria-label="Feedback" className="max-w-2xl"><Feedback page={t.slug} /></section>
+      <div className="measure"><Disclaimer>{GENERAL_DISCLAIMER}</Disclaimer></div>
+      <section aria-label="Feedback" className="measure"><Feedback page={t.slug} /></section>
     </div>
   )
 }

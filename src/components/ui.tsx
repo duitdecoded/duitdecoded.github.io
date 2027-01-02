@@ -10,12 +10,15 @@ export function usePageTitle(title: string) {
   useEffect(() => { applySeo(pathname, `${title} | ${SITE.name}`) }, [pathname, title])
 }
 
+/** Every page's heading. On large screens the introduction sits beside the title instead of under it. */
 export function PageHeader({ eyebrow, title, children }: { eyebrow?: ReactNode; title: ReactNode; children?: ReactNode }) {
   return (
-    <section className="container-dd pt-10 pb-6 sm:pt-16 sm:pb-8">
-      {eyebrow && <p className="eyebrow animate-rise">{eyebrow}</p>}
-      <h1 className="mt-3 max-w-3xl text-[2.93rem] sm:text-7xl animate-rise" style={{ animationDelay: '60ms' }}>{title}</h1>
-      {children && <div className="mt-4 max-w-2xl text-lg text-taupe animate-rise" style={{ animationDelay: '120ms' }}>{children}</div>}
+    <section className={`container-dd page-top ${children ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-end lg:gap-12' : ''}`}>
+      <div className="min-w-0">
+        {eyebrow && <div className="eyebrow animate-rise">{eyebrow}</div>}
+        <h1 className="mt-2 max-w-4xl text-[2.93rem] sm:text-7xl lg:text-[4rem] xl:text-[5.2rem] animate-rise" style={{ animationDelay: '60ms' }}>{title}</h1>
+      </div>
+      {children && <div className="mt-4 max-w-2xl text-pretty text-lg text-taupe animate-rise lg:mt-0 lg:pb-1.5" style={{ animationDelay: '120ms' }}>{children}</div>}
     </section>
   )
 }

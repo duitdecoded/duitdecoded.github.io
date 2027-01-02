@@ -6,6 +6,7 @@ import { useLocalState } from '../lib/storage'
 import { track } from '../lib/analytics'
 import { Disclaimer, PageHeader, usePageTitle } from '../components/ui'
 import { scrollBehavior } from '../lib/motion'
+import { TopicIcon } from '../components/TopicIcon'
 import { Feedback } from '../components/Feedback'
 
 interface QuizState { started: boolean; index: number; answers: (number | null)[]; finished: boolean; version: number }
@@ -58,11 +59,12 @@ export default function Quiz() {
           {QUIZ.length} questions across budgeting, savings, EPF, credit cards, BNPL, scams, subscriptions and instalments. One at a time, with the “why” after every answer.
         </PageHeader>
         <div className="container-dd">
-          <div className="card flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
-            <ul className="flex flex-wrap gap-2">{[...new Set(QUIZ.map(x => x.category))].map(c => <li key={c} className="chip">{c}</li>)}</ul>
-            <div className="flex flex-wrap gap-3">
-              {answered > 0 && <button className="btn-secondary" onClick={() => setS({ ...s, started: true })}>Resume ({answered}/{QUIZ.length})</button>}
-              <button className="btn-primary text-lg" onClick={start}>{answered > 0 ? 'Start over' : 'Start the quiz'}</button>
+          <div className="deep grid items-center gap-7 rounded-[2rem] p-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:p-10 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-12 lg:px-14 lg:py-16">
+            <TopicIcon slug="quiz" className="h-24 w-24 rounded-[1.75rem] bg-cream p-4 sm:h-32 sm:w-32 lg:h-44 lg:w-44 lg:p-7" />
+            <ul className="flex flex-wrap gap-2.5">{[...new Set(QUIZ.map(x => x.category))].map(c => <li key={c} className="chip sm:px-4 sm:py-1.5 sm:text-base">{c}</li>)}</ul>
+            <div className="flex flex-wrap gap-3 sm:max-lg:col-start-2 lg:flex-col">
+              {answered > 0 && <button className="btn-line" onClick={() => setS({ ...s, started: true })}>Resume ({answered}/{QUIZ.length})</button>}
+              <button className="btn-light text-lg" onClick={start}>{answered > 0 ? 'Start over' : 'Start the quiz'}</button>
             </div>
           </div>
           <p className="mt-4 text-sm text-taupe">Your progress is saved on this device. Only an anonymous score is recorded when you finish.</p>
@@ -76,7 +78,7 @@ export default function Quiz() {
     const missed = QUIZ.filter((x, k) => s.answers[k] !== x.answer)
     const missedTopics = [...new Set(missed.map(m => m.topic).filter(Boolean))].map(t => topicBySlug(t)!).slice(0, 4)
     return (
-      <div className="container-dd pt-14 sm:pt-20">
+      <div className="container-dd page-top">
         <div className="card overflow-hidden">
           <div className="deep px-6 py-12 text-center text-cream sm:px-12">
             <p className="eyebrow-light">Your Money IQ</p>
@@ -116,7 +118,7 @@ export default function Quiz() {
         <nav aria-label="Put it into practice" className="mt-6 grid gap-3 sm:grid-cols-3">
           {[['/multiverse', 'See it play out', 'Money Multiverse'], ['/challenges', 'Try it for real', 'Challenges'], ['/dashboard', 'Use your own numbers', 'My Money Dashboard']].map(([to, a, b]) => <Link key={to} to={to} className="card card-link p-5 "><span className="block text-taupe">{a}</span><span className="block font-extrabold text-forest">{b} →</span></Link>)}
         </nav>
-        <section className="mx-auto mt-10 max-w-3xl" aria-label="Feedback"><Feedback page="quiz" /></section>
+        <section className="mt-6" aria-label="Feedback"><Feedback page="quiz" /></section>
       </div>
     )
   }
@@ -124,7 +126,7 @@ export default function Quiz() {
   const correct = picked !== null && picked === q.answer
   const topic = topicBySlug(q.topic)
   return (
-    <div className="container-dd max-w-3xl pt-10 sm:pt-16">
+    <div className="container-dd max-w-4xl pt-7 sm:pt-10">
       <div className="flex items-center justify-between text-sm font-bold text-taupe">
         <span>Question {s.index + 1} of {QUIZ.length}</span><span className="chip">{q.category}</span>
       </div>

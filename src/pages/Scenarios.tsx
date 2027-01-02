@@ -49,7 +49,8 @@ export default function Scenarios() {
         Six short stories. Step into someone’s shoes, make a choice, and see what happens next.
       </PageHeader>
 
-      <div ref={top} className="container-dd max-w-3xl scroll-mt-28">
+      <div ref={top} className="container-dd grid scroll-mt-28 gap-8 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:items-start lg:gap-8">
+        <div className="min-w-0">
         {/* Progress */}
         <nav aria-label="Scenarios" className="flex items-center gap-2">
           <ol className="flex flex-1 gap-1.5">
@@ -152,7 +153,8 @@ export default function Scenarios() {
         )}
 
         <p className="mt-4 text-sm text-taupe">Fictional, illustrative stories for education only.</p>
-        <section className="mt-10" aria-label="Feedback"><Feedback page="scenarios" /></section>
+        </div>
+        <section className="lg:sticky lg:top-28" aria-label="Feedback"><Feedback page="scenarios" /></section>
       </div>
     </>
   )
