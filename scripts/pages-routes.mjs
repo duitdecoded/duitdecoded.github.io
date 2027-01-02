@@ -6,7 +6,7 @@
 // 404.html also loads the app, so unknown addresses show Duit Decoded's own "page not found".
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { NOINDEX, PUBLIC_PATHS, SEO, canonicalUrl } from '../src/data/seo.ts'
+import { NOINDEX, PUBLIC_PATHS, SEO, SITE_URL, canonicalUrl } from '../src/data/seo.ts'
 
 const dist = 'dist'
 const html = readFileSync(join(dist, 'index.html'), 'utf8')
@@ -18,6 +18,11 @@ function swap(text, pattern, value) {
   return text.replace(pattern, () => value)
 }
 
+/** Homepage only: tells Google the site's name, so results say "Duit Decoded" (Google makes the final choice). */
+const siteName = `<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'WebSite', name: 'Duit Decoded', alternateName: new URL(SITE_URL).host, url: `${SITE_URL}/`,
+})}</script>`
+
 function pageHtml(path) {
   const { title, description } = SEO[path], url = canonicalUrl(path)
   let o = swap(html, /<title>[^<]*<\/title>/, `<title>${esc(title)}</title>\n    <link rel="canonical" href="${url}" />`)
@@ -26,6 +31,7 @@ function pageHtml(path) {
     ['property', 'og:title', title], ['property', 'og:description', description], ['property', 'og:url', url],
     ['name', 'twitter:title', title], ['name', 'twitter:description', description],
   ]) o = swap(o, new RegExp(`<meta ${attr}="${key}" content="[^"]*"`), `<meta ${attr}="${key}" content="${esc(value)}"`)
+  if (path === '/') o = swap(o, /<\/title>/, `</title>\n    ${siteName}`)
   return NOINDEX.includes(path) ? o.replace('</title>', '</title>\n    <meta name="robots" content="noindex" />') : o
 }
 
